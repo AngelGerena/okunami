@@ -50,3 +50,15 @@ Deno.test('totals and the $100 bonus at 10 clients a month', () => {
   t = totals([...oct, ...dec], ['2026-10'], now);
   eq([t.ready_cents, t.paid_out_cents], [10 * 2370, 10000], 'bonus paid');
 });
+
+Deno.test('refunded or disputed first payment: earns nothing, payout comes back, leaves the bonus count', () => {
+  const now = new Date('2026-12-20T12:00:00Z');
+  // still "paid" in status, but the Stripe webhook set refunded_at
+  let e = earning({ status: 'paid', refunded_at: '2026-12-01T00:00:00Z', amount_cents: 7900, billing: 'year', paid_at: '2026-10-01T00:00:00Z', commission_paid_cents: 2370 }, now);
+  eq([e.earned, e.owed, e.state, e.refunded], [0, -2370, 'clawback', true], 'refunded after payout');
+  e = earning({ status: 'paid', refunded_at: '2026-12-01T00:00:00Z', amount_cents: 7900, billing: 'year', paid_at: '2026-12-01T00:00:00Z' }, now);
+  eq([e.earned, e.owed, e.state], [0, 0, 'none'], 'refunded before payout');
+  const oct = Array.from({ length: 10 }, (_, i) => ({ status: 'paid', amount_cents: 7900, billing: 'year', paid_at: `2026-10-${String(i + 1).padStart(2, '0')}T12:00:00Z`, ...(i === 0 ? { refunded_at: '2026-10-20T00:00:00Z' } : {}) }));
+  const t = totals(oct, [], now);
+  eq([t.paid, t.bonus.months.length, t.earned_cents], [9, 0, 9 * 2370], 'a refund can drop a month below the bonus');
+});

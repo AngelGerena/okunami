@@ -4,7 +4,7 @@ import Stripe from 'npm:stripe@17.7.0';
 import { clampSeats, admin, env, planForAmount, planForPrice, siteUrl, stripe, type Plan } from '../_shared/okunami.ts';
 import { addToNetlify, providerName } from '../_shared/domains.ts';
 import { alertAngel } from '../_shared/notify.ts';
-import { countRenewal, creditReferral } from '../_shared/referrals.ts';
+import { countRenewal, countResellerRenewal, creditReferral, markResellerSalePaid, paidAlert, reverseSale, restoreSale } from '../_shared/referrals.ts';
 
 const PAID = ['active', 'trialing', 'past_due'];
 
@@ -70,10 +70,11 @@ async function applySubscription(sub: Stripe.Subscription, userIdHint?: string |
   const { error } = await db.from('fc_profiles').update(update).eq('id', userId);
   if (error) throw error;
   // A reseller's client who signed up with their link or code: the first paid plan goes on the reseller's dashboard.
-  if (paid && sub.status !== 'trialing') {
+  // A checkout on a reseller's card is already that reseller's sale (okunami_lead_id), so it is never added twice.
+  if (paid && sub.status !== 'trialing' && !sub.metadata?.okunami_lead_id) {
     await creditReferral(db, userId, {
       plan, interval: item?.price?.recurring?.interval ?? null, seats: (update.seats as number | null) ?? null,
-      amountCents: (item?.price?.unit_amount ?? 0) * (item?.quantity ?? 1),
+      amountCents: (item?.price?.unit_amount ?? 0) * (item?.quantity ?? 1), customer, subscription: sub.id,
     });
   }
 }
@@ -110,6 +111,38 @@ async function applyDomainPayment(session: Stripe.Checkout.Session) {
   });
 }
 
+const idOf = (v: unknown): string | null => (typeof v === 'string' ? v : (v as { id?: string } | null)?.id ?? null);
+
+/** A checkout on a reseller's card finished. Marks the sale paid even when the buyer closed the tab before returning
+ *  to the card. Whoever flips it to paid (this or the card's return page) sends the one PAID email. */
+async function applyResellerCheckout(session: Stripe.Checkout.Session) {
+  const leadId = session.metadata?.okunami_lead_id;
+  if (!leadId || session.status !== 'complete') return;
+  if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return;   // async methods finish later
+  const db = admin();
+  const r = await markResellerSalePaid(db, { leadId, sessionId: session.id, customer: idOf(session.customer), subscription: idOf(session.subscription) });
+  await db.rpc('fc_studio_mark_paid', { p_session: session.id });
+  if (r.flipped && r.lead) await paidAlert(r.lead, session.amount_total);
+}
+
+/** Which subscription an invoice belongs to, across Stripe API versions. */
+function invoiceSubscription(inv: Stripe.Invoice): { id: string | null; leadId: string | null } {
+  const i = inv as unknown as { subscription?: unknown; subscription_details?: { metadata?: Record<string, string> };
+    parent?: { subscription_details?: { subscription?: unknown; metadata?: Record<string, string> } } };
+  return {
+    id: idOf(i.subscription) ?? idOf(i.parent?.subscription_details?.subscription),
+    leadId: i.subscription_details?.metadata?.okunami_lead_id ?? i.parent?.subscription_details?.metadata?.okunami_lead_id ?? null,
+  };
+}
+
+/** Was this charge a renewal (not the first payment of the sale)? */
+async function isRenewalCharge(charge: Stripe.Charge): Promise<boolean> {
+  const inv = idOf((charge as unknown as { invoice?: unknown }).invoice);
+  if (!inv) return false;
+  const i = await stripe().invoices.retrieve(inv);
+  return i.billing_reason === 'subscription_cycle';
+}
+
 Deno.serve(async (req) => {
   const sig = req.headers.get('stripe-signature');
   if (!sig) return new Response('Missing signature', { status: 400 });
@@ -129,10 +162,16 @@ Deno.serve(async (req) => {
           if (session.payment_status === 'paid') await applyDomainPayment(session);
           break;
         }
+        if (session.mode === 'subscription' && session.metadata?.okunami_lead_id) await applyResellerCheckout(session);
         if (session.mode === 'subscription' && session.subscription) {
           const sub = await stripe().subscriptions.retrieve(typeof session.subscription === 'string' ? session.subscription : session.subscription.id);
           await applySubscription(sub, session.client_reference_id);
         }
+        break;
+      }
+      case 'checkout.session.async_payment_succeeded': {
+        const session = event.data.object as Stripe.Checkout.Session;
+        if (session.mode === 'subscription' && session.metadata?.okunami_lead_id) await applyResellerCheckout(session);
         break;
       }
       case 'checkout.session.expired': {
@@ -148,12 +187,34 @@ Deno.serve(async (req) => {
       }
       case 'invoice.paid': {
         // Monthly renewals of a reseller's okunami.pro sale count toward the 12 plan payments that earn commission.
+        // Card sales (on a reseller's card or from Mayra's referrals) are found by their subscription; okunami.pro sales by the account.
         const inv = event.data.object as Stripe.Invoice;
-        if (inv.billing_reason === 'subscription_cycle' && inv.customer) {
-          const customer = typeof inv.customer === 'string' ? inv.customer : inv.customer.id;
-          const { data: prof } = await admin().from('fc_profiles').select('id').eq('stripe_customer_id', customer).maybeSingle();
-          if (prof?.id && inv.id) await countRenewal(admin(), prof.id, inv.id);
+        if (inv.billing_reason === 'subscription_cycle' && inv.id) {
+          const s = invoiceSubscription(inv);
+          const cardSale = s.id ? await countResellerRenewal(admin(), stripe(), s.id, inv.id, s.leadId) : false;
+          const customer = idOf(inv.customer);
+          if (!cardSale && customer) {
+            const { data: prof } = await admin().from('fc_profiles').select('id').eq('stripe_customer_id', customer).maybeSingle();
+            if (prof?.id) await countRenewal(admin(), prof.id, inv.id);
+          }
         }
+        break;
+      }
+      case 'charge.refunded': {
+        // A full refund takes the payment off a reseller's sale. A partial refund (for example a fee) changes nothing.
+        const charge = event.data.object as Stripe.Charge;
+        if (charge.refunded) {
+          await reverseSale(admin(), stripe(), { customer: idOf(charge.customer), chargeId: charge.id, renewal: await isRenewalCharge(charge), why: 'refund' });
+        }
+        break;
+      }
+      case 'charge.dispute.created':
+      case 'charge.dispute.closed': {
+        const dispute = event.data.object as Stripe.Dispute;
+        const charge = await stripe().charges.retrieve(idOf(dispute.charge) ?? '');
+        const renewal = await isRenewalCharge(charge);
+        if (event.type === 'charge.dispute.created') await reverseSale(admin(), stripe(), { customer: idOf(charge.customer), chargeId: charge.id, renewal, why: 'dispute' });
+        else if (dispute.status === 'won') await restoreSale(admin(), stripe(), { customer: idOf(charge.customer), chargeId: charge.id, renewal });
         break;
       }
       case 'customer.subscription.created':

@@ -258,6 +258,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
       <button class="btn pink" type="button" id="addBtn" data-t="add">+ Agregar persona</button>
       <button class="btn soft sm" type="button" id="refresh" data-t="refresh">Actualizar</button>
+      <button class="btn soft sm" type="button" id="recheck" data-t="recheck" hidden>Revisar con Stripe</button>
     </div>
 
     <form id="addF" class="card" hidden novalidate style="display:flex;flex-direction:column;gap:12px">
@@ -338,11 +339,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       cSplit: function (d, p) { return [d ? 'diseño ' + d : '', p ? 'plan ' + p : ''].filter(Boolean).join(' + '); },
       fDesign: 'Diseño a la medida ($)', fAgents: 'Agentes de IA vendidos', fPlan: 'Pago del plan ($)', fPays: 'Pagos mensuales cobrados', payC: 'Marcar comisión pagada', settle: 'Marcar reembolso descontado',
       clawT: function (m) { return 'Hay ' + m + ' en reembolsos que se descuentan del próximo pago.'; },
-      add: '+ Agregar persona', refresh: 'Actualizar', addH: 'Alguien con quien hablaste', fName: 'Nombre', fPhone: 'Teléfono o WhatsApp', fBiz: 'Negocio',
+      add: '+ Agregar persona', refresh: 'Actualizar', recheck: 'Revisar con Stripe', recheckDone: function (r) { return 'Revisado: ' + r.checked + ' ventas. ' + r.marked_paid + ' marcadas pagadas, ' + r.recounted + ' con pagos mensuales corregidos, ' + r.refunded + ' reembolsadas.' + (r.failed ? ' ' + r.failed + ' no se pudieron revisar.' : ''); }, notLinked: 'No está conectada a Stripe: actualiza los pagos mensuales a mano.', addH: 'Alguien con quien hablaste', fName: 'Nombre', fPhone: 'Teléfono o WhatsApp', fBiz: 'Negocio',
       fNotes: 'Notas', fFollow: 'Dar seguimiento el', save: 'Guardar', cancel: 'Cancelar', out: 'Salir', crafted: 'Hecho por',
       due: function (n) { return n === 1 ? 'Tienes 1 persona para dar seguimiento hoy.' : 'Tienes ' + n + ' personas para dar seguimiento hoy.'; },
       f: { all: 'Todos', due: 'Seguimiento', new: 'Nuevos', talk: 'Hablando', paid: 'Pagados', lost: 'No interesados' },
-      st: { new: 'Nuevo', contacted: 'Contactado', interested: 'Interesado', not_interested: 'No interesado', checkout_started: 'Empezó a pagar', awaiting_payment: 'Pago pendiente', paid: 'Pagado' },
+      st: { new: 'Nuevo', contacted: 'Contactado', interested: 'Interesado', not_interested: 'No interesado', checkout_started: 'Empezó a pagar', awaiting_payment: 'Pago pendiente', paid: 'Pagado', refunded: 'Reembolsado' },
       src: { agent: 'Tu tarjeta', form: 'Tu tarjeta', 'mayra-card': 'Tarjeta de Mayra', manual: 'Agregado por ti', site: 'okunami.pro (tu link o código)' },
       myLink: 'Tu link', myCode: 'Tu código', copyLink: 'Copiar link', linkHint: 'Compártelo con el código. Funciona por 90 días.',
       status: 'Estado', notes: 'Notas', follow: 'Seguimiento', saveRow: 'Guardar', contacted: 'Hablé hoy', payLink: 'Copiar link de pago', call: 'Llamar', text: 'Texto',
@@ -401,11 +402,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       cSplit: function (d, p) { return [d ? 'design ' + d : '', p ? 'plan ' + p : ''].filter(Boolean).join(' + '); },
       fDesign: 'Custom design ($)', fAgents: 'AI agents sold', fPlan: 'Plan payment ($)', fPays: 'Monthly payments collected', payC: 'Mark commission paid', settle: 'Mark refund deducted',
       clawT: function (m) { return 'There is ' + m + ' in refunds that comes off the next payout.'; },
-      add: '+ Add person', refresh: 'Refresh', addH: 'Someone you talked to', fName: 'Name', fPhone: 'Phone or WhatsApp', fBiz: 'Business',
+      add: '+ Add person', refresh: 'Refresh', recheck: 'Recheck with Stripe', recheckDone: function (r) { return 'Checked ' + r.checked + ' sales. ' + r.marked_paid + ' marked paid, ' + r.recounted + ' with monthly payments corrected, ' + r.refunded + ' refunded.' + (r.failed ? ' ' + r.failed + ' could not be checked.' : ''); }, notLinked: 'Not linked to Stripe: update monthly payments by hand.', addH: 'Someone you talked to', fName: 'Name', fPhone: 'Phone or WhatsApp', fBiz: 'Business',
       fNotes: 'Notes', fFollow: 'Follow up on', save: 'Save', cancel: 'Cancel', out: 'Sign out', crafted: 'Crafted by',
       due: function (n) { return n === 1 ? 'You have 1 person to follow up with today.' : 'You have ' + n + ' people to follow up with today.'; },
       f: { all: 'All', due: 'Follow up', new: 'New', talk: 'Talking', paid: 'Paid', lost: 'Not interested' },
-      st: { new: 'New', contacted: 'Contacted', interested: 'Interested', not_interested: 'Not interested', checkout_started: 'Started paying', awaiting_payment: 'Payment pending', paid: 'Paid' },
+      st: { new: 'New', contacted: 'Contacted', interested: 'Interested', not_interested: 'Not interested', checkout_started: 'Started paying', awaiting_payment: 'Payment pending', paid: 'Paid', refunded: 'Refunded' },
       src: { agent: 'Your card', form: 'Your card', 'mayra-card': "Mayra's card", manual: 'Added by you', site: 'okunami.pro (your link or code)' },
       myLink: 'Your link', myCode: 'Your code', copyLink: 'Copy link', linkHint: 'Share it with your code. It works for 90 days.',
       status: 'Status', notes: 'Notes', follow: 'Follow up', saveRow: 'Save', contacted: 'Talked today', payLink: 'Copy payment link', call: 'Call', text: 'Text',
@@ -437,7 +438,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   function fb(text) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
   function today() { var d = new Date(); d.setHours(23, 59, 59, 999); return d; }
   function isDue(l) { return l.follow_up && l.status !== 'paid' && l.status !== 'not_interested' && new Date(l.follow_up + 'T12:00:00') <= today(); }
-  function bucket(l) { if (l.status === 'paid') return 'paid'; if (l.status === 'not_interested') return 'lost'; if (l.status === 'new') return 'new'; return 'talk'; }
+  function bucket(l) { if (l.refunded_at) return 'lost'; if (l.status === 'paid') return 'paid'; if (l.status === 'not_interested') return 'lost'; if (l.status === 'new') return 'new'; return 'talk'; }
 
   function translate() {
     document.documentElement.lang = lang; document.title = L().title;
@@ -568,8 +569,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     var contact = [l.phone, l.email].filter(Boolean).join(' · ');
     if (contact) who.appendChild(el('span', null, contact));
     r1.appendChild(who);
-    var cls = l.status === 'paid' ? 'paid' : l.status === 'new' ? 'new' : l.status === 'not_interested' ? 'lost' : (l.status === 'awaiting_payment' || l.status === 'checkout_started') ? 'pay' : '';
-    r1.appendChild(el('span', 'badge ' + cls, T.st[l.status] || l.status));
+    var cls = l.refunded_at ? 'lost' : l.status === 'paid' ? 'paid' : l.status === 'new' ? 'new' : l.status === 'not_interested' ? 'lost' : (l.status === 'awaiting_payment' || l.status === 'checkout_started') ? 'pay' : '';
+    r1.appendChild(el('span', 'badge ' + cls, l.refunded_at ? T.st.refunded : (T.st[l.status] || l.status)));
     li.appendChild(r1);
 
     var meta = el('div', 'meta');
@@ -598,7 +599,8 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
       var plus7 = function (iso) { return day(new Date(new Date(iso).getTime() + 7 * 864e5).toISOString()); };
       var why = e.state === 'pending' ? T.why.pending(day(e.clears), plus7(e.clears)) : e.state === 'ready' ? T.why.ready(plus7(e.clears)) : e.state === 'clawback' ? T.why.clawback : '';
       if (why) li.appendChild(el('p', 'why', why));
-      if (l.billing === 'month' && l.status === 'paid') { var pm = el('p', 'money', (lang === 'en' ? 'Monthly payments counted: ' : 'Pagos mensuales contados: ') + e.payments + ' / 12'); pm.style.margin = '0'; pm.style.color = 'var(--muted)'; pm.style.fontSize = '13px'; li.appendChild(pm); }
+      if (l.billing === 'month' && l.status === 'paid') { var pm = el('p', 'money', (lang === 'en' ? 'Monthly payments counted: ' : 'Pagos mensuales contados: ') + e.payments + ' / 12'); pm.style.margin = '0'; pm.style.color = 'var(--muted)'; pm.style.fontSize = '13px'; li.appendChild(pm);
+        if (DATA.admin && !l.stripe_linked) li.appendChild(el('p', 'why', T.notLinked)); }
     }
 
     var acts = el('div', 'acts'), ph = digits(l.phone);
@@ -610,7 +612,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     if (l.email) { var em = el('a', 'btn soft sm', 'Email'); em.href = 'mailto:' + l.email; acts.appendChild(em); }
     if (l.status !== 'paid' && DATA.card) {
       var pl = el('button', 'btn pink sm paylink', T.payLink); pl.type = 'button'; pl.setAttribute('data-id', l.id);
-      pl.addEventListener('click', function () { copy(DATA.card + '?resume=' + l.id).then(function () { toast(T.copied); }); });
+      pl.addEventListener('click', function () { copy(DATA.card + '?resume=' + l.id).then(function () { toast(T.copied); }); api({ action: 'update', id: l.id, reseller: reseller }).catch(function () {}); });
       acts.appendChild(pl);
     }
     li.appendChild(acts);
@@ -677,6 +679,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
         var pk = $('pick'); pk.innerHTML = '';
         d.resellers.forEach(function (r) { var o = el('option', null, r.name); o.value = r.id; if (r.id === d.reseller) o.selected = true; pk.appendChild(o); });
       }
+      $('recheck').hidden = !d.admin;
       $('login').hidden = true; $('app').hidden = false; render();
     }).catch(function (e) {
       if (e && e.code === 401) { signOut(); }
@@ -696,6 +699,13 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
   });
   $('pick').addEventListener('change', function () { reseller = $('pick').value; filter = 'all'; load(); });
   $('refresh').addEventListener('click', load);
+  $('recheck').addEventListener('click', function () {
+    var b = $('recheck'); b.disabled = true;
+    api({ action: 'recheck', reseller: reseller })
+      .then(function (r) { toast(L().recheckDone(r)); return load(); })
+      .catch(function () { toast(L().fail); })
+      .then(function () { b.disabled = false; });
+  });
   $('out').addEventListener('click', signOut);
   // After adding someone, bring their card into view and point at the payment link button.
   function showPayLink(id) {
