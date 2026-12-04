@@ -17,6 +17,7 @@
 //          optional: OKUNAMI_AGENT_MODEL, RESEND_API_KEY, OKUNAMI_ALERT_EMAIL, OKUNAMI_ALERT_FROM
 import { admin, clampSeats, cors, json, stripe, CENTS, lineItemFor, type Interval, type Plan } from './_shared/okunami.ts';
 import { RESELLERS, systemPrompt } from './prompts.ts';
+import { leadLines, markResellerSalePaid, paidAlert } from '../_shared/referrals.ts';
 
 /* ---------- limits ---------- */
 const hits = new Map<string, number[]>();
@@ -28,6 +29,7 @@ function limited(ip: string, max = 40, windowMs = 10 * 60_000) {
   return list.length > max;
 }
 const clip = (v: unknown, n = 400) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+const idOf = (v: unknown): string | null => (typeof v === 'string' ? v : (v as { id?: string } | null)?.id ?? null);
 
 /* ---------- fee: pass Stripe's 2.9% + 30c on to the buyer so the full price lands ---------- */
 export function feeFor(cents: number): number {
@@ -67,17 +69,6 @@ async function alert(to: string[], subject: string, lines: string[]) {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from, to, subject, text: lines.join('\n'), html }),
   }).catch((e) => console.error('alert failed', e));
-}
-function leadLines(l: Record<string, unknown>) {
-  const plan = l.plan ? `${l.plan === 'team' ? 'Business' : l.plan === 'plus' ? 'Pro Plus' : 'Pro'} ${l.billing === 'year' ? 'yearly' : 'monthly'}${l.plan === 'team' ? `, ${l.seats} cards` : ''}` : 'not chosen yet';
-  return [
-    `Name: ${l.full_name ?? '-'}`, `Business: ${l.business_name ?? '-'} (${l.business_type ?? '-'})`,
-    `Phone: ${l.phone ?? '-'}`, `Email: ${l.email ?? '-'}`, `Address: ${l.address ?? '-'}`, `Hours: ${l.hours ?? '-'}`,
-    `Pain points: ${l.pain_points ?? '-'}`, `Wants on the card: ${l.wants ?? '-'}`, `Suggested: ${l.suggestions ?? '-'}`,
-    `Plan: ${plan}`,
-    `Custom design: ${l.studio ? (l.studio_cents ? `yes, $${(Number(l.studio_cents) / 100).toFixed(2)}` : 'yes') : 'no'}`,
-    `Language: ${l.lang === 'es' ? 'Spanish' : 'English'}`,
-  ];
 }
 function recipients(reseller: string) {
   const angel = Deno.env.get('OKUNAMI_ALERT_EMAIL') ?? 'angel@finessemedia.pro';
@@ -208,7 +199,8 @@ async function reconcileStudio() {
       const s = await stripe().checkout.sessions.retrieve(c.checkout_session as string);
       if (s.status === 'complete') {
         await db.rpc('fc_studio_mark_paid', { p_session: s.id });
-        await db.from('fc_reseller_leads').update({ status: 'paid', updated_at: new Date().toISOString() }).eq('stripe_session_id', s.id).neq('status', 'paid');
+        const leadId = s.metadata?.okunami_lead_id;
+        if (leadId) await markResellerSalePaid(db, { leadId, sessionId: s.id, customer: idOf(s.customer), subscription: idOf(s.subscription) });
       }
     } catch (e) { console.error('reconcile', e); }
   }
@@ -222,7 +214,10 @@ async function pay(b: Record<string, unknown>) {
   const db = admin();
   const { data: lead } = await db.from('fc_reseller_leads').select('*').eq('id', id).maybeSingle();
   if (!lead) return json({ error: 'We could not find that enrollment. Please start again.' }, 404);
-  if (Date.now() - new Date(lead.created_at).getTime() > 14 * 864e5) return json({ error: 'This enrollment is older than 14 days. Please start a new one.' }, 410);
+  // 14 days from the last activity on the lead. Copying its payment link from the dashboard counts, so an older referral
+  // (for example from Mayra's card) can still pay through this checkout and be tracked like any card sale.
+  const lastActive = Math.max(new Date(lead.created_at).getTime(), lead.updated_at ? new Date(lead.updated_at).getTime() : 0);
+  if (Date.now() - lastActive > 14 * 864e5) return json({ error: 'This enrollment is older than 14 days. Please start a new one.' }, 410);
   const plan: Plan = b.plan === 'team' ? 'team' : b.plan === 'plus' ? 'plus' : 'pro';
   const billing: Interval = b.billing === 'year' ? 'year' : 'month';
   const seats = plan === 'team' ? clampSeats(b.seats) : null;
@@ -302,10 +297,10 @@ async function confirm(b: Record<string, unknown>) {
   const s = await stripe().checkout.sessions.retrieve(sid);
   const paid = s.status === 'complete';
   if (paid) {
-    await db.from('fc_reseller_leads').update({ status: 'paid', updated_at: new Date().toISOString() }).eq('id', id).neq('status', 'paid');
+    // The Stripe webhook does the same when the buyer never comes back; whichever runs first sends the one PAID email.
+    const r = await markResellerSalePaid(db, { leadId: id, sessionId: sid, customer: idOf(s.customer), subscription: idOf(s.subscription) });
     await db.rpc('fc_studio_mark_paid', { p_session: sid });
-    await alert(recipients(lead.reseller), `PAID: ${lead.business_name ?? lead.full_name} signed up for OKUNAMI`,
-      [`${lead.full_name} paid by ${lead.payment_method === 'klarna' ? 'Klarna' : 'card'} ($${((s.amount_total ?? 0) / 100).toFixed(2)} incl. processing fee). Time to build their card.`, ...leadLines(lead)]);
+    if (r.flipped && r.lead) await paidAlert(r.lead, s.amount_total);
   }
   return json({ paid, name: lead.full_name });
 }

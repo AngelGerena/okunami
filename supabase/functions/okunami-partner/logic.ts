@@ -46,11 +46,13 @@ export const TERMS = { planRate: 0.30, planMonths: 12, cardFeeCents: 1500, teamD
 
 type Lead = Record<string, unknown>;
 const n = (v: unknown) => Number(v) || 0;
+/** A sale that counts: paid, and its first payment not refunded or disputed (refunded_at, set by the Stripe webhook). */
+export const counts = (l: Lead) => l.status === 'paid' && !l.refunded_at;
 const ym = (d: unknown) => { const x = new Date(String(d)); return `${x.getUTCFullYear()}-${String(x.getUTCMonth() + 1).padStart(2, '0')}`; };
 
 /** What one sale earns. amount_cents = design + one plan payment; studio_cents = the design part (the plan part is what earns 30%). */
 export function earning(l: Lead, now = new Date()) {
-  const paid = l.status === 'paid';
+  const paid = counts(l);
   const design = Math.max(0, n(l.studio_cents));
   const plan = Math.max(0, n(l.amount_cents) - design);                     // one plan payment
   const payments = l.billing === 'month' ? Math.min(TERMS.planMonths, Math.max(1, n(l.plan_payments) || 1)) : 1;   // a yearly payment covers all 12 months
@@ -64,13 +66,14 @@ export function earning(l: Lead, now = new Date()) {
   const paid_out = n(l.commission_paid_cents);
   const owed = (cleared ? earned : 0) - paid_out;                            // negative = a refund to take back
   return { design_c, plan_c, earned, payments, clears: clears ? clears.toISOString() : null, cleared, paid_out, owed,
+    refunded: !!l.refunded_at,
     state: !paid ? (paid_out > 0 ? 'clawback' : 'none') : !cleared ? 'pending' : owed > 0 ? 'ready' : 'paid' };
 }
 
 /** Months with 10+ new paying clients, and this month's progress. bonusPaid = months already paid ('YYYY-MM'). */
 export function bonuses(leads: Lead[], bonusPaid: string[], now = new Date()) {
   const count: Record<string, number> = {};
-  for (const l of leads) if (l.status === 'paid' && l.paid_at) count[ym(l.paid_at)] = (count[ym(l.paid_at)] ?? 0) + 1;
+  for (const l of leads) if (counts(l) && l.paid_at) count[ym(l.paid_at)] = (count[ym(l.paid_at)] ?? 0) + 1;
   const thisMonth = ym(now.toISOString());
   const months = Object.keys(count).filter((m) => count[m] >= TERMS.bonusAt).sort().map((m) => ({ month: m, clients: count[m], paid: bonusPaid.includes(m), ready: m < thisMonth }));
   return { this_month: thisMonth, this_month_clients: count[thisMonth] ?? 0, months };
@@ -86,7 +89,7 @@ export function totals(leads: Lead[], bonusPaid: string[] = [], now = new Date()
   return {
     leads: leads.length,
     talking: leads.filter((l) => ['contacted', 'interested', 'checkout_started', 'awaiting_payment'].includes(String(l.status))).length,
-    paid: leads.filter((l) => l.status === 'paid').length,
+    paid: leads.filter(counts).length,
     earned_cents: sum((x) => x.earned) + bonusEarned,
     ready_cents: sum((x) => Math.max(0, x.owed)) + bonusOwed,
     clawback_cents: sum((x) => Math.min(0, x.owed)),

@@ -11,13 +11,17 @@
 //   POST { action: 'update', token, id, status?, follow_up?, partner_notes?, contacted?,
 //          admin only: amount?, design?, plan?, plan_payments?, agents?, pay_commission? }  -> { lead }
 //   POST { action: 'bonus_paid', token, reseller, month:'YYYY-MM' }  (admin)  -> { ok }
+//   POST { action: 'recheck', token, reseller }  (admin)  -> { checked, marked_paid, recounted, refunded }
+//        Rebuilds the reseller's card and okunami.pro sales from Stripe: checkouts finished but never marked paid,
+//        monthly payments counted (up to 12, refunds left out), first payments refunded. Sends no emails.
 //
 // Who: a reseller slug (hiram-diaz) sees only their own leads. 'admin' sees every reseller (picker), and can
 // mark Zelle / Apple Cash payments as paid, and record commission payouts.
 // Commission rules live in logic.ts (TERMS): 30% of the first 12 months of the plan; flat fees of $15 per custom card, $25 per team design and $10 per AI agent; $100 bonus at 10+ clients a month.
 // Sales made on okunami.pro with the reseller's link or code arrive here on their own (source 'site', see _shared/referrals.ts). Nothing on a reseller's screen shows that the admin can view it.
 // PINs live hashed in fc_partner_access (set them with: select public.fc_set_partner_pin('hiram-diaz', '1234');).
-import { admin, cors, json } from '../_shared/okunami.ts';
+import { admin, cors, json, stripe } from '../_shared/okunami.ts';
+import { markResellerSalePaid, recountFromStripe } from '../_shared/referrals.ts';
 import { partnerEmail } from '../_shared/partners.ts';
 import { PARTNERS, VIA, PARTNER_STATUSES, ADMIN_STATUSES, clip, earning, makeToken, readToken, totals } from './logic.ts';
 
@@ -32,7 +36,12 @@ function tooMany(ip: string, max = 6, ms = 15 * 60_000) {
   return list.length > max;
 }
 
-const LEAD_COLS = 'id, created_at, updated_at, reseller, lang, source, full_name, business_name, business_type, phone, email, plan, billing, seats, studio, studio_cents, payment_method, status, amount_cents, fee_cents, notes, follow_up, last_contact, partner_notes, paid_at, plan_payments, agent_count, commission_paid_cents, commission_paid_at';
+const LEAD_COLS = 'id, created_at, updated_at, reseller, lang, source, full_name, business_name, business_type, phone, email, plan, billing, seats, studio, studio_cents, payment_method, status, amount_cents, fee_cents, notes, follow_up, last_contact, partner_notes, paid_at, plan_payments, agent_count, commission_paid_cents, commission_paid_at, refunded_at, stripe_subscription_id, stripe_session_id, user_id';
+/** What the dashboard gets: Stripe ids stay on the server; it only learns whether the sale is linked to Stripe. */
+const forScreen = (l: Record<string, unknown>) => {
+  const { stripe_subscription_id, stripe_session_id, stripe_customer_id: _c, refunded_charges: _r, last_invoice_id: _i, user_id, ...rest } = l;
+  return { ...rest, stripe_linked: !!(stripe_subscription_id || user_id || stripe_session_id) };
+};
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -90,7 +99,7 @@ Deno.serve(async (req) => {
       const { data, error } = await db.from('fc_reseller_leads').select(LEAD_COLS).eq('reseller', reseller).neq('source', 'test').order('created_at', { ascending: false }).limit(1000);
       if (error) throw error;
       const { data: bp } = await db.from('fc_partner_bonus').select('month').eq('reseller', reseller);
-      const leads = (data ?? []).map((l: Record<string, unknown>) => ({ ...l, earning: earning(l) }));
+      const leads = (data ?? []).map((l: Record<string, unknown>) => ({ ...forScreen(l), earning: earning(l) }));
       return json({ who, admin: isAdmin, reseller, resellers: resellers.map((r) => ({ id: r, name: PARTNERS[r].name })), card: PARTNERS[reseller].card, link: PARTNERS[reseller].link, code: PARTNERS[reseller].code,
         leads, totals: totals(data ?? [], ((bp ?? []) as { month: string }[]).map((b) => b.month)) });
     }
@@ -102,6 +111,39 @@ Deno.serve(async (req) => {
       const { error } = await db.from('fc_partner_bonus').upsert({ reseller, month, paid_at: new Date().toISOString() });
       if (error) throw error;
       return json({ ok: true });
+    }
+
+    if (b.action === 'recheck') {
+      if (!isAdmin) return json({ error: 'auth' }, 403);
+      const { data, error } = await db.from('fc_reseller_leads').select('*').eq('reseller', reseller).neq('source', 'test').limit(500);
+      if (error) throw error;
+      const sx = stripe();
+      const out = { checked: 0, marked_paid: 0, recounted: 0, refunded: 0, failed: 0 };
+      for (const l of (data ?? []) as Record<string, unknown>[]) {
+        try {
+          let lead = l;
+          if (l.status === 'checkout_started' && l.stripe_session_id) {
+            const s = await sx.checkout.sessions.retrieve(String(l.stripe_session_id));
+            if (s.status === 'complete' && (s.payment_status === 'paid' || s.payment_status === 'no_payment_required')) {
+              const idOf = (v: unknown) => (typeof v === 'string' ? v : (v as { id?: string } | null)?.id ?? null);
+              const r = await markResellerSalePaid(db, { leadId: String(l.id), sessionId: s.id, customer: idOf(s.customer), subscription: idOf(s.subscription) });
+              await db.rpc('fc_studio_mark_paid', { p_session: s.id });
+              if (r.flipped) out.marked_paid++;
+              if (r.lead) lead = r.lead;
+            }
+          }
+          if (lead.status !== 'paid' || !(lead.stripe_subscription_id || lead.stripe_session_id || lead.user_id)) continue;
+          out.checked++;
+          const before = Number(lead.plan_payments) || 1, wasRefunded = !!lead.refunded_at;
+          const r = await recountFromStripe(db, sx, lead);
+          if (r && r.plan_payments !== before) out.recounted++;
+          if (r && r.refunded && !wasRefunded) out.refunded++;
+        } catch (e) {
+          out.failed++;
+          console.error('recheck', l.id, e);
+        }
+      }
+      return json(out);
     }
 
     if (b.action === 'add') {
@@ -147,7 +189,7 @@ Deno.serve(async (req) => {
       }
       const { data, error } = await db.from('fc_reseller_leads').update(upd).eq('id', id).select(LEAD_COLS).single();
       if (error) throw error;
-      return json({ lead: { ...data, earning: earning(data) } });
+      return json({ lead: { ...forScreen(data), earning: earning(data) } });
     }
 
     return json({ error: 'Unknown action.' }, 400);
