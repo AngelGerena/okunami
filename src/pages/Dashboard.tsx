@@ -124,7 +124,7 @@ export default function Dashboard() {
         <LangToggle />
         {isAdmin && <Link to="/app/admin" className="btn btn--ink btn--sm"><ShieldCheck size={15} /> {t("Admin")}</Link>}
         {store.demo ? <span className="demo-tag">Demo. Changes stay on this device.
-          <select className="demo-plan" value={plan} onChange={(e) => setDemoPlan(e.target.value as PlanId)} aria-label={t("Demo plan")}>{rich(t("<x1>Lite</x1><x2>Pro</x2><x3>Pro Plus</x3><x4>Business</x4>"), { x1: (c) => <option value="free">{c}</option>, x2: (c) => <option value="pro">{c}</option>, x3: (c) => <option value="plus">{c}</option>, x4: (c) => <option value="team">{c}</option> })}</select></span>
+          <select className="demo-plan" value={plan} onChange={(e) => setDemoPlan(e.target.value as PlanId)} aria-label={t("Demo plan")}>{rich(t("<x1>Lite</x1><x2>Pro</x2><x3>Care</x3><x4>Business</x4>"), { x1: (c) => <option value="free">{c}</option>, x2: (c) => <option value="pro">{c}</option>, x3: (c) => <option value="plus">{c}</option>, x4: (c) => <option value="team">{c}</option> })}</select></span>
           : <button type="button" className="btn btn--ghost btn--sm" onClick={() => supabase.auth.signOut()}><LogOut size={15} /> {t("Sign out")}</button>}
         </span>
       </header>
@@ -163,7 +163,7 @@ export default function Dashboard() {
           <div className="plan-bar">
             <span><b>{rich(t("{name} plan<x1>{v}</x1>", { name: planInfo.name, v: plan === 'free' ? t('Free') : t('Active') }), { x1: (c) => <span className="plan-pill">{c}</span> })}</b><small>{plan === 'free' ? `One card, 3 Lite designs and a small OKUNAMI badge. Upgrade to publish all ${DESIGN_COUNT} designs, every new Drop, and lose the badge.` : `${planInfo.pitch} ${cards ? `${cards.length} of ${cardLimit(plan, seats)} cards in use.` : ''}`}</small></span>
             {plan === 'free' && <button type="button" className="btn btn--ghost btn--sm" onClick={() => setTeamOpen(true)} disabled={paying}>{t("Business, for teams")}</button>}
-            {plan === 'free' && <button type="button" className="btn btn--ghost btn--sm" onClick={() => upgrade('plus')} disabled={paying}>{t("Upgrade to Pro Plus")}</button>}
+            {plan === 'free' && <button type="button" className="btn btn--ghost btn--sm" onClick={() => upgrade('plus')} disabled={paying}>{t("Upgrade to Care")}</button>}
             {plan === 'free' && <button type="button" className="btn btn--gold btn--sm" onClick={() => upgrade('pro')} disabled={paying}><Crown size={15} /> {t("Upgrade to Pro")}</button>}
             {plan !== 'free' && <button type="button" className="btn btn--ghost btn--sm" onClick={manage} disabled={paying}>{t("Manage billing")}</button>}
             {(plan === 'plus' || plan === 'team') && <Link to="/app/credits" className="btn btn--ghost btn--sm">{t("AI agents and credits")}</Link>}

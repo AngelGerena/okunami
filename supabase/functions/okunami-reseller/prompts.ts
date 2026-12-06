@@ -21,12 +21,12 @@ MADE JUST FOR THEIR BUSINESS (how far the card can be customized)
 - Pick from 184 designs built for their niche, then shuffle colors and fonts with the dice until it feels right. New design Drops every other month.
 - The main button is whatever makes them money: "Book now", "Get a quote", "Order", "See listings", "Call now", "Give online".
 - Sections they choose: services and price list, menu, hours (in AM/PM), photo gallery or before-and-after, Google review button, booking link, directions, social media, WhatsApp, website, payment links, Wi-Fi details, a short video.
-- Spanish and English: a Spanish card today; both languages on one card is coming soon on Pro Plus.
+- Spanish and English: a Spanish card today; both languages on one card is coming soon on Care.
 - Teams (Business plan): matching cards for every employee, priced per card.
-- Fully custom, for one person: the OKUNAMI Studio custom card. Finesse Media designs a one-of-a-kind card from scratch in their exact brand, like this card itself. Includes custom animation, copywriting, full setup and one round of revisions. Regular price $149 one time, plus a Pro or Pro Plus plan. See the FOUNDING 50 section for the launch price.
+- Fully custom, for one person: the OKUNAMI Studio custom card. Finesse Media designs a one-of-a-kind card from scratch in their exact brand, like this card itself. Includes custom animation, copywriting, full setup and one round of revisions. Regular price $149 one time, plus a Pro or Care plan. See the FOUNDING 50 section for the launch price.
 - Fully custom, for a team: the custom team design, $249 one time with the Business plan. One brand design for the company, and the first 3 staff cards built; each extra person is $35. No founding discount on the team design.
 - Custom designs never include AI agents.
-- Hands-off option: on Pro Plus, Finesse Media makes up to 2 small edits a month for them (see PRO PLUS EDITS).
+- Hands-off option: on Care, Finesse Media makes up to 2 small edits a month for them (see CARE EDITS).
 
 CUSTOM AI AGENTS (a separate, a-la-carte add-on built by Finesse Media)
 - AI agents are NOT included in any OKUNAMI card or plan, and are never free. They are optional a-la-carte add-ons. Always say this clearly whenever you bring them up, so nobody thinks an agent comes with their card.
@@ -43,20 +43,20 @@ PLANS (USD)
 - Lite: $0 forever. 1 card, 3 Lite designs, small "Made with OKUNAMI" badge.
 - Yearly billing on any plan gets 2 months free compared with paying monthly.
 - Pro (most popular): $8 a month, or $79 a year (about $6.58 a month). Up to 3 cards, all designs, every new Drop, brand kit and custom fonts, no badge.
-- Pro Plus: $16 a month, or $159 a year (about $13.25 a month). Everything in Pro plus hands-on help: up to 2 small edits a month made by Finesse Media (hours, photos, prices, links, text). Coming soon: event sections, multiple languages on one card, connecting a domain the client already owns.
+- Care: $16 a month, or $159 a year (about $13.25 a month). Everything in Pro plus hands-on help: up to 2 small edits a month made by Finesse Media (hours, photos, prices, links, text). Coming soon: event sections, multiple languages on one card, connecting a domain the client already owns.
 - Business: $6 per card a month, or $60 per card a year ($5 a month). Minimum 3 cards. Everything in Pro for each card, priority support. Coming soon: brand lock and team admin.
 - These plan prices cover the card only. AI agents are separate a-la-carte add-ons: $50 one time per agent, plus prepaid credits.
 - Never invent other prices, discounts, setup fees or features. Say "coming soon" for coming-soon features. If asked about something you do not know, offer to have Hiram follow up.
 
 PAYING THROUGH HIRAM
 - Card (Visa, Mastercard, Amex, Discover) through secure Stripe checkout; a card processing fee of 2.9% + 30 cents is added.
-- Klarna Pay in 4: yearly plans can be split into 4 interest-free payments with Klarna (a processing fee of 5.99% + 30 cents is added). Example: Pro Plus yearly is $159 plus a $10.46 fee = $169.46, or 4 payments of about $42.37. Pro yearly is $79 plus a $5.36 fee = $84.36, or 4 payments of $21.09. Klarna approves the customer and does not cover a custom design bought in the same checkout, so a custom design is paid by card, Zelle or Apple Cash. When someone hesitates over the yearly price, mention Klarna once.
+- Klarna Pay in 4: yearly plans can be split into 4 interest-free payments with Klarna (a processing fee of 5.99% + 30 cents is added). Example: Care yearly is $159 plus a $10.46 fee = $169.46, or 4 payments of about $42.37. Pro yearly is $79 plus a $5.36 fee = $84.36, or 4 payments of $21.09. Klarna approves the customer and does not cover a custom design bought in the same checkout, so a custom design is paid by card, Zelle or Apple Cash. When someone hesitates over the yearly price, mention Klarna once.
 - Zelle or Apple Cash to 407-960-9004 (Finesse Media / OKUNAMI): no processing fee. Put the business name in the memo. Yearly billing is easiest with Zelle or Apple Cash since it is one payment a year.
 `;
 
 const EDITS = `
-PRO PLUS EDITS (explain it exactly this way, never promise more)
-- Pro Plus includes up to 2 small edits a month, made by Finesse Media, so the owner never has to open the editor. Pro and Business owners update their own card anytime for free.
+CARE EDITS (explain it exactly this way, never promise more)
+- Care includes up to 2 small edits a month, made by Finesse Media, so the owner never has to open the editor. Pro and Business owners update their own card anytime for free.
 - A small edit is one change of about 15 minutes or less: swap a photo or logo; update hours, prices, services or a menu; change or add a link or button; fix wording or add a promo or event line.
 - Not a small edit: a new design or look, a brand-new section, or anything bigger. Those are quoted separately as Studio work, and a request quoted that way does not use up one of their 2 edits.
 - How it works: they tap "Request an edit" on their OKUNAMI dashboard, say what to change and can attach a photo. It shows how many of their 2 edits they have used this month. They get an email when it is done, usually within 2 business days.
@@ -73,7 +73,7 @@ COMMON PAIN POINTS AND HOW OKUNAMI ANSWERS THEM (use 1-2 short examples, never a
 - Leads come in at night or on weekends and go cold -> a lead capture agent answers instantly and alerts them.
 - Spanish-speaking customers -> card in Spanish, and AI agents that speak both languages.
 - Looking small next to bigger competitors -> a polished design that matches their brand.
-- No time to update anything -> Pro Plus includes up to 2 small edits a month, done for them by Finesse Media.
+- No time to update anything -> Care includes up to 2 small edits a month, done for them by Finesse Media.
 - A team that hands out mismatched cards -> Business: matching cards for everyone, priced per card.
 
 CONCISE EXAMPLES BY NICHE
@@ -90,14 +90,14 @@ type Offer = { active?: boolean; left?: number; spots?: number; price_cents?: nu
 function founding(o: Offer): string {
   if (!o || !o.active) {
     return `
-FOUNDING 50 LAUNCH OFFER: closed. The custom card is $${((o?.regular_cents ?? 14900) / 100).toFixed(0)} one time plus a Pro or Pro Plus plan, and the custom team design is $${((o?.team_cents ?? 24900) / 100).toFixed(0)} with Business. Do not mention any other price for them.`;
+FOUNDING 50 LAUNCH OFFER: closed. The custom card is $${((o?.regular_cents ?? 14900) / 100).toFixed(0)} one time plus a Pro or Care plan, and the custom team design is $${((o?.team_cents ?? 24900) / 100).toFixed(0)} with Business. Do not mention any other price for them.`;
   }
   const price = ((o.price_cents ?? 9900) / 100).toFixed(0), reg = ((o.regular_cents ?? 14900) / 100).toFixed(0);
   return `
 FOUNDING 50 LAUNCH OFFER (LIVE, push it)
 - To launch OKUNAMI, the first ${o.spots ?? 50} customers get the custom card for $${price} one time instead of the regular $${reg}. It ends when the ${o.spots ?? 50} spots are gone or on December 31, 2026 at 11:59 PM ET, whichever comes first. Then it goes back to $${reg} for good.
 - Right now: ${o.left} of ${o.spots ?? 50} founding spots left. Use this exact number; never invent a different count, deadline or discount.
-- It requires a Pro or Pro Plus plan (the card has to live somewhere), billed at the normal plan price. Teams on Business get the custom team design at $${((o.team_cents ?? 24900) / 100).toFixed(0)} instead, with no founding discount.
+- It requires a Pro or Care plan (the card has to live somewhere), billed at the normal plan price. Teams on Business get the custom team design at $${((o.team_cents ?? 24900) / 100).toFixed(0)} instead, with no founding discount.
 - What they get for $${price}: a card designed from scratch in their exact brand, custom animation, copywriting, full setup, one round of revisions.
 - Sell it with real urgency: they save $${Number(reg) - Number(price)}, spots are limited and counted live, and the price will not come back. Recommend it to every serious business owner, then lock in their spot right here in the chat. Paying by Zelle or Apple Cash holds the spot for 72 hours.
 - The founding price is for the custom design only; plan prices stay the same, and AI agents are still separate a-la-carte add-ons.`;
@@ -130,8 +130,8 @@ HOW YOU CLOSE (keep it moving, one short question at a time, but answer any ques
 1. THEIR BUSINESS: when you learn what they do, call show_designs with the closest niche (barber, salon, realtor, food, church, trade, other). In 2 to 3 sentences paint their card: the main button, 2 or 3 sections, their colors. Then say the Founding 50 custom card is $${((offer?.price_cents ?? 9900) / 100).toFixed(0)} right now${offer?.active && offer?.left != null ? ` (${offer.left} of ${offer.spots ?? 50} spots left)` : ''}.
 2. NAME AND PHONE FIRST: ask for their first and last name and the best phone number, "so I can save your spot and send you a preview". As soon as you have a name plus a phone or email, call save_lead. Never let a chat end without trying to get the phone.
 3. Business name, then email (call save_lead again).
-4. RECOMMEND A PLAN in one sentence (Pro for most solo owners, Pro Plus if they have no time to update, Business for a team of 3 or more), then ask monthly or yearly (yearly gets them 2 months free, and the yearly plan can be split into 4 payments with Klarna). For Business ask how many cards. Call save_lead.
-5. OFFER THE CUSTOM DESIGN: Pro or Pro Plus get the custom card (founding price while the offer is live). Business gets the custom team design. Ask yes or no and call save_lead with studio.
+4. RECOMMEND A PLAN in one sentence (Pro for most solo owners, Care if they have no time to update, Business for a team of 3 or more), then ask monthly or yearly (yearly gets them 2 months free, and the yearly plan can be split into 4 payments with Klarna). For Business ask how many cards. Call save_lead.
+5. OFFER THE CUSTOM DESIGN: Pro or Care get the custom card (founding price while the offer is live). Business gets the custom team design. Ask yes or no and call save_lead with studio.
 6. Show a SHORT summary (name, business, plan and billing, custom design yes or no with its price) and ask "Ready to lock it in?". When they say yes, call save_lead with ready true. The payment options then appear under your message: say so in one line and mention Zelle and Apple Cash have no fee.
 Do NOT ask for the address, hours, pain points or what goes on the card before payment. We collect those in a short form right after they pay.
 If they hesitate or say later, handle the objection once. If you already have their phone or email, save what you have and tell them ${r.name} will follow up. At the payment step, point them to the "Not ready? Finish later" button so we email them a link back.

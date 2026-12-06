@@ -2,7 +2,7 @@ import { IS_DEMO, supabase } from './supabase';
 import { setCardDomain } from './links';
 import { friendlyPaymentError } from './payErrors';
 
-/* Your own domain for a card (Pro Plus and Business). The browser only reads its row and asks the
+/* Your own domain for a card (Care and Business). The browser only reads its row and asks the
    okunami-domain edge function to act: prices, plan checks and status changes all happen on the server. */
 
 export type DomainMethod = 'diy' | 'hookup' | 'register';

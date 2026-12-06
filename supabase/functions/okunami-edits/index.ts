@@ -1,8 +1,8 @@
-// okunami-edits: Pro Plus done-for-you edits (up to 2 small edits a month, Eastern time, no rollover).
+// okunami-edits: Care done-for-you edits (up to 2 small edits a month, Eastern time, no rollover).
 //
 // Member (signed in):
 //   POST { action: 'request', cardId?, details, photoUrl?, lang }  -> { ok, used, limit }
-//        Saves the request (fc_edit_submit enforces Pro Plus and the monthly limit), emails Angel,
+//        Saves the request (fc_edit_submit enforces Care and the monthly limit), emails Angel,
 //        and emails the member a confirmation.
 // Admin:
 //   POST { action: 'admin_done', id }                  -> { ok }   marks it done, emails the member
@@ -55,17 +55,17 @@ Deno.serve(async (req) => {
 
       const { data: res, error } = await db.rpc('fc_edit_submit', { p_user: user.id, p_card: cardId, p_details: details, p_photo: photo || null, p_lang: es ? 'es' : 'en' });
       if (error) throw error;
-      if (res?.error === 'not_plus') return json({ error: es ? 'Las ediciones hechas por nosotros vienen con Pro Plus.' : 'Done-for-you edits come with Pro Plus.' }, 403);
+      if (res?.error === 'not_plus') return json({ error: es ? 'Las ediciones hechas por nosotros vienen con Care.' : 'Done-for-you edits come with Care.' }, 403);
       if (res?.error === 'not_your_card') return json({ error: es ? 'No encontramos esa tarjeta.' : 'We could not find that card.' }, 404);
       if (res?.error === 'limit') return json({ error: es ? 'Ya usaste tus 2 ediciones de este mes. Se renuevan el día 1.' : 'You have used both edits this month. They reset on the 1st.', used: res.used }, 409);
 
       const { data: profile } = await db.from('fc_profiles').select('full_name, email').eq('id', user.id).maybeSingle();
       const { data: card } = cardId ? await db.from('fc_cards').select('slug, data').eq('id', cardId).maybeSingle() : { data: null };
-      const who = (card?.data as Record<string, string> | undefined)?.business || (card?.data as Record<string, string> | undefined)?.fullName || profile?.full_name || user.email || 'A Pro Plus member';
+      const who = (card?.data as Record<string, string> | undefined)?.business || (card?.data as Record<string, string> | undefined)?.fullName || profile?.full_name || user.email || 'A Care member';
       const cardLink = card?.slug ? `${siteUrl()}/${card.slug}` : null;
 
       await alertAngel({
-        subject: `Pro Plus edit: ${who} (${res.used} of ${res.limit} this month)`,
+        subject: `Care edit: ${who} (${res.used} of ${res.limit} this month)`,
         lines: [
           `${who} asked for a done-for-you edit. This is edit ${res.used} of ${res.limit} for this month. Aim to finish within 2 business days.`,
           `What they want: ${details}`,

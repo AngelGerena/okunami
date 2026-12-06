@@ -16,7 +16,7 @@ import type { CardData } from '../lib/types';
 import Brand from '../components/Brand';
 
 /* ------------------------------------------------------------------ small helpers */
-const PLAN_NAME: Record<PlanId, string> = { free: 'Lite', pro: 'Pro', plus: 'Pro Plus', team: 'Business' };
+const PLAN_NAME: Record<PlanId, string> = { free: 'Lite', pro: 'Pro', plus: 'Care', team: 'Business' };
 const designName = (id: string) => TEMPLATES.find((t) => t.id === id)?.name ?? id;
 const liveUrl = (slug: string) => cardUrl({ slug } as CardData);
 const money = (cents: number) => `$${Math.round(cents / 100).toLocaleString()}`;
@@ -258,7 +258,7 @@ function Customers({ ctx, rev }: { ctx: Ctx; rev: number }) {
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or email" />
         </label>
         <div className="seg" role="group" aria-label="Filter by plan">
-          {[['', 'All'], ['free', 'Lite'], ['pro', 'Pro'], ['plus', 'Pro Plus'], ['team', 'Business']].map(([v, l]) => (
+          {[['', 'All'], ['free', 'Lite'], ['pro', 'Pro'], ['plus', 'Care'], ['team', 'Business']].map(([v, l]) => (
             <button key={v} type="button" className={plan === v ? 'on' : ''} aria-pressed={plan === v} onClick={() => setPlan(v)}>{l}</button>
           ))}
         </div>
@@ -408,7 +408,7 @@ function DomainsTab({ ctx, rev }: { ctx: Ctx; rev: number }) {
   );
 }
 
-/* ------------------------------------------------------------------ Pro Plus edits */
+/* ------------------------------------------------------------------ Care edits */
 const EDIT_STATUS: Record<AdminEdit['status'], { label: string; tone: 'ok' | 'muted' | 'bad' }> = {
   open: { label: 'New: needs you', tone: 'bad' },
   done: { label: 'Done', tone: 'ok' },
@@ -470,7 +470,7 @@ function EditsTab({ ctx, rev }: { ctx: Ctx; rev: number }) {
   const waiting = rows.filter((r) => r.status === 'open').length;
   return (
     <>
-      <p className="adm-lead">Pro Plus members get up to <b>2 small edits a month</b> (hours, photos, prices, links, text), done within <b>2 business days</b>. Make the change with <b>Edit card</b>, then tap <b>Mark done</b> and they get an email. If it is bigger than a small edit (a new design or a new section), tap <b>Not a small edit</b>: it gives them the edit back and tells them you will send a quote. Anything you type in the note box goes in that email.</p>
+      <p className="adm-lead">Care members get up to <b>2 small edits a month</b> (hours, photos, prices, links, text), done within <b>2 business days</b>. Make the change with <b>Edit card</b>, then tap <b>Mark done</b> and they get an email. If it is bigger than a small edit (a new design or a new section), tap <b>Not a small edit</b>: it gives them the edit back and tells them you will send a quote. Anything you type in the note box goes in that email.</p>
       <p className="adm-count" role="status">{loading ? 'Loading...' : `${rows.length} request${rows.length === 1 ? '' : 's'}${waiting ? `, ${waiting} waiting on you` : ''}`}</p>
       {err && <p className="err" role="alert">{err}</p>}
       {!loading && !err && rows.length === 0 && <p className="adm-empty">No edit requests yet.</p>}

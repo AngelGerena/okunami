@@ -46,7 +46,7 @@ const LEGACY_CENTS: Partial<Record<Plan, Partial<Record<Interval, number[]>>>> =
   plus: { year: [14900] },
 };
 const FOUNDING_CENTS = 500;   // fallback only; the live price is read from fc_offer_config
-const NAMES: Record<Plan, string> = { pro: 'OKUNAMI Pro', plus: 'OKUNAMI Pro Plus', team: 'OKUNAMI Business (per card)' };
+const NAMES: Record<Plan, string> = { pro: 'OKUNAMI Pro', plus: 'OKUNAMI Care', team: 'OKUNAMI Business (per card)' };
 
 /** Business is priced per card. The customer picks how many; these are the limits (keep in step with TEAM in src/lib/plans.ts). */
 export const TEAM_MIN = 3;

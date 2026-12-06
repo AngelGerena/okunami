@@ -1,6 +1,6 @@
 /* Pricing and plan rules live here so they can change without touching screens.
    Stripe price IDs live in Netlify env (STRIPE_PRICE_PRO, STRIPE_PRICE_TEAM, and the yearly ones later).
-   Plan ids stay 'free' | 'pro' | 'plus' | 'team' to match the database; display names are Lite, Pro, Pro Plus, Business. */
+   Plan ids stay 'free' | 'pro' | 'plus' | 'team' to match the database; display names are Lite, Pro, Care, Business. */
 import type { TemplateId } from './types';
 
 export const APP_NAME = 'OKUNAMI';
@@ -23,7 +23,7 @@ export interface PlanDef {
 }
 
 /* Keep these prices in step with supabase/functions/_shared/okunami.ts and with the Stripe Payment Links.
-   Pro Plus: the card count is one number here and in fc_card_limit() (migration 0014). */
+   Care: the card count is one number here and in fc_card_limit() (migration 0014). */
 export const PLUS_CARDS = 1;
 
 /* Business is billed per card, with a minimum. Keep these in step with supabase/functions/_shared/okunami.ts. */
@@ -42,9 +42,9 @@ export const PLANS: PlanDef[] = [
   { id: 'pro', name: 'Pro', price: 8, yearly: 79, per: 'month', featured: true, cards: 3,
     pitch: 'Every design, forever growing.',
     features: ['Up to 3 cards', 'All {designs} designs', 'Every new OKUNAMI Drop, 3 to 5 designs every other month', 'Brand kit and custom fonts', 'No badge', 'Scan and save stats (coming soon)'] },
-  { id: 'plus', name: 'Pro Plus', price: 16, yearly: 159, per: 'month', cards: PLUS_CARDS,
-    pitch: 'Everything in Pro, plus hands-on help from our team.',
-    features: ['Everything in Pro', '1 card', 'Event sections (coming soon)', 'Multiple languages on your card (coming soon)', 'Connect a domain you already own', 'Up to 2 small edits a month by Finesse Media (hours, photos, prices, links, text)'] },
+  { id: 'plus', name: 'Care', price: 16, yearly: 159, per: 'month', cards: PLUS_CARDS,
+    pitch: 'We keep your card updated for you.',
+    features: ['Everything in Pro', '1 card', 'Up to 2 changes a month done for you (hours, photos, prices, links, text)', 'Edit it yourself anytime too', 'Real support from our team', 'Connect a domain you already own', 'Event sections (coming soon)', 'Multiple languages on your card (coming soon)'] },
   { id: 'team', name: 'Business', price: TEAM.monthly, yearly: TEAM.yearly, per: 'card / month', perCard: true,
     pitch: 'Matching cards for your whole team. Pay only for the cards you need.',
     features: ['Everything in Pro', 'Pay per card, from 3 cards', 'Connect a domain you already own', 'Matching designs with brand lock (coming soon)', 'Team admin (coming soon)', 'Priority support, straight from our team'] },
@@ -55,11 +55,11 @@ export const cardLimit = (plan: PlanId, seats?: number | null): number => (plan 
 /** Plans that are paid (every design unlocked, no badge). */
 export const isPaid = (plan: PlanId) => plan !== 'free';
 
-/** Done-for-you work by Finesse Media (OKUNAMI Studio). Studio cards are hosted on OKUNAMI: a custom card needs Pro or Pro Plus, a custom team design needs Business.
+/** Done-for-you work by Finesse Media (OKUNAMI Studio). Studio cards are hosted on OKUNAMI: a custom card needs Pro or Care, a custom team design needs Business.
     Custom designs never include AI agents; agents are a-la-carte, $50 each (AGENT_PRICE), plus prepaid credits.
     `includes` lists only what has been approved for each package: add to it when you confirm more. */
 export const STUDIO = [
-  { id: 'signature', name: 'Custom card', from: 149, needs: 'One-time fee. Your card also needs an OKUNAMI Pro or Pro Plus subscription, billed separately.',
+  { id: 'signature', name: 'Custom card', from: 149, needs: 'One-time fee. Your card also needs an OKUNAMI Pro or Care subscription, billed separately.',
     blurb: 'We design your card from scratch in your exact brand.',
     includes: ['A card designed from scratch in your exact brand', 'Custom animation', 'Copywriting', 'Full setup', 'One round of revisions'] },
   { id: 'portrait', name: 'Living Portrait', from: 49,

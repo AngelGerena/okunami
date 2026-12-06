@@ -210,7 +210,7 @@ export default function Landing() {
               <p>{t("Build your own card in about five minutes, and change it whenever you like.")}</p>
               <ul>
                 <li><Check size={16} aria-hidden /> {t("Start free, no credit card")}</li>
-                <li><Check size={16} aria-hidden /> {t("Pro is $8 a month, Pro Plus is $16 and Business is $6 a card.")}</li>
+                <li><Check size={16} aria-hidden /> {t("Pro is $8 a month, Care is $16 and Business is $6 a card.")}</li>
                 <li><Check size={16} aria-hidden /> {t("You edit it yourself, any time")}</li>
               </ul>
               <Link to="/signup" className="mx-btn mx-btn--pink">{t("Start free")} <ArrowRight size={18} aria-hidden /></Link>
@@ -223,7 +223,7 @@ export default function Landing() {
                 {founding
                   ? <li><Check size={16} aria-hidden /> <span>{rich(t("<b>Founding 50:</b> custom design {price} instead of {base}. {left} of {spots} spots left, ends Dec 31.", { price: dollars(studio.cents), base: dollars(studio.regular), left: studio.left, spots: studio.spots }), { b: (c) => <b>{c}</b> })}</span></li>
                   : <li><Check size={16} aria-hidden /> {t("Custom card from $149, custom team design $249")}</li>}
-                <li><Check size={16} aria-hidden /> {t("Plus an OKUNAMI Pro, Pro Plus or Business subscription, which every Studio card needs")}</li>
+                <li><Check size={16} aria-hidden /> {t("Plus an OKUNAMI Pro, Care or Business subscription, which every Studio card needs")}</li>
                 <li><Check size={16} aria-hidden /> {t("We handle the design, copy and setup")}</li>
               </ul>
               <button type="button" className="mx-btn mx-btn--ghost" onClick={() => jump('studio')}>{t("See what Studio includes")} <ArrowRight size={18} aria-hidden /></button>
@@ -295,9 +295,9 @@ export default function Landing() {
                   </dd>
                   <dd className="mx-pay__inc">{rich(t("<b>AI agents are separate.</b> Custom AI agents start at ${price} each. See AI agents below.", { price: AGENT_PRICE }), { b: (c) => <strong>{c}</strong> })}</dd>
                 </div>
-                <div>{rich(t("<x1>OKUNAMI subscription</x1><x2>Required for every Studio card: Pro at ${price} a month, Pro Plus at ${price2} a month, or Business at ${price3} a card a month.</x2>", { price: PLANS[1].price, price2: PLANS[2].price, price3: PLANS[3].price }), { x1: (c) => <dt>{c}</dt>, x2: (c) => <dd>{c}</dd> })}</div>
+                <div>{rich(t("<x1>OKUNAMI subscription</x1><x2>Required for every Studio card: Pro at ${price} a month, Care at ${price2} a month, or Business at ${price3} a card a month.</x2>", { price: PLANS[1].price, price2: PLANS[2].price, price3: PLANS[3].price }), { x1: (c) => <dt>{c}</dt>, x2: (c) => <dd>{c}</dd> })}</div>
               </dl>
-              {founding && <p className="mx-founding">{rich(t("<b>Founding 50.</b> The first {spots} customers get a custom card designed for {price} instead of {base}. {left} spots left. Ends at {spots} spots or December 31, 2026, whichever comes first. Needs a Pro or Pro Plus plan. After that the price goes back to {base}. Teams on Business get the custom team design at ${team}.", { spots: studio.spots, price: dollars(studio.cents), base: dollars(studio.regular), left: studio.left, team: STUDIO[2].from }), { b: (c) => <b>{c}</b> })}</p>}
+              {founding && <p className="mx-founding">{rich(t("<b>Founding 50.</b> The first {spots} customers get a custom card designed for {price} instead of {base}. {left} spots left. Ends at {spots} spots or December 31, 2026, whichever comes first. Needs a Pro or Care plan. After that the price goes back to {base}. Teams on Business get the custom team design at ${team}.", { spots: studio.spots, price: dollars(studio.cents), base: dollars(studio.regular), left: studio.left, team: STUDIO[2].from }), { b: (c) => <b>{c}</b> })}</p>}
             </section>
             <section className="mx-studio__box" aria-labelledby="how-h">
               <h3 id="how-h">{t("How it works")}</h3>

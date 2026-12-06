@@ -31,7 +31,7 @@ export const CENTS: Record<Plan, Record<Interval, number>> = {
   plus: { month: 1600, year: 15900 },   // yearly = 2 months free (Nov 2026; was $149)
   team: { month: 600, year: 6000 },   // Business is PER CARD ($6 a month, $60 a year)
 };
-const NAMES: Record<Plan, string> = { pro: 'OKUNAMI Pro', plus: 'OKUNAMI Pro Plus', team: 'OKUNAMI Business (per card)' };
+const NAMES: Record<Plan, string> = { pro: 'OKUNAMI Pro', plus: 'OKUNAMI Care', team: 'OKUNAMI Business (per card)' };
 
 export const TEAM_MIN = 3;
 export const TEAM_MAX = 100;

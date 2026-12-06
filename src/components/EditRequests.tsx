@@ -6,7 +6,7 @@ import type { Card } from '../lib/types';
 import { rich, useT } from '../lib/i18n';
 import { useBackToClose } from '../lib/useBackToClose';
 
-/** Pro Plus: "Up to 2 small edits a month, done for you." A counter on the dashboard plus a short request form. */
+/** Care: "Up to 2 small edits a month, done for you." A counter on the dashboard plus a short request form. */
 export default function EditRequests({ cards, plan }: { cards: Card[] | null; plan: string }) {
   const { t, lang } = useT();
   const [st, setSt] = useState<EditsStatus | null>(null);

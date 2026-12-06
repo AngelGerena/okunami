@@ -1,6 +1,6 @@
 import { IS_DEMO, supabase } from './supabase';
 
-/* Pro Plus done-for-you edits: up to 2 small edits a month, made by Finesse Media.
+/* Care done-for-you edits: up to 2 small edits a month, made by Finesse Media.
    The browser reads its status through fc_edits_status and asks the okunami-edits edge function to save
    a request. The plan check and the monthly limit live on the server (fc_edit_submit). */
 
@@ -69,7 +69,7 @@ export const editsApi = {
   async request(r: { cardId: string | null; details: string; photoUrl?: string | null; lang: string }, demoPlan = 'free'): Promise<{ used: number; limit: number }> {
     if (IS_DEMO) {
       const s = demoStatus(demoPlan);
-      if (!s.allowed) throw new Error('Done-for-you edits come with Pro Plus.');
+      if (!s.allowed) throw new Error('Done-for-you edits come with Care.');
       if (s.used >= s.limit) throw new Error('You have used both edits this month. They reset on the 1st.');
       const row: DemoRow = { id: crypto.randomUUID(), details: r.details.trim(), photo_url: r.photoUrl ?? null, status: 'open', created_at: new Date().toISOString(), done_at: null, card_id: r.cardId, card_name: null, period: period() };
       demoSave([row, ...demoAll()]);

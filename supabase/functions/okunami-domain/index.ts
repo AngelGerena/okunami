@@ -1,4 +1,4 @@
-// okunami-domain: connect a domain the client already owns to their card (Pro Plus and Business).
+// okunami-domain: connect a domain the client already owns to their card (Care and Business).
 //
 // POST { action: 'request', cardId, domain, method: 'diy' | 'hookup' | 'register', provider?, phone? }
 //   diy       free. Saves the domain and returns the record to add.            -> { status, target }
@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
     const { data: card } = await db.from('fc_cards').select('id, slug, data, published').eq('id', String(body.cardId ?? '')).eq('owner_id', user.id).maybeSingle();
     if (!card) return json({ error: 'Card not found.' }, 404);
     const { data: profile } = await db.from('fc_profiles').select('plan, plan_interval, stripe_customer_id, email, full_name').eq('id', user.id).maybeSingle();
-    if (!['plus', 'team'].includes(profile?.plan ?? '')) return json({ error: 'Your own domain comes with Pro Plus and Business.' }, 403);
+    if (!['plus', 'team'].includes(profile?.plan ?? '')) return json({ error: 'Your own domain comes with Care and Business.' }, 403);
 
     const d = (card.data ?? {}) as Record<string, string>;
     const who = d.business || d.fullName || profile?.full_name || user.email || 'A client';
