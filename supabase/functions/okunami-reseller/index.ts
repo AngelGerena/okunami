@@ -112,9 +112,9 @@ const LEAD_PROPS = {
   phone: { type: 'string' }, email: { type: 'string' },
   address: { type: 'string' }, hours: { type: 'string', description: 'AM/PM format, e.g. Mon-Fri 9:00 AM - 6:00 PM' },
   pain_points: { type: 'string' }, wants: { type: 'string', description: 'What they want on their card' },
-  plan: { type: 'string', enum: ['pro', 'plus', 'team'] }, billing: { type: 'string', enum: ['month', 'year'] },
+  plan: { type: 'string', enum: ['pro', 'plus', 'team'], description: 'pro = Pro, plus = Care (the done-for-you plan, once called Pro Plus), team = Business' }, billing: { type: 'string', enum: ['month', 'year'] },
   seats: { type: 'integer', description: 'Business only, 3 or more cards' },
-  studio: { type: 'boolean', description: 'true if they want a custom design: the custom card for Pro or Pro Plus (Founding 50 price while open), or the custom team design for Business' },
+  studio: { type: 'boolean', description: 'true if they want a custom design: the custom card for Pro or Care (Founding 50 price while open), or the custom team design for Business' },
 };
 const TOOLS = [
   {
@@ -224,7 +224,7 @@ async function pay(b: Record<string, unknown>) {
   const method = b.method === 'zelle' ? 'zelle' : b.method === 'applecash' ? 'applecash' : b.method === 'klarna' ? 'klarna' : 'card';
   const base = planCents(plan, billing, seats ?? 1);
 
-  // Custom design, charged once with the plan. Pro and Pro Plus get the custom card: hold a Founding 50 spot,
+  // Custom design, charged once with the plan. Pro and Care get the custom card: hold a Founding 50 spot,
   // or fall back to the regular price. Business gets the custom team design (no founding discount).
   const wantsStudio = b.studio === true || (b.studio === undefined && lead.studio === true);
   let studioCents = 0, claimId: number | null = null, founding = false, teamDesign = false, regularCents = 14900;

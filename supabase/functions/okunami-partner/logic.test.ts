@@ -13,7 +13,7 @@ Deno.test('token round trip, wrong hash, expired, tampered', () => {
 
 Deno.test('flat design and agent fees, 30% of first 12 months, cleared after 30 days, clawback', () => {
   const now = new Date('2026-12-20T12:00:00Z');
-  // $149 custom card + Pro Plus yearly $159, paid 40 days ago: $15 + 30% of 159 = 15.00 + 47.70, cleared
+  // $149 custom card + Care yearly $159, paid 40 days ago: $15 + 30% of 159 = 15.00 + 47.70, cleared
   let e = earning({ status: 'paid', studio: true, studio_cents: 14900, amount_cents: 30800, plan: 'plus', billing: 'year', paid_at: '2026-11-10T10:00:00Z' }, now);
   eq([e.design_c, e.plan_c, e.earned, e.cleared, e.owed, e.state], [1500, 4770, 6270, true, 6270, 'ready'], 'custom card + yearly');
   // Founding $99 card pays the same $15
@@ -25,7 +25,7 @@ Deno.test('flat design and agent fees, 30% of first 12 months, cleared after 30 
   // same, paid 5 days ago: pending
   e = earning({ status: 'paid', studio: true, studio_cents: 14900, amount_cents: 30800, plan: 'plus', billing: 'year', paid_at: '2026-12-15T10:00:00Z' }, now);
   eq([e.state, e.owed], ['pending', 0], 'within 30 days');
-  // monthly Pro Plus $16, 15 payments recorded: capped at 12 -> 30% of 192 = 57.60
+  // monthly Care $16, 15 payments recorded: capped at 12 -> 30% of 192 = 57.60
   e = earning({ status: 'paid', amount_cents: 1600, plan: 'plus', billing: 'month', plan_payments: 15, paid_at: '2026-01-01T00:00:00Z' }, now);
   eq([e.payments, e.plan_c], [12, 5760], 'monthly capped at 12');
   // already paid out

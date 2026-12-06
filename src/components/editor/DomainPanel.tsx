@@ -11,7 +11,7 @@ import { sfx } from '../../lib/sfx';
 import { rich, useT } from '../../lib/i18n';
 
 /* "Your own domain" on the Publish step: connect a domain the owner already owns (vcard.theirsite.com).
-   Pro Plus and Business. Lite and Pro see the option locked, with a way to upgrade. */
+   Care and Business. Lite and Pro see the option locked, with a way to upgrade. */
 
 function CopyBtn({ text }: { text: string }) {
   const { t } = useT();
@@ -91,7 +91,7 @@ export default function DomainPanel({ card, onChange }: { card: Card; onChange?:
       <Section title={t("Your own domain")} hint={t("Use a website you already own, like vcard.yourbusiness.com.")}>
         <div className="dom-lock">
           <span className="dom-lock__ic"><Lock size={18} /></span>
-          <div><b>{t("Comes with Pro Plus and Business")}</b><small>{t("Your QR code and Share button would both use your own domain.")}</small></div>
+          <div><b>{t("Comes with Care and Business")}</b><small>{t("Your QR code and Share button would both use your own domain.")}</small></div>
           <button type="button" className="btn btn--gold btn--sm" onClick={upgrade}><Crown size={14} /> {t("Upgrade")}</button>
         </div>
       </Section>

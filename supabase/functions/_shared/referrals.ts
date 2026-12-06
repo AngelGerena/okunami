@@ -21,7 +21,7 @@ const idOf = (v: unknown): string | null => (typeof v === 'string' ? v : (v as {
 
 /* ---------- alerts shared with okunami-reseller ---------- */
 export function leadLines(l: Lead) {
-  const plan = l.plan ? `${l.plan === 'team' ? 'Business' : l.plan === 'plus' ? 'Pro Plus' : 'Pro'} ${l.billing === 'year' ? 'yearly' : 'monthly'}${l.plan === 'team' ? `, ${l.seats} cards` : ''}` : 'not chosen yet';
+  const plan = l.plan ? `${l.plan === 'team' ? 'Business' : l.plan === 'plus' ? 'Care' : 'Pro'} ${l.billing === 'year' ? 'yearly' : 'monthly'}${l.plan === 'team' ? `, ${l.seats} cards` : ''}` : 'not chosen yet';
   return [
     `Name: ${l.full_name ?? '-'}`, `Business: ${l.business_name ?? '-'} (${l.business_type ?? '-'})`,
     `Phone: ${l.phone ?? '-'}`, `Email: ${l.email ?? '-'}`, `Address: ${l.address ?? '-'}`, `Hours: ${l.hours ?? '-'}`,
@@ -62,7 +62,7 @@ export async function creditReferral(db: SupabaseClient, userId: string, s: {
       stripe_customer_id: s.customer ?? null, stripe_subscription_id: s.subscription ?? null,
     };
     const partner = PARTNERS[reseller];
-    const what = `${s.plan === 'plus' ? 'Pro Plus' : s.plan === 'team' ? `Business (${s.seats ?? '?'} cards)` : 'Pro'} ${billing === 'year' ? 'yearly' : 'monthly'}, ${money(s.amountCents)}`;
+    const what = `${s.plan === 'plus' ? 'Care' : s.plan === 'team' ? `Business (${s.seats ?? '?'} cards)` : 'Pro'} ${billing === 'year' ? 'yearly' : 'monthly'}, ${money(s.amountCents)}`;
     const announce = () => partnerEmail([alertTo(), partner.email], `New okunami.pro sale for ${partner.name}: ${p.email ?? 'new client'}`,
       [`${p.email ?? 'A new client'} signed up on okunami.pro with ${partner.name}'s link or code and paid for ${what}.`,
        'It is on the partner dashboard now: https://okunami.pro/socio/']);
