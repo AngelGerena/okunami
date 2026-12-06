@@ -21,7 +21,7 @@
       if(!img.dataset.enSrc) img.dataset.enSrc = img.getAttribute("src");
       img.src = es ? img.dataset.esSrc : img.dataset.enSrc;
     });
-    card.querySelectorAll("[data-cat]").forEach(function(a){ a.href = es ? (a.dataset.esHref || "files/catalog-es.pdf") : (a.dataset.enHref || "files/catalog-en.pdf"); });
+    card.querySelectorAll("[data-cat]").forEach(function(a){ a.href = es ? (a.dataset.esHref || "files/one-more-catalog-es.pdf") : (a.dataset.enHref || "files/one-more-catalog-en.pdf"); });
     card.querySelectorAll("[data-order]").forEach(function(o){ o.href = FX.wa + encodeURIComponent(es ? ORDER_ES : ORDER_EN); });
     card.dataset.lang = es ? "es" : "en";
     card.setAttribute("lang", es ? "es" : "en");

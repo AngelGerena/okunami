@@ -453,8 +453,8 @@
       { k: "products", type: "list", label: ["Products shown (one per line)", "Productos que se muestran (uno por línea)"], def: "Sornie Collagen Patch\nSornie Anti-Aging Mask\nGlutaMore\nPainless Night\nSlimStyle\nOmevia\nB12 Plus\nDekamin\nMelatonin Plus\nLadies Night\nGentlemen Night" }
     ]},
     { group: ["Catalogs", "Catálogos"], items: [
-      { k: "catalog_en", type: "pdf", kind: "catalog_en", label: ["English catalog (PDF)", "Catálogo en inglés (PDF)"], def: "../files/catalog-en.pdf" },
-      { k: "catalog_es", type: "pdf", kind: "catalog_es", label: ["Spanish catalog (PDF)", "Catálogo en español (PDF)"], def: "../files/catalog-es.pdf" },
+      { k: "catalog_en", type: "pdf", kind: "catalog_en", label: ["English catalog (PDF)", "Catálogo en inglés (PDF)"], def: "../files/one-more-catalog-en.pdf" },
+      { k: "catalog_es", type: "pdf", kind: "catalog_es", label: ["Spanish catalog (PDF)", "Catálogo en español (PDF)"], def: "../files/one-more-catalog-es.pdf" },
       { k: "cover_en", type: "image", kind: "cover_en", label: ["Catalog cover, English", "Portada del catálogo, inglés"], def: "../images/catalog-en.jpg" },
       { k: "cover_es", type: "image", kind: "cover_es", label: ["Catalog cover, Spanish", "Portada del catálogo, español"], def: "../images/catalog-es.jpg" }
     ]},
