@@ -39,8 +39,8 @@
     if (d.catalog_es) card.querySelectorAll('a[href$="catalog-es.pdf"], a[data-cat-es]').forEach(function (a) { a.href = d.catalog_es; a.setAttribute("data-cat-es", ""); });
     var cover = $(".cover");
     if (cover) {
-      cover.dataset.enHref = d.catalog_en || cover.dataset.enHref || "files/catalog-en.pdf";
-      cover.dataset.esHref = d.catalog_es || cover.dataset.esHref || "files/catalog-es.pdf";
+      cover.dataset.enHref = d.catalog_en || cover.dataset.enHref || "files/one-more-catalog-en.pdf";
+      cover.dataset.esHref = d.catalog_es || cover.dataset.esHref || "files/one-more-catalog-es.pdf";
       cover.href = card.dataset.lang === "es" ? cover.dataset.esHref : cover.dataset.enHref;
       var ci = cover.querySelector("img");
       if (ci && d.cover_en) { ci.dataset.enSrc = d.cover_en; if (card.dataset.lang !== "es") ci.src = d.cover_en; }
