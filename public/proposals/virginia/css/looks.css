@@ -1,0 +1,93 @@
+/* Virginia - 4 card looks (OKUNAMI proposal). One working card, restyled per look.
+   Palette: the U-MUVO white, lime and forest green used on the Emely & Felix and Nora & Angel cards,
+   with a touch of gold on the Gold Seal look. 1. Editorial is the base style (style.css .l4). */
+:root{
+  --gold:#b48a3c;--gold-2:#d9b56a;
+  --candy-gold:linear-gradient(180deg,#f6e3ad 0%,#e1bf6c 46%,#cfa752 54%,#b98f3d 100%);
+  --script:"Great Vibes",cursive;
+}
+.proposal .stage{padding-top:14px}
+@media (max-width:479px){.proposal .stage{padding:10px 0 0}.proposal .card{border-radius:22px 22px 0 0;max-width:none}}
+
+/* hidden by default, each look turns on what it needs */
+.seal-ring{display:none}
+.frame{position:relative}
+.btn[hidden]{display:none!important}
+.card:not(.has-mail) .actions{grid-template-columns:repeat(3,1fr)}
+.lk-seal .card:not(.has-mail) .actions,.lk-seal .card .actions{grid-template-columns:1fr}
+.lk-signature .card:not(.has-mail) .actions{grid-template-columns:1fr 1fr 1fr}
+.lk-signature .card:not(.has-mail) .actions .btn:not(.save){flex-direction:column;gap:4px;font-size:13.5px}
+
+/* ================= 1. EDITORIAL: full photo fading to white, big name (Emely & Felix's look) ================= */
+.lk-editorial .photo{object-position:50% 10%}
+
+/* ================= 2. SPOTLIGHT: bold green slant hero, full-width photo, name in white ================= */
+.lk-spotlight .card{background:#fff}
+.lk-spotlight .hero{background:linear-gradient(160deg,#1f6b38 0%,var(--forest) 70%);padding:0 0 70px;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),0 100%)}
+.lk-spotlight .photo{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
+.lk-spotlight .lang{background:rgba(15,61,34,.55);color:#fff;border-color:rgba(255,255,255,.35)}
+.lk-spotlight .over{margin-top:-96px;padding:0 22px;text-align:left}
+.lk-spotlight .over .logo{width:42%;margin-bottom:8px;filter:brightness(0) invert(1)}
+.lk-spotlight h1{font-size:50px;line-height:.98;letter-spacing:-.03em;color:#fff}
+.lk-spotlight h1::after{content:"";display:block;width:64px;height:5px;border-radius:5px;background:var(--lime);margin-top:12px}
+.lk-spotlight .role{color:#d9ecc6}
+.lk-spotlight .role i{background:rgba(255,255,255,.35)}
+.lk-spotlight .body{margin-top:-30px;position:relative}
+.lk-spotlight .actions{background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 16px 30px -22px rgba(15,61,34,.9)}
+.lk-spotlight .panel{border-radius:24px}
+
+/* ================= 3. GOLD SEAL: round portrait in an engraved ring, list buttons ================= */
+.lk-seal .card{background:radial-gradient(120% 60% at 50% 0%,var(--lime-soft) 0%,#fff 60%)}
+.lk-seal .hero{padding:26px 18px 0;text-align:center}
+.lk-seal .frame{width:286px;height:286px;margin:4px auto 0}
+.lk-seal .photo{position:absolute;inset:38px;width:210px;height:210px;border-radius:50%;object-fit:cover;object-position:50% 14%;-webkit-mask-image:none;mask-image:none;box-shadow:0 0 0 4px #fff,0 16px 30px -16px rgba(80,50,10,.8)}
+.lk-seal .seal-ring{display:block;position:absolute;inset:-7px;width:300px;height:300px;animation:sealspin 60s linear infinite}
+.lk-seal .seal-ring .sr-o{fill:none;stroke:var(--gold);stroke-width:2}
+.lk-seal .seal-ring .sr-i{fill:none;stroke:var(--gold-2);stroke-width:1}
+.lk-seal .seal-ring text{font:600 12.5px var(--body);letter-spacing:.26em;fill:var(--gold)}
+@keyframes sealspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.lk-seal .seal-ring{animation:none}}
+.lk-seal .lang{background:#fff;color:var(--forest)}
+.lk-seal .over{margin-top:0;padding:16px 4px 0;text-align:center}
+.lk-seal .over .logo{width:38%;margin:0 auto 10px}
+.lk-seal h1{font:600 40px/1.02 var(--serif);color:var(--forest)}
+.lk-seal h1 em{font-style:italic;color:var(--gold)}
+.lk-seal h1::after{content:"";display:block;width:44px;height:44px;margin:12px auto 0;background:none;border-top:1px solid var(--gold-2);width:90px;height:0}
+.lk-seal .role{text-align:center}
+.lk-seal .actions{grid-template-columns:1fr;gap:8px}
+.lk-seal .btn{flex-direction:row;justify-content:flex-start;gap:14px;min-height:56px;padding:0 18px;border-radius:16px;font-size:15.5px;position:relative}
+.lk-seal .btn:not(.save)::after{content:"\203A\FE0E";position:absolute;right:18px;font-size:24px;color:var(--gold);line-height:1}
+.lk-seal .actions .btn:not(.save){background:linear-gradient(180deg,#ffffff 0%,#f8fcf2 50%,#eef7e1 100%);color:var(--forest);border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff,0 8px 16px -14px rgba(80,50,10,.7)}
+.lk-seal .actions .btn:not(.save) .ico{width:22px;height:22px;color:var(--gold)}
+.lk-seal .actions .btn.wa .ico{color:#1f9d55}
+.lk-seal .btn.save{justify-content:center;background:var(--candy-gold);color:#3d2608;border-radius:16px}
+.lk-seal .btn.save .ico{color:#3d2608}
+.lk-seal .panel{background:#fff;border-color:var(--line)}
+.lk-seal .panel h2{font-family:var(--serif);font-weight:600}
+.lk-seal .sec{color:var(--gold)}
+.lk-seal .qr{border-color:var(--gold-2)}
+
+/* ================= 4. SIGNATURE: wide photo, curved lime divider, stacked script names ================= */
+.lk-signature .card{background:#fff}
+.lk-signature .hero{position:relative}
+.lk-signature .photo{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 0%;-webkit-mask-image:none;mask-image:none}
+.lk-signature .frame::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-1px;height:64px;background:#fff;border-radius:100% 100% 0 0/100% 100% 0 0;box-shadow:0 -6px 0 0 var(--lime)}
+.lk-signature .lang{background:rgba(255,255,255,.9)}
+.lk-signature .over{margin-top:-20px;padding:0 20px;text-align:center;position:relative;z-index:1}
+.lk-signature .over .logo{width:36%;margin:0 auto 6px}
+.lk-signature h1{display:flex;flex-direction:column;align-items:center;font:700 44px/.9 var(--display);letter-spacing:-.02em;color:var(--forest)}
+.lk-signature h1 em{font:400 46px/.9 var(--script);color:var(--lime);margin:4px 0 2px;filter:saturate(1.3) brightness(.85)}
+.lk-signature h1::after{display:none}
+.lk-signature .role{margin-top:12px}
+.lk-signature .actions{grid-template-columns:1fr 1fr;gap:8px}
+.lk-signature .btn{flex-direction:row;min-height:58px;border-radius:16px;font-size:15px;gap:8px}
+.lk-signature .actions .btn.wa{background:var(--candy);color:#fff}
+.lk-signature .actions .btn.wa .ico{color:#fff}
+.lk-signature .btn.save{background:var(--forest);border-radius:16px}
+.lk-signature .panel{border-radius:26px;background:linear-gradient(180deg,var(--mint),#fff)}
+
+/* Proposal footer: note to Virginia and Angel's contact line */
+.prop-foot{max-width:440px;margin:0 auto;padding:22px 20px 34px;text-align:center;color:var(--muted);font-size:14px;line-height:1.55}
+.prop-foot p{margin:0 0 10px}
+.prop-foot a{color:var(--forest);font-weight:600;text-decoration:none}
+.prop-angel{font-size:13px}
