@@ -28,7 +28,7 @@
 
   var T = {
     en: {
-      kicker: "Virginia · U-MUVO", title: "Natural Wellness Quiz", close: "Close", back: "Back", next: "Next",
+      kicker: "Virginia Lebron · U-MUVO", title: "Natural Wellness Quiz", close: "Close", back: "Back", next: "Next",
       step: function (a, b) { return "Question " + a + " of " + b; },
       qs: [
         { k: "goal", q: "What would you most like to feel better?", o: [
@@ -57,7 +57,7 @@
       }
     },
     es: {
-      kicker: "Virginia · U-MUVO", title: "Quiz de Bienestar Natural", close: "Cerrar", back: "Atrás", next: "Siguiente",
+      kicker: "Virginia Lebron · U-MUVO", title: "Quiz de Bienestar Natural", close: "Cerrar", back: "Atrás", next: "Siguiente",
       step: function (a, b) { return "Pregunta " + a + " de " + b; },
       qs: [
         { k: "goal", q: "¿Qué te gustaría sentir mejor?", o: [

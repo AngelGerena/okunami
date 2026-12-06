@@ -33,8 +33,8 @@
       { sel: "#view .tiles", t: ["Shortcuts", "Atajos"],
         d: ["Open the team library, edit your card, or see your card the way your customers see it.", "Abre la biblioteca del equipo, edita tu tarjeta o mira tu tarjeta como la ven tus clientes."] },
       { sel: null, t: ["Your secret door", "Tu puerta secreta"],
-        d: ["To come back here anytime: open your card, press and hold your name \"Virginia\" for 5 seconds and type your PIN. Customers never see it.",
-            "Para volver aquí cuando quieras: abre tu tarjeta, mantén presionado tu nombre \"Virginia\" por 5 segundos y escribe tu PIN. Los clientes nunca lo ven."] },
+        d: ["To come back here anytime: open your card, press and hold your name \"Virginia Lebron\" for 5 seconds and type your PIN. Customers never see it.",
+            "Para volver aquí cuando quieras: abre tu tarjeta, mantén presionado tu nombre \"Virginia Lebron\" por 5 segundos y escribe tu PIN. Los clientes nunca lo ven."] },
       { sel: "#tipsBtn", t: ["Need help again?", "¿Necesitas ayuda otra vez?"],
         d: ["Press this button anytime to replay the tips for the page you're on. Each page has its own short guide the first time you open it.",
             "Presiona este botón cuando quieras para repetir los consejos de la página donde estás. Cada página tiene su propia guía corta la primera vez que la abres."] }

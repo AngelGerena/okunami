@@ -439,7 +439,7 @@
   var FIELDS = [
     { group: ["Photo and name", "Foto y nombre"], items: [
       { k: "photo", type: "image", kind: "photo", label: ["Main photo", "Foto principal"], hint: ["A tall photo works best. We resize it for you.", "Una foto vertical se ve mejor. La ajustamos por ti."], def: "../images/portrait.jpg" },
-      { k: "name", label: ["Name on the card", "Nombre en la tarjeta"], def: "Virginia", max: 40 },
+      { k: "name", label: ["Name on the card", "Nombre en la tarjeta"], def: "Virginia Lebron", max: 40 },
       { k: "role", pair: true, label: ["Title", "Título"], def: ["Independent Distributor", "Distribuidora Independiente"], max: 40 },
       { k: "company", label: ["Company line", "Línea de la empresa"], def: "U·MUVO · One More International", max: 60 }
     ]},

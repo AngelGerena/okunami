@@ -7,7 +7,7 @@
 
   // Final card: a single look, no picker
   // Get your own vCard (to Angel). Stays in English in every language.
-  var own = "Hi Angel, I really like the vCard you made for Virginia, and I would like you to create one for me as well. Please contact me at your earliest convenience. Thank you!";
+  var own = "Hi Angel, I really like the vCard you made for Virginia Lebron, and I would like you to create one for me as well. Please contact me at your earliest convenience. Thank you!";
   document.querySelectorAll("[data-own]").forEach(function(a){ a.href = WA + encodeURIComponent(own); });
   document.querySelectorAll("[data-own-sms]").forEach(function(a){ a.href = SMS + encodeURIComponent(own); });
 
@@ -47,14 +47,14 @@
   // Booking pop-up (messages go to Virginia): calendar, AM/PM slots, details
   var bk = document.getElementById("bk"), lastBtn = null, bkEs = false;
   var T = {
-    en:{kicker:"Virginia · U-MUVO", title:"Book a free consultation", s1:"1. Pick the day", s2:"2. Pick the time", s3:"3. How can I help you?",
+    en:{kicker:"Virginia Lebron · U-MUVO", title:"Book a free consultation", s1:"1. Pick the day", s2:"2. Pick the time", s3:"3. How can I help you?",
       fName:"Your name", fCity:"City", fSize:"Best way to reach you", sms:"Text", close:"Close", prev:"Previous month", next:"Next month",
       months:["January","February","March","April","May","June","July","August","September","October","November","December"],
       dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
       types:["Product info","Place an order","Join the team","Business presentation","Video call"],
       sizes:["Phone call","Text message","WhatsApp","Email"], pick:"Pick a day and a time to send your request.",
       at:"at", none:"To be confirmed"},
-    es:{kicker:"Virginia · U-MUVO", title:"Agenda una consulta gratis", s1:"1. Elige el día", s2:"2. Elige la hora", s3:"3. ¿En qué te puedo ayudar?",
+    es:{kicker:"Virginia Lebron · U-MUVO", title:"Agenda una consulta gratis", s1:"1. Elige el día", s2:"2. Elige la hora", s3:"3. ¿En qué te puedo ayudar?",
       fName:"Tu nombre", fCity:"Ciudad", fSize:"Mejor forma de contactarte", sms:"Texto", close:"Cerrar", prev:"Mes anterior", next:"Mes siguiente",
       months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
       dow:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], days:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
@@ -191,7 +191,7 @@
 
   // Save Contact
   function vcfText(){
-    var d = window.CB_CONTENT || {}, nm = (d.name || "Virginia"), em = document.body.dataset.email || "";
+    var d = window.CB_CONTENT || {}, nm = (d.name || "Virginia Lebron"), em = document.body.dataset.email || "";
     var parts = nm.trim().split(/\s+/), last = parts.length > 1 ? parts.pop() : "", first = parts.join(" ");
     return ["BEGIN:VCARD","VERSION:3.0","N:" + last + ";" + first + ";;;","FN:" + nm,
     "ORG:" + (d.company || "U-MUVO · One More International"),
@@ -206,7 +206,7 @@
   document.querySelectorAll("[data-save]").forEach(function(b){
     b.addEventListener("click", function(){
       var url = URL.createObjectURL(new Blob([vcfText()], {type:"text/vcard;charset=utf-8"}));
-      var a = document.createElement("a"); a.href = url; a.download = (((window.CB_CONTENT || {}).name || "Virginia").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "contact") + ".vcf";
+      var a = document.createElement("a"); a.href = url; a.download = (((window.CB_CONTENT || {}).name || "Virginia Lebron").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "contact") + ".vcf";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
     });

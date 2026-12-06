@@ -17,7 +17,7 @@
     Object.keys(LOOKS).forEach(function (x) { document.body.classList.toggle("lk-" + x, x === k); });
     tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.look === k ? "true" : "false"); });
     note.textContent = LOOKS[k].note;
-    var msg = "Hi Angel, this is Virginia. Let's go with the " + LOOKS[k].name + " look for my U-MUVO card.";
+    var msg = "Hi Angel, this is Virginia Lebron. Let's go with the " + LOOKS[k].name + " look for my U-MUVO card.";
     wa.href = "https://wa.me/" + ANGEL + "?text=" + encodeURIComponent(msg);
     sms.href = "sms:+" + ANGEL + "?&body=" + encodeURIComponent(msg);
     try { history.replaceState(null, "", "?look=" + k); } catch (e) {}

@@ -1,5 +1,5 @@
 /* Hidden owner door (OKUNAMI back office).
-   Press and hold the name "Virginia" for 5 seconds -> PIN (who's-signing-in step is skipped when there is one owner)
+   Press and hold the name "Virginia Lebron" for 5 seconds -> PIN (who's-signing-in step is skipped when there is one owner)
    -> personal welcome -> back office. Visitors never see anything: the ring only appears after
    the first second of holding. The PIN is checked on the server, with a lockout after 5 misses. */
 (function () {
