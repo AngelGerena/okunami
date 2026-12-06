@@ -461,7 +461,7 @@
     { group: ["Join the team", "Únete al equipo"], items: [
       { k: "join_title", pair: true, label: ["Heading", "Título"], def: ["Join my team", "Únete a mi equipo"], max: 60 },
       { k: "join_lead", pair: true, area: true, label: ["Short description", "Descripción corta"], def: ["Build your own business with One More International, the company behind U·MUVO.", "Crea tu propio negocio con One More International, la compañía detrás de U·MUVO."], max: 240 },
-      { k: "join_link", type: "url", label: ["Join link", "Enlace para unirse"], hint: ["Your One More sign-up link. Must start with https://", "Tu enlace de inscripción de One More. Debe empezar con https://"], def: "" }
+      { k: "join_link", type: "url", label: ["Join link", "Enlace para unirse"], hint: ["Your One More sign-up link. Must start with https://", "Tu enlace de inscripción de One More. Debe empezar con https://"], def: "https://umuvoglobal.com/!iiqylqa" }
     ]}
   ];
   var ed = { saved: {}, draft: {}, loaded: false };
