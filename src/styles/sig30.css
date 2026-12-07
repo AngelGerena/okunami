@@ -1,0 +1,89 @@
+/* =================================================================
+   The Wellness Garden Collection (src/templates/sig30.tsx): Editorial,
+   Spotlight, Polaroid, Garden Arch, Bold Type and Glass Garden. Light
+   pages; the brand color for bands and names, the accent for bars,
+   tape, outlines and the side name. Every color is an element variable
+   (--c-*). Body, booking pop-up and sell buttons come from sig24, sig27
+   and sig28 (au-, wl-, wd- classes).
+   Prefixes: wg-, wge__, wgs__, wgp__, wga__, wgb__, wgg__.
+   ================================================================= */
+.tpl-wg .wl-hero { overflow: visible; }
+
+/* ---------------------------------------------------------------- 1 EDITORIAL */
+.tpl-wge .wl-hero { padding-bottom: 6px; }
+.wge__photo { -webkit-mask-image: linear-gradient(#000 62%, transparent 99%); mask-image: linear-gradient(#000 62%, transparent 99%); }
+.wge__img { object-position: 50% 10%; }
+.wge__id { position: relative; margin-top: -64px; padding: 0 22px; text-align: center; }
+.wge__mark { margin: 0 auto 10px; max-height: 42px; }
+.wge__name { font-size: clamp(40px, 13vw, 52px); line-height: .96; letter-spacing: -.03em; }
+
+/* ---------------------------------------------------------------- 2 SPOTLIGHT */
+.tpl-wgs .wl-hero { padding-bottom: 0; }
+.wgs__band { position: relative; padding-bottom: 72px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c-heroBand) 78%, #fff) 0%, var(--c-heroBand) 70%); }
+.wgs__photo { position: relative; aspect-ratio: 1 / 1.1; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent 98%); mask-image: linear-gradient(#000 60%, transparent 98%); }
+.wgs__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.wgs__id { position: relative; margin-top: -96px; padding: 0 22px; }
+.wgs__mark { max-width: 44%; max-height: 40px; margin-bottom: 8px; filter: brightness(0) invert(1); }
+.wgs__id .wl-word { color: var(--c-onBand); font-size: 14px; }
+.tpl-wgs .wgs__name { color: var(--c-onBand); font-size: clamp(40px, 13vw, 50px); line-height: .98; letter-spacing: -.03em; }
+.wgs__bar { display: block; width: 64px; height: 5px; border-radius: 5px; margin-top: 12px; background: var(--c-accentDetail); }
+.tpl-wgs .wd-role { color: color-mix(in srgb, var(--c-onBand) 84%, transparent); }
+.tpl-wgs .wl-hero { margin-bottom: -18px; }
+.tpl-wgs .au-grid { padding: 10px; border-radius: calc(var(--r-sm) + 10px); background: var(--c-pageBg); border: 1px solid var(--c-dividers); box-shadow: 0 16px 30px -22px rgba(var(--shadow-rgb), .9); }
+
+/* ---------------------------------------------------------------- 3 POLAROID */
+.tpl-wgp { background: linear-gradient(180deg, color-mix(in srgb, var(--c-accentDetail) 10%, var(--c-pageBg)) 0%, color-mix(in srgb, var(--c-accentDetail) 16%, var(--c-pageBg)) 30%, var(--c-pageBg) 62%); }
+.tpl-wgp .wl-hero { padding: 34px 20px 8px; text-align: center; }
+.wgp__print { position: relative; width: 76%; margin: 0 auto; padding: 12px 12px 58px; border-radius: 6px; background: #fff; transform: rotate(-3deg);
+  box-shadow: 0 22px 36px -20px rgba(var(--shadow-rgb), .65), 0 0 0 1px rgba(var(--shadow-rgb), .06); }
+.wgp__print .au-ratio { border-radius: 2px; }
+.wgp__img { object-position: 50% 12%; }
+.wgp__tape { position: absolute; z-index: 2; top: -13px; left: 50%; width: 104px; height: 28px; transform: translateX(-50%) rotate(4deg);
+  background: color-mix(in srgb, var(--c-accentDetail) 72%, transparent); box-shadow: 0 2px 4px rgba(var(--shadow-rgb), .14); }
+.wgp__cap { position: absolute; left: 8px; right: 8px; bottom: 12px; margin: 0; font-family: 'Great Vibes', cursive; font-size: 31px; line-height: 1; color: #1f2a22; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wgp__mark { margin: 26px auto 10px; max-height: 40px; }
+.tpl-wgp .wgp__name { font-weight: 600; font-size: clamp(34px, 11vw, 42px); }
+.wgp__rule { display: block; width: 48px; height: 4px; border-radius: 4px; margin: 12px auto 0; background: var(--c-accentDetail); }
+
+/* ---------------------------------------------------------------- 4 GARDEN ARCH */
+.tpl-wga .wl-hero { padding: 30px 24px 8px; text-align: center; }
+.wga__arch { position: relative; width: 74%; margin: 0 auto; aspect-ratio: 4 / 5; }
+.wga__line { position: absolute; inset: 0; transform: translate(12px, 12px); border: 2px solid var(--c-accentDetail); border-radius: 999px 999px 26px 26px; }
+.wga__photo { position: absolute; inset: 0; overflow: hidden; border-radius: 999px 999px 26px 26px; box-shadow: 0 18px 30px -20px rgba(var(--shadow-rgb), .75); }
+.wga__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.wga__photo .au-nophoto { display: block; width: 100%; height: 100%; }
+.wga__mark { margin: 30px auto 10px; max-height: 40px; }
+.tpl-wga .wga__name { font-size: clamp(36px, 11.5vw, 44px); line-height: 1; letter-spacing: -.025em; }
+.wga__rule { display: block; width: 48px; height: 4px; border-radius: 4px; margin: 12px auto 0; background: var(--c-accentDetail); }
+.tpl-wga .au-c { border-radius: 999px; }
+
+/* ---------------------------------------------------------------- 5 BOLD TYPE */
+.tpl-wgb .wl-hero { padding-bottom: 6px; }
+.wgb__top { position: relative; display: flex; background: color-mix(in srgb, var(--c-accentDetail) 14%, var(--c-pageBg)); }
+.wgb__side { flex: 0 0 22%; display: flex; align-items: center; justify-content: center; overflow: hidden; writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--f-display); font-weight: 800; font-size: min(72px, 17vw); line-height: 1; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  color: color-mix(in srgb, var(--c-accentDetail) 70%, var(--c-name)); }
+.wgb__photo { flex: 1; position: relative; aspect-ratio: 4 / 4.6; overflow: hidden; border-radius: 0 0 0 34px; }
+.wgb__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.wgb__photo .au-nophoto { position: absolute; inset: 0; }
+.wgb__id { padding: 22px 22px 0; }
+.wgb__mark { max-width: 46%; max-height: 40px; margin-bottom: 10px; }
+.tpl-wgb .wgb__name { font-size: clamp(38px, 12.5vw, 46px); line-height: .96; letter-spacing: -.03em; }
+.tpl-wgb .au-c { flex-direction: column; min-height: 86px; gap: 7px; border: 0; background: transparent; box-shadow: none; font-size: 13px; }
+.tpl-wgb .au-c__ic { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+  background: color-mix(in srgb, var(--c-accentDetail) 16%, var(--c-pageBg)); box-shadow: inset 0 0 0 1px var(--c-dividers); }
+.tpl-wgb .au-grid { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
+
+/* ---------------------------------------------------------------- 6 GLASS GARDEN */
+.tpl-wgg { background: linear-gradient(180deg, var(--c-pageBg) 0%, color-mix(in srgb, var(--c-accentDetail) 8%, var(--c-pageBg)) 100%); }
+.tpl-wgg .wl-hero { padding-bottom: 6px; }
+.wgg__img { object-position: 50% 8%; }
+.wgg__glass { position: relative; z-index: 2; margin: -138px 14px 0; padding: 18px 18px 16px; border-radius: 26px;
+  background: linear-gradient(160deg, rgba(255,255,255,.93) 0%, color-mix(in srgb, var(--c-accentDetail) 6%, rgba(255,255,255,.88)) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.95); box-shadow: 0 20px 40px -24px rgba(var(--shadow-rgb), .7), inset 0 1px 0 #fff; }
+.wgg__mark { max-width: 44%; max-height: 38px; margin-bottom: 8px; }
+.tpl-wgg .wgg__name { font-size: clamp(34px, 11vw, 40px); line-height: 1; letter-spacing: -.025em; }
+.wgg__bar { display: block; width: 48px; height: 4px; border-radius: 4px; margin-top: 10px; background: var(--c-accentDetail); }
+.tpl-wgg :is(.au-c, .au-panel) { background: rgba(255,255,255,.8); }
