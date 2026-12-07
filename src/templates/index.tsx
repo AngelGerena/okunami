@@ -41,6 +41,7 @@ import { Chat, Duotone, Intro, Local, MonoStudio, ServiceMenu, Sheet, Status, Tr
 import { SpaBlush, SpaBordeaux, SpaEucalyptus, SpaHinoki, SpaHotStone, SpaLinen, SpaMarble, SpaOnyx, SpaRecovery, SpaWashi } from './sig26';
 import { Executive, ForestBand, FreshLeaf, LimeGlass, ThePack } from './sig27';
 import { WdCurve, WdDuo, WdLounge, WdSeal } from './sig28';
+import { WgArch, WgBold, WgEditorial, WgGlass, WgPolaroid, WgSpotlight } from './sig30';
 import { DlBrowser, DlCandy, DlCover, DlGallery, DlGlass, DlHorizon, DlLens, DlLive, DlPrints, DlSheet, DlStamp, DlSwiss, DlTiles } from './sig29';
 
 export interface TemplateMeta { id: TemplateId; name: string; blurb: string; bestFor: string; niche?: string;
@@ -346,6 +347,12 @@ export const TEMPLATES: TemplateMeta[] = [
   { id: 'wdduo', name: 'Duo', niche: 'Wellness Sellers', blurb: 'A deep green slanted header over your photo and a contact row with round WhatsApp, Call, Text and Email buttons.', bestFor: 'Sellers who want people to reach them in one press' },
   { id: 'wdseal', name: 'Gold Seal', niche: 'Wellness Sellers', blurb: 'A round photo inside a slowly turning engraved ring with your brand name, and buttons stacked as a clean list.', bestFor: 'Team leaders and established distributors' },
   { id: 'wdcurve', name: 'Script Curve', niche: 'Wellness Sellers', blurb: 'A wide photo, a smooth accent curve and your name stacked big with a script ampersand.', bestFor: 'Couples, duos and fresh modern brands' },
+  { id: 'wgeditorial', name: 'Editorial', niche: 'Wellness Sellers', blurb: 'A full photo fading into the page and your name set big underneath.', bestFor: 'Sellers with a great photo' },
+  { id: 'wgspotlight', name: 'Spotlight', niche: 'Wellness Sellers', blurb: 'A deep green slanted header, your name in white over the photo and an accent bar.', bestFor: 'Solo distributors who want a bold first look' },
+  { id: 'wgpolaroid', name: 'Polaroid', niche: 'Wellness Sellers', blurb: 'A tilted instant print with tape, your first name in script and a serif name.', bestFor: 'Friendly, personal sellers' },
+  { id: 'wgarch', name: 'Garden Arch', niche: 'Wellness Sellers', blurb: 'An arch portrait with an offset accent outline and round pill buttons.', bestFor: 'Wellness and beauty sellers' },
+  { id: 'wgbold', name: 'Bold Type', niche: 'Wellness Sellers', blurb: 'Your first name set tall down the side of the photo and app-style round buttons.', bestFor: 'Modern sellers with a short first name' },
+  { id: 'wgglass', name: 'Glass Garden', niche: 'Wellness Sellers', blurb: 'A full photo with your name on a frosted glass panel.', bestFor: 'Sellers who want a soft, premium look' },
   // ---- Daylight collection (light designs for photographers and creative founders)
   { id: 'dllens', name: 'Daylight Lens', niche: 'Photo and Video', blurb: 'Your photo inside a lens barrel with rim text, an exposure line and a bold Save button.', bestFor: 'Photographers, videographers' },
   { id: 'dlsheet', name: 'Grease Pencil', niche: 'Photo and Video', blurb: 'A contact sheet with your frame circled in grease pencil, "this one!", and big stacked type.', bestFor: 'Photographers, creative studios' },
@@ -681,5 +688,6 @@ export const TEMPLATE_COMPONENTS: Record<TemplateId, () => ReactElement> = {
   spalinen: SpaLinen, spahotstone: SpaHotStone, spaeuca: SpaEucalyptus, spamarble: SpaMarble, spaonyx: SpaOnyx, spablush: SpaBlush, spabordeaux: SpaBordeaux, spawashi: SpaWashi, sparecovery: SpaRecovery, spahinoki: SpaHinoki,
   freshleaf: FreshLeaf, forestband: ForestBand, thepack: ThePack, executive: Executive, limeglass: LimeGlass,
   wdlounge: WdLounge, wdduo: WdDuo, wdseal: WdSeal, wdcurve: WdCurve,
+  wgeditorial: WgEditorial, wgspotlight: WgSpotlight, wgpolaroid: WgPolaroid, wgarch: WgArch, wgbold: WgBold, wgglass: WgGlass,
   dllens: DlLens, dlsheet: DlSheet, dlcover: DlCover, dlglass: DlGlass, dlswiss: DlSwiss, dlgallery: DlGallery, dlbrowser: DlBrowser, dlcandy: DlCandy, dllive: DlLive, dlprints: DlPrints, dlstamp: DlStamp, dltiles: DlTiles, dlhorizon: DlHorizon,
 };

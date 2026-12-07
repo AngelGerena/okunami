@@ -24,7 +24,7 @@ function Shell({ cls, a, children }: { cls: string; a: Au; children: ReactNode }
 }
 
 /** The name, with a joining "&" or "y" set in the accent (script in some designs). */
-function Name({ a, cls = '' }: { a: Au; cls?: string }) {
+export function Name({ a, cls = '' }: { a: Au; cls?: string }) {
   const m = a.name.match(/^(.+?)\s+(&|and|y)\s+(.+)$/i);
   return (
     <h1 className={`wl-name wd-name ${cls}`} {...el('name')}>
@@ -32,11 +32,11 @@ function Name({ a, cls = '' }: { a: Au; cls?: string }) {
     </h1>
   );
 }
-function Role({ a }: { a: Au }) {
+export function Role({ a }: { a: Au }) {
   return a.role ? <p className="wl-role wd-role" {...el('caption')}>{a.role}</p> : null;
 }
 
-function Wd({ cls, a, hero }: { cls: string; a: Au; hero: ReactNode }) {
+export function Wd({ cls, a, hero }: { cls: string; a: Au; hero: ReactNode }) {
   return (
     <Shell cls={cls} a={a}>
       <header className="wl-hero wd-hero">{hero}</header>
