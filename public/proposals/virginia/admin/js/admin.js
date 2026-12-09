@@ -445,7 +445,7 @@
     ]},
     { group: ["Contact", "Contacto"], items: [
       { k: "phone", type: "tel", label: ["Phone and WhatsApp", "Teléfono y WhatsApp"], hint: ["Used for Call, Text, WhatsApp, orders and bookings.", "Se usa para Llamar, Texto, WhatsApp, pedidos y citas."], def: "(407) 600-3816" },
-      { k: "email", type: "email", label: ["Email", "Correo"], hint: ["Add your email to show the Email button on your card.", "Agrega tu correo para mostrar el botón de Email en tu tarjeta."], def: "" }
+      { k: "email", type: "email", label: ["Email", "Correo"], hint: ["Add your email to show the Email button on your card.", "Agrega tu correo para mostrar el botón de Email en tu tarjeta."], def: "virginialebron10@yahoo.com" }
     ]},
     { group: ["Products", "Productos"], items: [
       { k: "shop_title", pair: true, label: ["Heading", "Título"], def: ["Feel the difference", "Siente la diferencia"], max: 60 },
