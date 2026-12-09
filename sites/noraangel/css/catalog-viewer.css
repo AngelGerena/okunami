@@ -1,0 +1,32 @@
+/* In-card catalog viewer: the One More catalog opens inside the card, page by page,
+   with a big "Back to the card" button. The phone's own back gesture closes it too. */
+.cv{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;background:var(--mint,#f6fbf1);color:var(--forest,#0f3d22);font-family:var(--body,Outfit,system-ui,sans-serif);animation:cvIn .22s ease-out}
+.cv[hidden]{display:none}
+@keyframes cvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cv-bar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#fff;border-bottom:1px solid var(--line,#dcebc9);box-shadow:0 6px 18px -14px rgba(15,61,34,.5)}
+.cv-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--candy,#1f7a3a);color:#fff;font:700 15px/1 var(--body,Outfit,system-ui,sans-serif);cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -8px rgba(15,61,34,.7)}
+.cv-back svg,.cv-dl svg,.cv-zx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cv-sp{flex:1;min-width:0}
+.cv-lang{display:inline-flex;padding:3px;border-radius:999px;background:var(--lime-soft,#eef7e1);border:1px solid #d6ebb4}
+.cv-lang button{min-width:40px;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--forest,#0f3d22);font:700 13px var(--body,Outfit,system-ui,sans-serif);cursor:pointer}
+.cv-lang button[aria-pressed="true"]{background:var(--candy-lime,#99cc45);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.cv-dl{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#dcebc9);background:#fff;color:var(--forest,#0f3d22);flex:none}
+.cv-scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 12px calc(28px + env(safe-area-inset-bottom,0px))}
+.cv-head{max-width:900px;margin:0 auto 12px;text-align:center}
+.cv-head h2{margin:0;font:800 clamp(20px,5.4vw,26px)/1.15 var(--body,Outfit,system-ui,sans-serif);letter-spacing:-.01em}
+.cv-head p{margin:6px auto 0;max-width:34em;font-size:14px;line-height:1.45;color:var(--muted,#5b6f60)}
+.cv-pages{max-width:900px;margin:0 auto;display:grid;gap:14px}
+.cv-page{position:relative;display:block;width:100%;padding:0;border:1px solid #e1eed2;border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 10px 22px -18px rgba(15,61,34,.6)}
+.cv-page img{display:block;width:100%;height:auto;aspect-ratio:1820/1286;background:#f1f6ea}
+.cv-num{position:absolute;left:8px;bottom:8px;min-width:28px;padding:3px 8px;border-radius:999px;background:rgba(15,61,34,.78);color:#fff;font:700 12px/1.3 var(--body,Outfit,system-ui,sans-serif);text-align:center}
+.cv-end{max-width:900px;margin:18px auto 0;display:grid;gap:10px}
+.cv-end .cv-back{justify-content:center;min-height:52px;font-size:16px}
+.cv-zoom{position:fixed;inset:0;z-index:2147483200;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cv-zoom[hidden]{display:none}
+.cv-zoom img{display:block;width:max(250vw,142vh,142dvh);max-width:none;height:auto}
+@media (min-width:700px){.cv-zoom img{width:max(160vw,142vh,142dvh)}}
+.cv-zx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#dcebc9);background:rgba(255,255,255,.96);color:var(--forest,#0f3d22);font:700 14px var(--body,Outfit,system-ui,sans-serif);cursor:pointer;box-shadow:0 8px 18px -10px rgba(15,61,34,.55)}
+.cv-zhint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(15,61,34,.85);color:#fff;font:600 13px var(--body,Outfit,system-ui,sans-serif);white-space:nowrap;pointer-events:none}
+.cv button:focus-visible,.cv a:focus-visible,.cv-zoom button:focus-visible{outline:3px solid var(--lime,#8dc63f);outline-offset:2px}
+html.cv-open,html.cv-open body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.cv{animation:none}}
