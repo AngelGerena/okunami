@@ -1,5 +1,6 @@
-/* In-card catalog viewer (OKUNAMI U-MUVO cards).
-   Any link to the built-in One More catalog (files/one-more-catalog-en.pdf or -es.pdf) opens here,
+/* In-card catalog viewer (OKUNAMI U-MUVO cards). Master copy: sites/virginialebron/js/catalog-viewer.js.
+   Any link to the built-in One More catalog (files/one-more-catalog-en.pdf / -es.pdf, or the older
+   files/catalog-en.pdf / -es.pdf names) opens here,
    inside the card, instead of a separate PDF tab: pages shown one under the other, press a page to
    read it up close, big "Back to the card" button, and the phone's own back gesture closes it.
    A catalog the owner uploads from the back office (another address) still opens as a normal PDF. */
@@ -12,8 +13,8 @@
     es: { back: "Volver a la tarjeta", title: "Catálogo U-MUVO", sub: "One More International. Presiona una página para leerla de cerca, o pon el teléfono de lado para verlas más grandes.",
           dl: "Descargar el PDF", page: "Página", close: "Cerrar", zhint: "Mueve la página con el dedo", lang: "Idioma del catálogo" }
   };
-  var RX = /\/files\/one-more-catalog-(en|es)\.pdf$/;
-  var ui = "en", cat = "en", opener = null, pushed = 0, saved = { en: 0, es: 0 };
+  var RX = /\/files\/((?:one-more-)?catalog)-(en|es)\.pdf$/;
+  var ui = "en", cat = "en", base = "one-more-catalog", opener = null, pushed = 0, saved = { en: 0, es: 0 };
 
   function cardLang() { var c = document.querySelector(".card"); return c && c.dataset.lang === "es" ? "es" : "en"; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -45,16 +46,16 @@
       '<span class="cv-sp"></span>' +
       '<div class="cv-lang" role="group" aria-label="' + esc(t.lang) + '"><button type="button" data-cv-lang="en" aria-pressed="' + (cat === "en") + '">EN</button>' +
       '<button type="button" data-cv-lang="es" aria-pressed="' + (cat === "es") + '">ES</button></div>' +
-      '<a class="cv-dl" href="files/one-more-catalog-' + cat + '.pdf" target="_blank" rel="noopener" data-cv-pdf aria-label="' + esc(t.dl) + '">' + ICO.dl + "</a></div>" +
+      '<a class="cv-dl" href="files/' + base + "-" + cat + '.pdf" target="_blank" rel="noopener" data-cv-pdf aria-label="' + esc(t.dl) + '">' + ICO.dl + "</a></div>" +
       '<div class="cv-scroll"><div class="cv-head"><h2>' + esc(t.title) + "</h2><p>" + esc(t.sub) + "</p></div>" +
       '<div class="cv-pages">' + pages + "</div>" +
       '<div class="cv-end"><button class="cv-back" type="button" data-cv-close>' + ICO.left + esc(t.back) + "</button></div></div>";
   }
   function scroller() { return cv.querySelector(".cv-scroll"); }
 
-  function open(lang, from) {
+  function open(lang, from, name) {
     if (!cv.hidden) return;
-    ui = cardLang(); cat = lang; opener = from || document.activeElement;
+    ui = cardLang(); cat = lang; base = name || base; opener = from || document.activeElement;
     render(); cv.hidden = false;
     document.documentElement.classList.add("cv-open");
     scroller().scrollTop = saved[cat] || 0;
@@ -107,7 +108,7 @@
     var m; try { m = new URL(a.href, location.href).pathname.match(RX); } catch (x) { m = null; }
     if (!m) return;
     e.preventDefault();
-    open(m[1], a);
+    open(m[2], a, m[1]);
   }, true);
 
   cv.addEventListener("click", function (e) {
