@@ -15,7 +15,7 @@
     { id: "l2", n: "Porcelain Arch", img: "camila-arch.jpg", note: "Gallery white with your portrait in a tall arch and a fine plum outline. Quiet luxury." },
     { id: "l3", n: "Lacquer", img: "camila.jpg", note: "Inspired by a polish bottle: deep rose gloss, a glossy ring around your photo and candy gloss buttons." },
     { id: "l4", n: "Ballet Almond", img: "desk.jpg", note: "Ballet pink with your photo framed in an almond nail shape. Soft, feminine and modern." },
-    { id: "l5", n: "Gold Crest", img: "camila.jpg", note: "White and gold with your crown crest and a double gold ring. Classic and royal." },
+    { id: "l5", n: "Swatch", img: "camila.jpg", note: "Inspired by a nail color chart: your portrait beside a column of almond polish swatches in your colors, bold modern type." },
     { id: "l6", n: "Pearl Glass", img: "hero-cam.jpg", note: "Iridescent pearl colors with a frosted glass panel floating over your photo." }
   ];
   var PALS = [
@@ -45,7 +45,7 @@
     store.set("nqc-pick", { look: look, pal: pal });
   }
   function applyPal() {
-    var P = PALS[pal], r = document.documentElement.style;
+    var P = PALS[pal], r = document.body.style;   /* on body so it wins over each look's own colors */
     ["bg", "surface", "brand", "soft", "deep", "accent", "ink", "muted", "line"].forEach(function (k) { if (P[k]) r.setProperty("--" + k, P[k]); else r.removeProperty("--" + k); });
     $$("#pals [data-p]").forEach(function (b) { b.setAttribute("aria-checked", String(+b.getAttribute("data-p") === pal)); });
     var tc = getComputedStyle(document.body).getPropertyValue("--brand").trim(); if (tc) $('meta[name="theme-color"]').content = tc;
