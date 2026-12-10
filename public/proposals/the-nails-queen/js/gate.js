@@ -9,7 +9,7 @@
   var HOLD_MS = 5000, SHOW_RING_AFTER = 900;
   var PIN = "0534";                 /* preview only: last 4 of the business phone */
   var SCRIPT = document.currentScript, ADMIN_URL = (SCRIPT && SCRIPT.getAttribute("data-admin")) || "admin/";
-  var USERS = [{ id: "camila", name: "Camila" }, { id: "team", name: "Team" }];
+  var USERS = [{ id: "camila", name: "Camila" }];   /* add team members here when she has a team */
   var MAX_TRIES = 5, LOCK_MS = 60000;
 
   var TX = {
@@ -138,7 +138,7 @@
     entry += k; render();
     if (entry.length === 4) {
       setTimeout(function () {
-        if (entry === PIN) { tries = 0; renderWho(); }
+        if (entry === PIN) { tries = 0; if (USERS.length === 1) signIn(USERS[0]); else renderWho(); }   /* one owner: skip "Who's signing in?" */
         else {
           tries++; entry = "";
           if (tries >= MAX_TRIES) { lockedUntil = Date.now() + LOCK_MS; tries = 0; render(t("locked"), true); }
@@ -148,16 +148,18 @@
       }, 160);
     }
   }
+  function signIn(user) {
+    try { localStorage.setItem("nqc-admin-user", user.name); sessionStorage.setItem("nqc-owner", "1"); } catch (x) {}
+    ov.querySelector(".gate-card").innerHTML = '<div class="gate-go"><span class="gate-spin"></span>' + t("opening") + "</div>";
+    setTimeout(function () { location.href = ADMIN_URL; }, 450);
+  }
   document.addEventListener("click", function (e) {
     if (!ov) return;
     var k = e.target.closest("[data-k]"), u = e.target.closest("[data-u]");
     if (k) { e.preventDefault(); press(k.getAttribute("data-k")); }
     else if (u) {
       e.preventDefault();
-      var who = u.getAttribute("data-u"), user = USERS.filter(function (x) { return x.id === who; })[0];
-      try { localStorage.setItem("nqc-admin-user", user.name); sessionStorage.setItem("nqc-owner", "1"); } catch (x) {}
-      ov.querySelector(".gate-card").innerHTML = '<div class="gate-go"><span class="gate-spin"></span>' + t("opening") + "</div>";
-      setTimeout(function () { location.href = ADMIN_URL; }, 450);
+      signIn(USERS.filter(function (x) { return x.id === u.getAttribute("data-u"); })[0]);
     }
   });
   document.addEventListener("keydown", function (e) {
