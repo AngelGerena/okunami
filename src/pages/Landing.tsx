@@ -96,7 +96,7 @@ export default function Landing() {
       {/* ---------------------------------------------------------------- nav */}
       <header className="mx-nav">
         <Brand tone="dark" />
-        <nav aria-label={t("Main")}><LangToggle tone="dark" />{rich(t("<x1>Niches</x1><x2>Designs</x2><x3>Pricing</x3><x4>Studio</x4><x5>Sign in</x5><x6>Start free</x6>"), { x1: (c) => <button type="button" className="mx-navlink" onClick={() => jump('niches')}>{c}</button>, x2: (c) => <button type="button" className="mx-navlink" onClick={() => jump('layouts')}>{c}</button>, x3: (c) => <button type="button" className="mx-navlink" onClick={() => jump('pricing')}>{c}</button>, x4: (c) => <button type="button" className="mx-navlink" onClick={() => jump('studio')}>{c}</button>, x5: (c) => <Link to="/login" className="mx-navlink">{c}</Link>, x6: (c) => <Link to="/signup" className="mx-btn mx-btn--pink mx-btn--sm">{c}</Link> })}</nav>
+        <nav aria-label={t("Main")}><LangToggle tone="dark" />{rich(t("<x1>Niches</x1><x2>Designs</x2><x3>Pricing</x3><x4>Studio</x4><x5>Sign in</x5><x6>Try it free</x6>"), { x1: (c) => <button type="button" className="mx-navlink" onClick={() => jump('niches')}>{c}</button>, x2: (c) => <button type="button" className="mx-navlink" onClick={() => jump('layouts')}>{c}</button>, x3: (c) => <button type="button" className="mx-navlink" onClick={() => jump('pricing')}>{c}</button>, x4: (c) => <button type="button" className="mx-navlink" onClick={() => jump('studio')}>{c}</button>, x5: (c) => <Link to="/login" className="mx-navlink">{c}</Link>, x6: (c) => <Link to="/signup" className="mx-btn mx-btn--pink mx-btn--sm">{c}</Link> })}</nav>
       </header>
 
       {/* ---------------------------------------------------------------- hero */}
@@ -107,7 +107,7 @@ export default function Landing() {
           <h1 className="mx-mega">{rich(t("Make <x1>your</x1> mark."), { x1: (c) => <span className="pink">{c}</span> })}</h1>
           <p className="mx-lede">{rich(t("Digital business cards that look like <b>your</b> brand, down to the last button. Barbers, salons, DJs, realtors, churches: pick your niche and walk out with a card people actually save."), { b: (c) => <b>{c}</b> })}</p>
           <div className="mx-ctas">
-            <Link to="/signup" className="mx-btn mx-btn--pink mx-btn--lg">{t("Build your card free")} <ArrowRight size={20} /></Link>
+            <Link to="/signup" className="mx-btn mx-btn--pink mx-btn--lg">{t("Try Pro free for 14 days")} <ArrowRight size={20} /></Link>
             <button type="button" className="mx-btn mx-btn--ghost mx-btn--lg" onClick={roll}><Dices size={20} /> {t("Roll a random look")}</button>
           </div>
           <ul className="mx-ticks">
@@ -209,11 +209,11 @@ export default function Landing() {
               <h3>{t("OKUNAMI")}</h3>
               <p>{t("Build your own card in about five minutes, and change it whenever you like.")}</p>
               <ul>
-                <li><Check size={16} aria-hidden /> {t("Start free, no credit card")}</li>
+                <li><Check size={16} aria-hidden /> {t("Try Pro free for 14 days, no credit card")}</li>
                 <li><Check size={16} aria-hidden /> {t("Pro is $8 a month, Care is $16 and Business is $6 a card.")}</li>
                 <li><Check size={16} aria-hidden /> {t("You edit it yourself, any time")}</li>
               </ul>
-              <Link to="/signup" className="mx-btn mx-btn--pink">{t("Start free")} <ArrowRight size={18} aria-hidden /></Link>
+              <Link to="/signup" className="mx-btn mx-btn--pink">{t("Try Pro free")} <ArrowRight size={18} aria-hidden /></Link>
             </article>
             <article className="mx-path mx-path--studio">
               <p className="mx-eyebrow">{t("Done for you")}</p>
@@ -234,7 +234,7 @@ export default function Landing() {
 
       {/* ---------------------------------------------------------------- pricing */}
       <section className="mx-pricing" id="pricing">
-        <h2 className="mx-h2 mx-h2--dark">{rich(t("Start free. <x1>Go loud</x1> for $8."), { x1: (c) => <span className="pinkdeep">{c}</span> })}</h2>
+        <h2 className="mx-h2 mx-h2--dark">{rich(t("Try Pro free. <x1>Go loud</x1> for $8."), { x1: (c) => <span className="pinkdeep">{c}</span> })}</h2>
         <div className="mx-bill" role="radiogroup" aria-label={t("Billing")}>
           <button type="button" role="radio" aria-checked={!yearly} className={!yearly ? 'on' : ''} onClick={() => setYearly(false)}>{t("Monthly")}</button>
           <button type="button" role="radio" aria-checked={yearly} className={yearly ? 'on' : ''} onClick={() => setYearly(true)}>{rich(t("Yearly <x1>2 months free</x1>"), { x1: (c) => <span>{c}</span> })}</button>
@@ -273,7 +273,7 @@ export default function Landing() {
                   </div>
                 )}
                 <ul>{p.features.map((f) => <li key={f}><Check size={16} /> {t(f, { designs: DESIGN_COUNT })}</li>)}</ul>
-                <Link to={p.price === 0 ? '/signup' : `/signup?plan=${p.id}&billing=${yearly ? 'year' : 'month'}${perCard ? `&cards=${cards}` : ''}`} className={`mx-btn ${featured ? 'mx-btn--navy' : 'mx-btn--pink'}`}>{p.price === 0 ? t('Start free') : t('Choose {name}', { name: t(p.name) })}</Link>
+                <Link to={p.price === 0 ? '/signup' : `/signup?plan=${p.id}&billing=${yearly ? 'year' : 'month'}${perCard ? `&cards=${cards}` : ''}`} className={`mx-btn ${featured ? 'mx-btn--navy' : 'mx-btn--pink'}`}>{p.price === 0 ? t('Try Pro free') : t('Choose {name}', { name: t(p.name) })}</Link>
               </article>
             );
           })}

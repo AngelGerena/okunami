@@ -22,7 +22,7 @@ export function NicheBadge({ id, onClick, size = 'md' }: { id: string; onClick?:
 /** Grouped, searchable niche chooser. Each chip shows how many designs it unlocks. */
 export default function NichePicker({ value, onPick, autoFocus }: { value: string; onPick: (n: Niche) => void; autoFocus?: boolean }) {
   const { t, lang } = useT();
-  const { plan } = usePlan();
+  const { look: plan } = usePlan();   // Pro looks while a Lite account is on its trial
   const [q, setQ] = useState('');
   const match = useMemo(() => {
     const t = q.trim().toLowerCase();
