@@ -1052,7 +1052,7 @@ export const ES: Record<string, string> = {
   "Pro trial<x1>{v}</x1>": "Prueba Pro<x1>{v}</x1>",
   "Ends tomorrow": "Termina mañana",
   "{n} days left": "Quedan {n} días",
-  "Every Pro design is unlocked and your badge is off. When the trial ends, your card stays online on Lite: 3 Lite designs and a small OKUNAMI badge. Upgrade any time to keep your Pro look.": "Todos los diseños Pro están desbloqueados y no llevas el sello. Cuando termine la prueba, tu tarjeta sigue en línea con Lite: 3 diseños Lite y un pequeño sello de OKUNAMI. Mejora cuando quieras para conservar tu diseño Pro.",
+  "Every Pro design is unlocked and your badge is off. When the trial ends, your card stays online on Lite: 3 Lite designs and a small OKUNAMI badge. Upgrade any time to keep your Pro look.": "Todos los diseños Pro están desbloqueados y no llevas la insignia. Cuando termine la prueba, tu tarjeta sigue en línea con Lite: 3 diseños Lite y una pequeña insignia de OKUNAMI. Mejora cuando quieras para conservar tu diseño Pro.",
   "<b>{name} is a Pro design, live on your free trial.</b><small>{n} days left. After that your live card shows {fallback} unless you upgrade.</small>": "<b>{name} es un diseño Pro, activo en tu prueba gratis.</b><small>Quedan {n} días. Después tu tarjeta mostrará {fallback} a menos que mejores tu plan.</small>",
   "<b>{name} is a Pro design, live on your free trial.</b><small>Your trial ends tomorrow. After that your live card shows {fallback} unless you upgrade.</small>": "<b>{name} es un diseño Pro, activo en tu prueba gratis.</b><small>Tu prueba termina mañana. Después tu tarjeta mostrará {fallback} a menos que mejores tu plan.</small>",
   "Keep it with Pro": "Consérvalo con Pro",

@@ -53,14 +53,14 @@ function message(stage: Stage, first: string, cardUrl: string | null) {
   };
   const es: Record<Stage, { lines: string[]; cta: string }> = {
     1: { lines: ['Tu prueba Pro gratis termina en 4 días.',
-                 'Cuando termine, no se cobra nada. Tu tarjeta sigue en línea con Lite, pero un diseño Pro cambia a un diseño Lite y vuelve el pequeño sello de OKUNAMI.',
+                 'Cuando termine, no se cobra nada. Tu tarjeta sigue en línea con Lite, pero un diseño Pro cambia a un diseño Lite y vuelve la pequeña insignia de OKUNAMI.',
                  'Para conservar tu diseño Pro, mejora tu plan cuando quieras. Pro cuesta $8 al mes y puedes cancelar cuando quieras.'],
          cta: 'Conservar mi diseño Pro' },
     2: { lines: ['Un aviso rápido: tu prueba Pro gratis termina mañana.',
-                 'Después tu tarjeta sigue en línea con Lite, con un diseño Lite y el pequeño sello de OKUNAMI. Si mejoras antes, nada cambia para quienes escanean tu tarjeta.'],
+                 'Después tu tarjeta sigue en línea con Lite, con un diseño Lite y la pequeña insignia de OKUNAMI. Si mejoras antes, nada cambia para quienes escanean tu tarjeta.'],
          cta: 'Mejorar a Pro' },
     3: { lines: ['Tu prueba Pro gratis terminó y no se cobró nada.',
-                 'Tu tarjeta sigue en línea con Lite, así que tu enlace y tu código QR siguen funcionando. Si usaba un diseño Pro, ahora muestra un diseño Lite con el pequeño sello de OKUNAMI.',
+                 'Tu tarjeta sigue en línea con Lite, así que tu enlace y tu código QR siguen funcionando. Si usaba un diseño Pro, ahora muestra un diseño Lite con la pequeña insignia de OKUNAMI.',
                  '¿Quieres recuperar tu diseño Pro? Mejora tu plan cuando quieras y vuelve al instante.'],
          cta: 'Recuperar mi diseño Pro' },
   };
