@@ -120,3 +120,33 @@ body.ob-lock{overflow:hidden}
 .fm-office{margin:14px auto 0;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(212,172,88,.6);background:transparent;color:#f0d68e;font:600 14.5px var(--body);cursor:pointer}
 .fm-office svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.ob-hole,.ob-switch span,.ob-switch span::after{transition:none}.ob-spin{animation-duration:2s}}
+
+/* real back office additions */
+.ob-spin.sm{width:16px;height:16px;border-width:2px;display:inline-block;vertical-align:middle}
+.ob-open{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ob-open input{position:absolute;opacity:0;width:1px;height:1px}
+.ob-open span{width:40px;height:24px;border-radius:999px;background:#d9cbbb;position:relative;transition:background .2s}
+.ob-open span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.ob-open input:checked+span{background:#b8892f}
+.ob-open input:checked+span::after{transform:translateX(16px)}
+.ob-open input:focus-visible+span{outline:2px solid #b8892f;outline-offset:2px}
+.ob-hours li{grid-template-columns:38px 46px minmax(0,1fr) 10px minmax(0,1fr)}
+.ob-closed{grid-column:3/6}
+.ob-at{display:flex;align-items:center;border:1px solid #e3d5c6;border-radius:14px;background:#faf6f1;padding-left:14px}
+.ob-at span{font-size:16px;color:#8a7a6e}
+.ob-at input[type=text]{border:0;background:transparent;padding-left:4px}
+.ob-mtext{display:grid;gap:8px;min-width:0}
+.ob-mtext .ob-btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.ob-hist{list-style:none;margin:0 0 12px;padding:0}
+.ob-hist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f0e6da;font-size:14.5px}
+.ob-hist li:last-child{border-bottom:0}
+.ob-pin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ob-pin input{width:100%;box-sizing:border-box;border:1px solid #e3d5c6;border-radius:14px;padding:12px;font:400 16px var(--body);background:#faf6f1;color:#2b211d;min-width:0}
+.ob-kpis .ob-go{grid-column:1/-1}
+/* what visitors see on the card */
+.ob-cardnote{display:grid;gap:4px}
+.ob-cardnote p{margin:0}
+.ob-cardnote .ob-st,.ob-cardnote .ob-hr{font-weight:600}
+.ob-cardnote .ob-hr{font-weight:500;color:#5a463b}
+.ob-cardnote .ob-bn{color:#2b211d}
+.ob-at input:focus{outline:none}.ob-at:focus-within{box-shadow:0 0 0 2px #b8892f}
