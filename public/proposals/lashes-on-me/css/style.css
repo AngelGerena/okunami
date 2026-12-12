@@ -272,3 +272,8 @@ button.booksy{width:100%;color:var(--ink)}
 .mrow b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .mrow .ico{width:16px;height:16px;color:var(--accent)}
 .mrow:active{background:var(--glass)}
+.pick-list{list-style:none;margin:6px 0 10px}
+.pick-list li{border-bottom:1px dashed #e3d7cd}
+.pick-list li:last-child{border-bottom:0}
+.pick-list .mrow{color:#1c1614;font-size:15px;min-height:54px}
+.pick-list .mrow .ico{color:#8f6420}
