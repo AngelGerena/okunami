@@ -110,7 +110,8 @@ a{color:inherit}
 .tile{position:relative;overflow:hidden;border-radius:22px;padding:14px 12px 14px;min-height:196px;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--tile1),var(--tile2));border:1px solid var(--glass-b);box-shadow:0 14px 30px -22px rgba(40,20,10,.55),inset 0 1px 0 rgba(255,255,255,.35)}
 .tile-art{position:absolute;right:-14px;top:18px;width:118px;height:118px;color:var(--accent);opacity:.32}
 .tile-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-b);color:var(--accent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative}
-.tile-ic svg{width:26px;height:26px}
+.tile-ic svg{width:26px;height:26px;stroke-width:2.2}
+.tile-art{stroke-width:1.6}
 .tile h3{font:600 19px/1.1 var(--serif);margin-top:auto;padding-top:26px;position:relative}
 .tile p{font-size:12.5px;line-height:1.35;color:var(--mut);margin-top:3px;position:relative}
 .tile .tile-price{font-weight:600;color:var(--ink);margin-top:5px}
@@ -224,3 +225,9 @@ body.bk-open{overflow:hidden}
 .fm-co{font-size:12px;color:#a8978a;margin-top:10px}
 .fm-co a{color:#f0d68e}
 @media (min-width:480px){.card{border-radius:0 0 28px 28px;margin-bottom:0}}
+
+/* Mocha Satin: larger, clearer service icons; background art kept clear of the text */
+.l1 .tile-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.6)}
+.l1 .tile-ic svg{width:48px;height:48px;stroke-width:2.6}
+.l1 .tile-art{width:84px;height:84px;right:-8px;top:10px;opacity:.22}
+.l1 .tile h3{padding-top:20px}
