@@ -6,6 +6,15 @@
   var CARD_URL = "https://okunami.pro/proposals/lashes-on-me/";
   var names = window.LOOK_NAMES || {}, notes = window.LOOK_NOTES || {};
 
+  /* ---------- live portrait: only the visible look plays; still photo for reduced motion ---------- */
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function lives(){
+    document.querySelectorAll("video.live").forEach(function(v){
+      var on = !calm && !v.closest(".card").hidden;
+      if(on){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else { v.pause(); }
+    });
+  }
+
   /* ---------- picker ---------- */
   var tabs = document.querySelectorAll(".tab"), pick = document.getElementById("pickBtn"), pickSms = document.getElementById("pickSms"), note = document.getElementById("note");
   function show(id){
@@ -16,6 +25,7 @@
     pick.href = WA + encodeURIComponent(msg); pickSms.href = SMS + encodeURIComponent(msg);
     try{ localStorage.setItem("lom-look", id); }catch(e){}
     setPickH();
+    lives();
   }
   tabs.forEach(function(t){ t.addEventListener("click", function(){ show(t.dataset.look); window.scrollTo({top:0}); }); });
   function setPickH(){ var h = document.querySelector(".picker").offsetHeight; document.documentElement.style.setProperty("--pickH", h + "px");
