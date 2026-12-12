@@ -277,3 +277,15 @@ button.booksy{width:100%;color:var(--ink)}
 .pick-list li:last-child{border-bottom:0}
 .pick-list .mrow{color:#1c1614;font-size:15px;min-height:54px}
 .pick-list .mrow .ico{color:#8f6420}
+
+/* Eydie's live portrait (video) */
+.live{display:block;width:100%;height:100%;object-fit:cover;background:#e9e6e3}
+.hero .me.frame{width:min(270px,74%);aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;border:4px solid rgba(255,255,255,.7);box-shadow:0 22px 44px -24px rgba(40,20,10,.7);margin-top:8px}
+.hero .me.frame .live{-webkit-mask-image:none;mask-image:none}
+.hero .me.frame+.logo{margin-top:16px;width:min(270px,74%);filter:none}
+.h2 .me.frame{border-color:#d4ac58;box-shadow:0 0 0 6px rgba(212,172,88,.15),0 24px 50px -24px rgba(0,0,0,.8)}
+.h3 .arch .live{object-position:50% 0}
+.h4 .face{width:120px;height:120px;border-radius:50%;overflow:hidden;margin:4px auto 0;border:3px solid #d4ac58;box-shadow:0 0 0 5px rgba(212,172,88,.18),0 14px 30px -16px rgba(40,20,10,.6)}
+.h4 .face .live{object-position:50% 30%}
+.h5 .cover>.live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.h5 .shade{background:linear-gradient(180deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,0) 22%,rgba(20,14,12,.55) 66%,rgba(20,14,12,.92) 100%)}
