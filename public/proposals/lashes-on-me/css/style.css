@@ -240,3 +240,17 @@ button.booksy{width:100%;color:var(--ink)}
 .bks-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #ece2da;background:#fbf7f3}
 .bks-alt{min-height:44px;font:600 13px var(--body);color:#8f6420;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .bks-out{font-size:12.5px;color:#6b5a50;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+
+/* Eydie's portrait */
+.hero .me{position:relative;z-index:1;width:min(300px,80%);margin:4px auto 0}
+.hero .me img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+.hero .me+.logo{margin-top:-58px;width:min(270px,72%);filter:drop-shadow(0 6px 14px rgba(40,25,15,.25))}
+.h2 .me+.logo{filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.h2 .halo{top:70px;width:360px;height:360px}
+.h3 .arch{background:linear-gradient(180deg,#f7e6dd,#dcb5a6)}
+.h3 .arch img{object-fit:cover;object-position:50% 0}
+.h4 .face{width:118px;height:118px;border-radius:50%;object-fit:cover;margin:4px auto 0;border:3px solid #d4ac58;box-shadow:0 0 0 5px rgba(212,172,88,.18),0 14px 30px -16px rgba(40,20,10,.6)}
+.h4 .face+.logo{margin-top:10px}
+.h5 .cover{background:radial-gradient(90% 70% at 50% 30%,#7a5c4c,#3a2a24 60%,#21170f)}
+.h5 .cover>img:first-child{object-fit:contain;object-position:50% 100%;top:8%;height:92%}
+.h5 .shade{background:linear-gradient(180deg,rgba(20,14,12,0) 45%,rgba(20,14,12,.7) 78%,rgba(20,14,12,.95) 100%)}
