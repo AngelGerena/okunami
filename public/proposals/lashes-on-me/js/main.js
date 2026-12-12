@@ -216,7 +216,8 @@
   var UID = "lomplease" + Math.random().toString(16).slice(2, 10);
   var BK = {en:{title:"Book with Eydie", alt:"Prefer to text Eydie? Send a request", out:"Open in Booksy", wait:"Loading Eydie's calendar...", slow:"Booksy is taking a while. You can open it in Booksy or send Eydie a request instead."},
             es:{title:"Reserva con Eydie", alt:"¿Prefieres escribirle a Eydie? Envía una solicitud", out:"Abrir en Booksy", wait:"Cargando el calendario de Eydie...", slow:"Booksy está tardando. Puedes abrirlo en Booksy o enviarle una solicitud a Eydie."}};
-  function booksySrc(es){ return "https://booksy.com/widget-2021/index.html?id=1070431&businessId=&appointmentUid=&lang=" + (es ? "es" : "en") + "&country=us&mode=inline&theme=default&uniqueId=" + UID; }
+  var BOOKSY_PAGE = "https://booksy.com/en-us/1070431_lashes-on-me-please_brows-lashes_16110_orange-city";
+  function booksySrc(es, variant){ return "https://booksy.com/widget-2021/index.html?id=1070431&businessId=&appointmentUid=&lang=" + (es ? "es" : "en") + "&country=us&mode=inline&theme=default&uniqueId=" + UID + (variant ? "&variantId=" + variant : ""); }
   function bksPing(){
     if(!bksIf.contentWindow) return;
     var r = bksBox.getBoundingClientRect();
@@ -237,7 +238,9 @@
     var card = b.closest(".card"); bksEs = !!(card && card.dataset.lang === "es"); bksType = b.dataset.type;
     var t = BK[bksEs ? "es" : "en"];
     bks.querySelectorAll("[data-i18n-bks]").forEach(function(el){ el.textContent = t[el.dataset.i18nBks]; });
-    var src = booksySrc(bksEs);
+    var variant = b.dataset.variant || "";
+    var src = booksySrc(bksEs, variant);
+    bks.querySelector(".bks-out").href = variant ? BOOKSY_PAGE + "?do=open-widget&variantId=" + variant : BOOKSY_PAGE;
     if(bksIf.getAttribute("src") !== src){ bksReady = false; bksIf.style.height = ""; bksIf.setAttribute("src", src); }
     openM(bks, b);
     if(!bksReady){
