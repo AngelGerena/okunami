@@ -234,11 +234,11 @@
   bksIf.addEventListener("load", function(){ bksPing(); setTimeout(bksPing, 400); setTimeout(bksPing, 1200); });
   bksBox.addEventListener("scroll", bksPing, {passive:true});
   window.addEventListener("resize", bksPing);
-  document.querySelectorAll("[data-book]").forEach(function(b){ b.addEventListener("click", function(){
-    var card = b.closest(".card"); bksEs = !!(card && card.dataset.lang === "es"); bksType = b.dataset.type;
+  function openBooksy(b, variant, es){
+    bksEs = !!es; bksType = b.dataset.type;
     var t = BK[bksEs ? "es" : "en"];
     bks.querySelectorAll("[data-i18n-bks]").forEach(function(el){ el.textContent = t[el.dataset.i18nBks]; });
-    var variant = b.dataset.variant || "";
+    variant = variant || "";
     var src = booksySrc(bksEs, variant);
     bks.querySelector(".bks-out").href = variant ? BOOKSY_PAGE + "?do=open-widget&variantId=" + variant : BOOKSY_PAGE;
     if(bksIf.getAttribute("src") !== src){ bksReady = false; bksIf.style.height = ""; bksIf.setAttribute("src", src); }
@@ -249,7 +249,34 @@
       bksTimer = setTimeout(function(){ if(!bksReady) bksWait.querySelector("p").textContent = t.slow; }, 9000);
     }
     setTimeout(bksPing, 50);
+  }
+  document.querySelectorAll("[data-book]").forEach(function(b){ b.addEventListener("click", function(){
+    var card = b.closest(".card"); openBooksy(b, b.dataset.variant, card && card.dataset.lang === "es");
   }); });
+
+  /* ---------- service chooser for category tiles: one press opens Booksy on that service ---------- */
+  var pickM = document.getElementById("pick"), pickList = document.getElementById("pickList"), pickFrom = null, pickEs = false;
+  document.querySelectorAll("[data-pick]").forEach(function(b){ b.addEventListener("click", function(){
+    var g = (window.PICK || {})[b.dataset.pick]; if(!g) return;
+    var card = b.closest(".card"); pickEs = !!(card && card.dataset.lang === "es"); pickFrom = b;
+    document.getElementById("pickTitle").textContent = pickEs ? g.es : g.en;
+    pickM.querySelector("[data-i18n-pick]").textContent = pickEs ? "Elige tu servicio" : "Pick your service";
+    pickM.querySelector(".bk-x").setAttribute("aria-label", pickEs ? "Cerrar" : "Close");
+    pickList.innerHTML = "";
+    g.items.forEach(function(it){
+      var li = document.createElement("li"), btn = document.createElement("button");
+      btn.type = "button"; btn.className = "mrow"; btn.dataset.variant = it.v; btn.dataset.type = b.dataset.type;
+      var n = document.createElement("span"); n.textContent = pickEs ? it.es : it.en;
+      var p = document.createElement("b"); p.textContent = it.p;
+      btn.appendChild(n); btn.appendChild(p);
+      btn.insertAdjacentHTML("beforeend", '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>');
+      btn.addEventListener("click", function(){ closeM(); openBooksy(pickFrom, it.v, pickEs); });
+      li.appendChild(btn); pickList.appendChild(li);
+    });
+    openM(pickM, b);
+  }); });
+  pickM.querySelector("[data-pick-close]").addEventListener("click", closeM);
+  pickM.addEventListener("click", function(e){ if(e.target === pickM) closeM(); });
   bks.querySelector("[data-bks-close]").addEventListener("click", closeM);
   bks.addEventListener("click", function(e){ if(e.target === bks) closeM(); });
   bks.querySelector("[data-req-from-bks]").addEventListener("click", function(){
