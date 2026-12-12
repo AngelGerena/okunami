@@ -207,17 +207,45 @@
     var card = b.closest(".card"); openReq(b, b.dataset.type, card && card.dataset.lang === "es");
   }); });
 
-  /* ---------- Booksy booking (her real calendar, inside the card) ---------- */
-  var bks = document.getElementById("bks"), bksIf = bks.querySelector("iframe"), bksType = null, bksEs = false;
-  var BK = {en:{title:"Book with Eydie", alt:"Prefer to text Eydie? Send a request", out:"Open in Booksy"},
-            es:{title:"Reserva con Eydie", alt:"¿Prefieres escribirle a Eydie? Envía una solicitud", out:"Abrir en Booksy"}};
-  function booksySrc(es){ return "https://booksy.com/widget-2021/index.html?id=1070431&businessId=&appointmentUid=&lang=" + (es ? "es" : "en") + "&country=us&mode=dialog&theme=default"; }
+  /* ---------- Booksy booking (her real calendar, inside the card) ----------
+     Booksy's widget page expects the host page to talk to it the way Booksy's own
+     code.js does: a uniqueId in the URL, "scroll" messages with the frame's size,
+     and it answers with resize / close / goToUrl / ready events. */
+  var bks = document.getElementById("bks"), bksIf = bks.querySelector("iframe"), bksBox = bks.querySelector(".bks-frame"),
+      bksWait = bks.querySelector(".bks-wait"), bksType = null, bksEs = false, bksReady = false, bksTimer = null;
+  var UID = "lomplease" + Math.random().toString(16).slice(2, 10);
+  var BK = {en:{title:"Book with Eydie", alt:"Prefer to text Eydie? Send a request", out:"Open in Booksy", wait:"Loading Eydie's calendar...", slow:"Booksy is taking a while. You can open it in Booksy or send Eydie a request instead."},
+            es:{title:"Reserva con Eydie", alt:"¿Prefieres escribirle a Eydie? Envía una solicitud", out:"Abrir en Booksy", wait:"Cargando el calendario de Eydie...", slow:"Booksy está tardando. Puedes abrirlo en Booksy o enviarle una solicitud a Eydie."}};
+  function booksySrc(es){ return "https://booksy.com/widget-2021/index.html?id=1070431&businessId=&appointmentUid=&lang=" + (es ? "es" : "en") + "&country=us&mode=inline&theme=default&uniqueId=" + UID; }
+  function bksPing(){
+    if(!bksIf.contentWindow) return;
+    var r = bksBox.getBoundingClientRect();
+    try{ bksIf.contentWindow.postMessage({uniqueId:UID, name:"scroll", data:{container:{top:r.top, left:r.left, width:r.width, height:r.height, bottom:r.bottom, right:r.right, x:r.x, y:r.y}, window:{width:window.innerWidth, height:window.innerHeight}}}, "*"); }catch(e){}
+  }
+  window.addEventListener("message", function(e){
+    var d = e.data; if(!d || d.uniqueId !== UID || !d.events) return;
+    var ev = d.events;
+    if(ev.ready || ev.resize){ bksReady = true; bksWait.hidden = true; clearTimeout(bksTimer); }
+    if(ev.resize && ev.resize.height){ bksIf.style.height = Math.max(ev.resize.height, bksBox.clientHeight) + "px"; }
+    if(ev.goToUrl && ev.goToUrl.url){ var w = window.open(ev.goToUrl.url, "_blank", "noopener"); if(!w) location.href = ev.goToUrl.url; }
+    if(ev.close){ closeM(); }
+  });
+  bksIf.addEventListener("load", function(){ bksPing(); setTimeout(bksPing, 400); setTimeout(bksPing, 1200); });
+  bksBox.addEventListener("scroll", bksPing, {passive:true});
+  window.addEventListener("resize", bksPing);
   document.querySelectorAll("[data-book]").forEach(function(b){ b.addEventListener("click", function(){
     var card = b.closest(".card"); bksEs = !!(card && card.dataset.lang === "es"); bksType = b.dataset.type;
-    var src = booksySrc(bksEs); if(bksIf.getAttribute("src") !== src) bksIf.setAttribute("src", src);
     var t = BK[bksEs ? "es" : "en"];
     bks.querySelectorAll("[data-i18n-bks]").forEach(function(el){ el.textContent = t[el.dataset.i18nBks]; });
+    var src = booksySrc(bksEs);
+    if(bksIf.getAttribute("src") !== src){ bksReady = false; bksIf.style.height = ""; bksIf.setAttribute("src", src); }
     openM(bks, b);
+    if(!bksReady){
+      bksWait.hidden = false; bksWait.querySelector("p").textContent = t.wait;
+      clearTimeout(bksTimer);
+      bksTimer = setTimeout(function(){ if(!bksReady) bksWait.querySelector("p").textContent = t.slow; }, 9000);
+    }
+    setTimeout(bksPing, 50);
   }); });
   bks.querySelector("[data-bks-close]").addEventListener("click", closeM);
   bks.addEventListener("click", function(e){ if(e.target === bks) closeM(); });
