@@ -1,0 +1,301 @@
+/* Da Royal Room card proposal. (c) 2026 Finesse Media LLC. All rights reserved. */
+(function(){
+  var WA = "https://wa.me/14079609004?text=";
+  var SMS = "sms:+14079609004?&body=";
+  var M_WA = "https://wa.me/13868378636?text=";
+  var M_SMS = "sms:+13868378636?&body=";
+  var CARD_URL = "https://okunami.pro/proposals/da-royal-room/";
+  var VAGARO_WIDGET = "https://www.vagaro.com/Users/BusinessWidget.aspx?enc=MMLjhIwJMcwFQhXLL7ifVElFqrR/rAiENJJUDGqRLE1yQJ+FWgQocMPHu33bsbpoCRoSYwLXpGMrnnSJgNNoitGpWL+bmYX5Q6FgC+bK8Zp4En40DG91R2lyiJr4gXvy6Xik5lC2WjJ1DASEQgTkPCevFzgm2D6lfDR4kIUnsRWEam/NjCJBWzoH6E6Mrm0JfRPi4UJpdbhQ8QzDPR1ues56uYnT+6ozj7xtRgSMLy2fwzssrhHHYzu3KhRvgp2OWe6f6AgPUkO/i6R3DJ0jxZTYlNE99pYdEyxY6SbEOS5T+ZZ3Cu1bXXWVejbh4yzLS4YYT5z7bQ7Lv0OnQ257pzpoV7E5kMsw4v3PeW7tf8Ofr9LPam8pjmWt0FhN213gQwC12Pem6fI5vKvJkoiEH9/r/4EYTHBMMtor5Fw2IZjth4kRwYukOo9dYUNM6RQ81hZ4lo9/4YOvECA6I66PvA==";
+  /* Mely's hours from Vagaro, by weekday (0 = Sunday): [open, close] in 24h, null = closed */
+  var HOURS = {0:null, 1:[10,17], 2:[9,16], 3:[10,15], 4:[8,15], 5:[10,18], 6:[8,11]};
+  var names = window.LOOK_NAMES || {}, notes = window.LOOK_NOTES || {};
+
+  /* ---------- picker ---------- */
+  var tabs = document.querySelectorAll(".tab"), pick = document.getElementById("pickBtn"), pickSms = document.getElementById("pickSms"), note = document.getElementById("note");
+  function show(id){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.look === id ? "true" : "false"); });
+    document.querySelectorAll(".card").forEach(function(c){ c.hidden = c.id !== id; });
+    note.textContent = notes[id] || "";
+    var msg = "Hi Angel, this is Mely Recio from Da Royal Room. I want the " + names[id] + " look for my vCard.";
+    pick.href = WA + encodeURIComponent(msg); pickSms.href = SMS + encodeURIComponent(msg);
+    document.body.dataset.look = id;
+    try{ localStorage.setItem("drr-look", id); }catch(e){}
+    setPickH();
+    var act = document.querySelector('.tab[aria-selected="true"]');
+    if(act && act.scrollIntoView){ try{ act.scrollIntoView({block:"nearest", inline:"center"}); }catch(e){} }
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ show(t.dataset.look); window.scrollTo({top:0}); }); });
+  function setPickH(){ var h = document.querySelector(".picker").offsetHeight; document.documentElement.style.setProperty("--pickH", h + "px"); }
+  window.addEventListener("resize", setPickH);
+  var start = "l1"; try{ start = localStorage.getItem("drr-look") || "l1"; }catch(e){}
+  if(location.hash && names[location.hash.slice(1)]) start = location.hash.slice(1);
+  if(!names[start]) start = "l1";
+  show(start);
+
+  /* ---------- Get your own vCard (to Angel, English always) ---------- */
+  var own = "Hi Angel, I really like the vCard you made for Mely Recio, and I would like you to create one for me as well. Please contact me at your earliest convenience. Thank you!";
+  document.querySelectorAll("[data-own]").forEach(function(a){ a.href = WA + encodeURIComponent(own); });
+  document.querySelectorAll("[data-own-sms]").forEach(function(a){ a.href = SMS + encodeURIComponent(own); });
+
+  /* ---------- open now / today (Orange City time) ---------- */
+  function flNow(){
+    try{
+      var p = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);
+      return {day:d, h:(+o.hour % 24) + (+o.minute)/60};
+    }catch(e){ var n = new Date(); return {day:n.getDay(), h:n.getHours()+n.getMinutes()/60}; }
+  }
+  function ampm(h){ return (h % 12 || 12) + ":00 " + (h < 12 ? "AM" : "PM"); }
+  function nowText(es){
+    var n = flNow(), t = HOURS[n.day];
+    if(t && n.h >= t[0] && n.h < t[1]) return es ? "Abierto ahora · hasta las " + ampm(t[1]) : "Open now · until " + ampm(t[1]);
+    var dn = es ? ["el domingo","el lunes","el martes","el miércoles","el jueves","el viernes","el sábado"] : ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    if(t && n.h < t[0]) return es ? "Cerrado ahora · abre hoy a las " + ampm(t[0]) : "Closed now · opens today at " + ampm(t[0]);
+    for(var i=1;i<=7;i++){ var d = (n.day+i)%7; if(HOURS[d]) return es ? "Cerrado ahora · abre " + (i===1?"mañana":dn[d]) + " a las " + ampm(HOURS[d][0]) : "Closed now · opens " + (i===1?"tomorrow":dn[d]) + " at " + ampm(HOURS[d][0]); }
+    return "";
+  }
+  function paintNow(card){
+    var es = card.dataset.lang === "es", n = flNow();
+    card.querySelectorAll("[data-now]").forEach(function(p){
+      var t = HOURS[n.day]; p.textContent = nowText(es);
+      p.classList.toggle("open", !!(t && n.h >= t[0] && n.h < t[1]));
+    });
+    card.querySelectorAll(".hours li").forEach(function(li){ li.classList.toggle("today", +li.dataset.day === n.day); });
+  }
+
+  /* ---------- EN / ES per card ---------- */
+  function setLang(card, es){
+    card.querySelectorAll("[data-es]").forEach(function(el){
+      if(el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+      el.innerHTML = es ? el.dataset.es : el.dataset.en;
+    });
+    card.querySelectorAll("[data-es-alt]").forEach(function(img){
+      if(img.dataset.enAlt === undefined) img.dataset.enAlt = img.alt;
+      img.alt = es ? img.dataset.esAlt : img.dataset.enAlt;
+    });
+    card.dataset.lang = es ? "es" : "en";
+    var b = card.querySelector("[data-lang]");
+    if(b){ b.textContent = es ? "EN" : "ES"; b.setAttribute("aria-label", es ? "Switch to English" : "Cambiar a español"); }
+    card.querySelectorAll(".qr-hint").forEach(function(h){ h.textContent = es ? "Presiona el código para verlo en pantalla completa" : "Press the code to show it full screen"; });
+    paintNow(card);
+  }
+  document.querySelectorAll(".card").forEach(function(card){
+    var b = card.querySelector("[data-lang]");
+    if(b) b.addEventListener("click", function(){ setLang(card, card.dataset.lang !== "es"); });
+    paintNow(card);
+  });
+  setInterval(function(){ document.querySelectorAll(".card").forEach(paintNow); }, 60000);
+  function isEs(el){ var c = el && el.closest(".card"); return !!(c && c.dataset.lang === "es"); }
+
+  /* ---------- toast & share ---------- */
+  var toast = document.getElementById("toast"), tt;
+  function say(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ toast.hidden = true; }, 2400); }
+  document.querySelectorAll("[data-share]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var es = isEs(b);
+      var data = {title:"Da Royal Room", text:"Mely Recio, Da Royal Room in Orange City", url:CARD_URL};
+      if(navigator.share){ navigator.share(data).catch(function(err){ if(err && err.name !== "AbortError") copy(es); }); }
+      else copy(es);
+    });
+  });
+  function copy(es){
+    var done = function(){ say(es ? "Enlace copiado" : "Link copied"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(CARD_URL).then(done, function(){ say(CARD_URL); }); }
+    else say(CARD_URL);
+  }
+
+  /* ---------- modals ---------- */
+  var lastBtn = null, openModal = null;
+  function trap(e, m){
+    if(e.key !== "Tab") return;
+    var f = [].slice.call(m.querySelectorAll("button:not([disabled]),a:not([aria-disabled]),input,select,iframe")).filter(function(x){ return x.offsetParent; });
+    if(!f.length) return;
+    if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+  }
+  function openM(m, btn){ if(openModal) closeM(true); lastBtn = btn; openModal = m; m.hidden = false; document.body.classList.add("bk-open"); m.querySelector(".bk-x").focus(); }
+  function closeM(silent){
+    if(!openModal) return;
+    var m = openModal; m.hidden = true; openModal = null; document.body.classList.remove("bk-open");
+    if(m.id === "ig"){ m.querySelector("iframe").removeAttribute("src"); }
+    if(!silent && lastBtn) lastBtn.focus();
+  }
+  document.addEventListener("keydown", function(e){ if(!openModal) return; if(e.key === "Escape") closeM(); else trap(e, openModal); });
+  document.querySelectorAll(".bk").forEach(function(m){
+    m.querySelector("[data-close]").addEventListener("click", function(){ closeM(); });
+    m.addEventListener("click", function(e){ if(e.target === m) closeM(); });
+  });
+
+  /* ---------- map ---------- */
+  var map = document.getElementById("map"), mapIf = map.querySelector("iframe");
+  document.querySelectorAll("[data-map]").forEach(function(b){ b.addEventListener("click", function(){
+    if(!mapIf.getAttribute("src")) mapIf.src = mapIf.dataset.src;
+    map.querySelector("[data-i18n-map]").textContent = isEs(b) ? "Cómo llegar" : "Find us";
+    openM(map, b);
+  }); });
+
+  /* ---------- Instagram videos play inside the card ---------- */
+  var ig = document.getElementById("ig"), igIf = ig.querySelector("iframe"), igOut = document.getElementById("igOut");
+  document.querySelectorAll("[data-ig]").forEach(function(a){ a.addEventListener("click", function(e){
+    e.preventDefault();
+    var es = isEs(a), cap = a.querySelector(".vcap");
+    document.getElementById("igTitle").textContent = cap ? cap.textContent : "Instagram";
+    igOut.href = a.getAttribute("href");
+    igOut.textContent = es ? "¿No se reproduce? Ábrelo en Instagram" : "Video not playing? Open it on Instagram";
+    igIf.src = "https://www.instagram.com/reel/" + a.dataset.ig + "/embed/";
+    openM(ig, a);
+  }); });
+
+  /* ---------- Vagaro (her real calendar, inside the card) ---------- */
+  var vg = document.getElementById("vg"), vgIf = vg.querySelector("iframe"), vgWait = vg.querySelector(".fr-wait"), vgTimer = null, vgEs = false, vgFrom = null;
+  var VG = {en:{title:"Book on Vagaro", wait:"Loading Mely’s calendar...", slow:"Vagaro is taking a while. Open it in Vagaro or send Mely a request instead.", alt:"Prefer to text Mely? Send a request", out:"Open in Vagaro"},
+            es:{title:"Reserva en Vagaro", wait:"Cargando el calendario de Mely...", slow:"Vagaro está tardando. Ábrelo en Vagaro o envíale una solicitud a Mely.", alt:"¿Prefieres escribirle a Mely? Envía una solicitud", out:"Abrir en Vagaro"}};
+  vgIf.addEventListener("load", function(){ if(vgIf.getAttribute("src")){ vgWait.hidden = true; clearTimeout(vgTimer); } });
+  function openVagaro(b, es){
+    vgEs = !!es; vgFrom = b; var t = VG[vgEs ? "es" : "en"];
+    vg.querySelectorAll("[data-i18n-vg]").forEach(function(el){ el.textContent = t[el.dataset.i18nVg]; });
+    if(!vgIf.getAttribute("src")){
+      vgWait.hidden = false; vgWait.querySelector("p").textContent = t.wait;
+      vgIf.src = VAGARO_WIDGET;
+      clearTimeout(vgTimer); vgTimer = setTimeout(function(){ if(!vgWait.hidden) vgWait.querySelector("p").textContent = t.slow; }, 9000);
+    }
+    openM(vg, b);
+  }
+  document.querySelectorAll("[data-vagaro]").forEach(function(b){ b.addEventListener("click", function(){ openVagaro(b, isEs(b)); }); });
+  vg.querySelector("[data-req-from-vg]").addEventListener("click", function(){ var back = vgFrom; closeM(true); openReq(back, null, vgEs); });
+
+  /* ---------- booking pop-up (messages go to Mely) ---------- */
+  var bk = document.getElementById("bk"), es = false, bkFrom = null;
+  var T = {
+    en:{kicker:"Da Royal Room", title:"Book with Mely", vg:"Book instantly on Vagaro", s1:"1. Pick a service", s2:"2. Pick the day", s3:"3. Pick the time",
+      fName:"Your name", fNew:"Visit", fSurg:"Surgery date, if post-op (optional)", fNote:"Anything Mely should know? (optional)", sms:"Text", close:"Close", prev:"Previous month", next:"Next month",
+      months:["January","February","March","April","May","June","July","August","September","October","November","December"],
+      dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      types:["Post-op massage","Post-op package","Lymphatic massage","Swedish massage","Wood therapy","Body sculpting","Lipo Lax or single sessions"],
+      visit:["New client","Returning client"], pick:"Pick a day and a time to send your request.", pickDay:"Pick a day to see Mely’s times.", closed:"Closed on Sundays", at:"at", none:"To be confirmed"},
+    es:{kicker:"Da Royal Room", title:"Reserva con Mely", vg:"Reserva al instante en Vagaro", s1:"1. Elige el servicio", s2:"2. Elige el día", s3:"3. Elige la hora",
+      fName:"Tu nombre", fNew:"Visita", fSurg:"Fecha de tu cirugía, si es post-op (opcional)", fNote:"¿Algo que Mely deba saber? (opcional)", sms:"Texto", close:"Cerrar", prev:"Mes anterior", next:"Mes siguiente",
+      months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+      dow:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], days:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+      types:["Masaje postoperatorio","Paquete postoperatorio","Masaje linfático","Masaje sueco","Maderoterapia","Moldeo corporal","Lipo Lax o sesiones individuales"],
+      visit:["Clienta nueva","Ya soy clienta"], pick:"Elige un día y una hora para enviar tu solicitud.", pickDay:"Elige un día para ver las horas de Mely.", closed:"Cerrado los domingos", at:"a las", none:"Por confirmar"}
+  };
+  var today = new Date(); today.setHours(0,0,0,0);
+  var minDay = new Date(today); minDay.setDate(minDay.getDate()+1);
+  var view, maxView = new Date(today.getFullYear()+1, today.getMonth(), 1);
+  var sel = {date:null, hour:null, type:null};
+  var calGrid = document.getElementById("calGrid"), calMonth = document.getElementById("calMonth"), prevB = document.getElementById("calPrev"), nextB = document.getElementById("calNext");
+  function L(){ return T[es ? "es" : "en"]; }
+  function drawCal(){
+    var t = L();
+    calMonth.textContent = t.months[view.getMonth()] + " " + view.getFullYear();
+    document.getElementById("calDow").innerHTML = t.dow.map(function(d){ return "<span>"+d+"</span>"; }).join("");
+    calGrid.innerHTML = "";
+    var lead = view.getDay(), dim = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+    for(var i=0;i<lead;i++) calGrid.appendChild(document.createElement("span"));
+    for(var d=1; d<=dim; d++){
+      var dt = new Date(view.getFullYear(), view.getMonth(), d), b = document.createElement("button");
+      b.type = "button"; b.className = "day"; b.textContent = d;
+      b.setAttribute("aria-label", t.days[dt.getDay()] + " " + d + " " + t.months[dt.getMonth()] + (HOURS[dt.getDay()] ? "" : " · " + t.closed));
+      if(dt < minDay || !HOURS[dt.getDay()]) b.disabled = true;
+      if(+dt === +today) b.classList.add("today");
+      b.setAttribute("aria-pressed", sel.date && +sel.date === +dt ? "true" : "false");
+      (function(dt){ b.addEventListener("click", function(){
+        sel.date = dt; var h = HOURS[dt.getDay()];
+        if(sel.hour !== null && (sel.hour < h[0] || sel.hour >= h[1])) sel.hour = null;
+        drawCal(); drawChips(); update();
+      }); })(dt);
+      calGrid.appendChild(b);
+    }
+    prevB.disabled = view <= new Date(minDay.getFullYear(), minDay.getMonth(), 1);
+    nextB.disabled = view >= maxView;
+  }
+  prevB.addEventListener("click", function(){ view.setMonth(view.getMonth()-1); drawCal(); });
+  nextB.addEventListener("click", function(){ view.setMonth(view.getMonth()+1); drawCal(); });
+  function drawChips(){
+    var t = L(), slots = document.getElementById("slots"), types = document.getElementById("evType"), nv = document.getElementById("bkNew"), hint = document.getElementById("slotHint");
+    slots.innerHTML = ""; types.innerHTML = "";
+    if(!sel.date){ hint.textContent = t.pickDay; hint.hidden = false; }
+    else {
+      hint.hidden = true;
+      var h = HOURS[sel.date.getDay()];
+      for(var x=h[0]; x<h[1]; x++){ (function(x){
+        var b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = ampm(x);
+        b.setAttribute("aria-pressed", sel.hour === x ? "true" : "false");
+        b.addEventListener("click", function(){ sel.hour = x; drawChips(); update(); });
+        slots.appendChild(b);
+      })(x); }
+    }
+    t.types.forEach(function(name, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = name;
+      b.setAttribute("aria-pressed", sel.type === i ? "true" : "false");
+      b.addEventListener("click", function(){ sel.type = sel.type === i ? null : i; drawChips(); update(); });
+      types.appendChild(b);
+    });
+    var keep = nv.selectedIndex;
+    nv.innerHTML = "<option value=''>—</option>" + t.visit.map(function(s){ return "<option>"+s+"</option>"; }).join("");
+    nv.selectedIndex = keep > 0 ? keep : 0;
+  }
+  function dateText(){
+    var t = L(), d = sel.date;
+    return es ? t.days[d.getDay()] + ", " + d.getDate() + " de " + t.months[d.getMonth()] + " de " + d.getFullYear()
+              : t.days[d.getDay()] + ", " + t.months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function update(){
+    var t = L(), ok = sel.date && sel.hour !== null;
+    var sum = document.getElementById("bkSum"), wa = document.getElementById("bkWa"), sms = document.getElementById("bkSms");
+    if(!ok){
+      sum.textContent = t.pick;
+      wa.setAttribute("aria-disabled","true"); sms.setAttribute("aria-disabled","true");
+      wa.href = "https://wa.me/13868378636"; sms.href = "sms:+13868378636"; return;
+    }
+    sum.innerHTML = "<b>" + dateText() + "</b> " + t.at + " <b>" + ampm(sel.hour) + "</b>";
+    var name = document.getElementById("bkName").value.trim(), extra = document.getElementById("bkNote").value.trim(), surg = document.getElementById("bkSurg").value.trim();
+    var nv = document.getElementById("bkNew"), visit = nv.selectedIndex > 0 ? nv.value : "";
+    var type = sel.type === null ? "" : t.types[sel.type];
+    var msg = es
+      ? "Hola Mely" + (name ? ", soy " + name : "") + ". Me gustaría reservar una cita en Da Royal Room.\nServicio: " + (type || t.none) + "\nFecha: " + dateText() + "\nHora: " + ampm(sel.hour) + "\nVisita: " + (visit || t.none) + (surg ? "\nFecha de cirugía: " + surg : "") + (extra ? "\nNota: " + extra : "")
+      : "Hi Mely" + (name ? ", this is " + name : "") + ". I'd like to book an appointment at Da Royal Room.\nService: " + (type || t.none) + "\nDate: " + dateText() + "\nTime: " + ampm(sel.hour) + "\nVisit: " + (visit || t.none) + (surg ? "\nSurgery date: " + surg : "") + (extra ? "\nNote: " + extra : "");
+    wa.href = M_WA + encodeURIComponent(msg); sms.href = M_SMS + encodeURIComponent(msg);
+    wa.removeAttribute("aria-disabled"); sms.removeAttribute("aria-disabled");
+  }
+  ["bkName","bkNew","bkNote","bkSurg"].forEach(function(id){ var el = document.getElementById(id); el.addEventListener("input", update); el.addEventListener("change", update); });
+  [document.getElementById("bkWa"), document.getElementById("bkSms")].forEach(function(a){ a.addEventListener("click", function(e){ if(a.getAttribute("aria-disabled") === "true") e.preventDefault(); }); });
+  function translate(){
+    var t = L();
+    bk.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t[el.dataset.i18n]; });
+    bk.querySelector(".bk-x").setAttribute("aria-label", t.close);
+    prevB.setAttribute("aria-label", t.prev); nextB.setAttribute("aria-label", t.next);
+  }
+  function openReq(b, type, es0){
+    es = !!es0; bkFrom = b;
+    sel = {date:null, hour:null, type: type !== undefined && type !== null && type !== "" ? +type : null};
+    view = new Date(minDay.getFullYear(), minDay.getMonth(), 1);
+    ["bkName","bkNote","bkSurg"].forEach(function(id){ document.getElementById(id).value = ""; });
+    document.getElementById("bkNew").selectedIndex = 0;
+    translate(); drawCal(); drawChips(); update();
+    bk.querySelector(".bk-body").scrollTop = 0;
+    openM(bk, b);
+  }
+  document.querySelectorAll("[data-req]").forEach(function(b){ b.addEventListener("click", function(){ openReq(b, b.dataset.type, isEs(b)); }); });
+  bk.querySelector("[data-vagaro-from-bk]").addEventListener("click", function(){ var back = bkFrom; closeM(true); openVagaro(back, es); });
+
+  /* ---------- Save Contact ---------- */
+  var vcf = ["BEGIN:VCARD","VERSION:3.0","N:Recio;Mely;;;","FN:Mely Recio",
+    "ORG:Da Royal Room","TITLE:Licensed Massage Therapist (MM 46000)","TEL;TYPE=CELL,VOICE:+13868378636",
+    "ADR;TYPE=WORK:;Suite 24;2401 E Graves Ave;Orange City;FL;32763;USA",
+    "URL:" + CARD_URL, "URL;TYPE=Vagaro:https://www.vagaro.com/daroyalroom", "URL;TYPE=Shop:https://daroyalroom.com",
+    "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/da_royal_room/",
+    "X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/massagetherapybymely/",
+    "NOTE:Post-op massage\\, lymphatic drainage\\, wood therapy and body sculpting in Orange City\\, FL. Text or WhatsApp (386) 837-8636.",
+    "END:VCARD"].join("\r\n");
+  document.querySelectorAll("[data-save]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var url = URL.createObjectURL(new Blob([vcf], {type:"text/vcard;charset=utf-8"}));
+      var a = document.createElement("a"); a.href = url; a.download = "Mely-Recio-Da-Royal-Room.vcf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    });
+  });
+})();
