@@ -41,6 +41,7 @@ CUSTOM AI AGENTS (a separate, a-la-carte add-on built by Finesse Media)
 const PLANS = `
 PLANS (USD)
 - Lite: $0 forever. 1 card, 3 Lite designs, small "Made with OKUNAMI" badge.
+- Free Pro trial: every new account gets 14 days of Pro free on its one card (every design, no badge), no credit card. When it ends, nothing is charged: the card stays online on Lite, and a Pro design shows as a Lite design until they upgrade.
 - Yearly billing on any plan gets 2 months free compared with paying monthly.
 - Pro (most popular): $8 a month, or $79 a year (about $6.58 a month). Up to 3 cards, all designs, every new Drop, brand kit and custom fonts, no badge.
 - Care (the done-for-you plan): $16 a month, or $159 a year (about $13.25 a month). We keep their card updated for them: everything in Pro on 1 card, up to 2 small edits a month made by Finesse Media (hours, photos, prices, links, text), they can still edit it themselves anytime, real support from our team, and they can connect a domain they already own. Coming soon: event sections, multiple languages on one card.

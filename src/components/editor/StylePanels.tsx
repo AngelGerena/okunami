@@ -62,7 +62,7 @@ export function DesignTile({ card, niche, design, on, onUse, onLayoutOnly, confi
 
 export function TemplatePanel(p: PanelProps) {
   const { t, lang } = useT();
-  const { plan } = usePlan();
+  const { look: plan } = usePlan();   // Pro looks while a Lite account is on its trial
   const lite = plan === 'free';
   const mine = nicheOf(p.card);
   const [tab, setTab] = useState<'niche' | 'all' | 'classic'>(mine ? 'niche' : (p.startTab ?? 'all'));

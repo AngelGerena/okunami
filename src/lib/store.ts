@@ -2,7 +2,7 @@ import type { Card, Look } from './types';
 import { IS_DEMO, supabase } from './supabase';
 import { blankData, sampleCard, uid, withDefaults } from './seed';
 import { themeFromSeeds, PRESETS } from './theme';
-import { FREE_FALLBACK, isLocked, type PlanId } from './plans';
+import { FREE_FALLBACK, isLocked, lookPlan, type PlanId } from './plans';
 import { setCardDomain } from './links';
 
 /* One API, two backends. Pages never touch Supabase directly, so the demo
@@ -55,22 +55,31 @@ export const store = {
   demo: IS_DEMO,
 
   /** The signed-in user's plan. Written only by the Stripe webhook. */
-  async myPlanDetail(): Promise<{ plan: PlanId; seats: number | null }> {
+  async myPlanDetail(): Promise<{ plan: PlanId; seats: number | null; trialEndsAt: string | null }> {
     if (IS_DEMO) {
       try {
         const v = localStorage.getItem(DEMO_PLAN_KEY);
         const plan = v === 'pro' || v === 'plus' || v === 'team' ? v : 'free';
-        return { plan, seats: plan === 'team' ? Number(localStorage.getItem(DEMO_SEATS_KEY)) || 5 : null };
-      } catch { return { plan: 'free', seats: null }; }
+        return { plan, seats: plan === 'team' ? Number(localStorage.getItem(DEMO_SEATS_KEY)) || 5 : null, trialEndsAt: null };
+      } catch { return { plan: 'free', seats: null, trialEndsAt: null }; }
     }
     const { data: u } = await supabase.auth.getUser();
-    if (!u.user) return { plan: 'free', seats: null };
-    const { data } = await supabase.from(T.profiles).select('plan,seats').eq('id', u.user.id).maybeSingle();
-    return { plan: (data?.plan as PlanId) ?? 'free', seats: (data?.seats as number | null) ?? null };
+    if (!u.user) return { plan: 'free', seats: null, trialEndsAt: null };
+    let { data, error } = await supabase.from(T.profiles).select('plan,seats,trial_ends_at').eq('id', u.user.id).maybeSingle();
+    // A database without the trial column (before migration 0035) still answers the plan.
+    if (error) ({ data } = await supabase.from(T.profiles).select('plan,seats').eq('id', u.user.id).maybeSingle());
+    const row = data as { plan?: string; seats?: number | null; trial_ends_at?: string | null } | null;
+    return { plan: (row?.plan as PlanId) ?? 'free', seats: row?.seats ?? null, trialEndsAt: row?.trial_ends_at ?? null };
   },
 
   async myPlan(): Promise<PlanId> {
     return (await this.myPlanDetail()).plan;
+  },
+
+  /** The plan that decides which designs show: Pro while a Lite account is on its trial. */
+  async myLookPlan(): Promise<PlanId> {
+    const d = await this.myPlanDetail();
+    return lookPlan(d.plan, d.trialEndsAt);
   },
 
   async myCards(): Promise<Card[]> {
@@ -99,7 +108,7 @@ export const store = {
       // Mirror the server rule: a Lite card set to a Pro design shows the free fallback publicly.
       const c = demoCards().find((x) => x.data.slug === slug);
       if (!c) return null;
-      const plan = await this.myPlan();
+      const plan = await this.myLookPlan();
       return isLocked(plan, c.template) ? { ...c, template: FREE_FALLBACK, badge: true } : { ...c, badge: plan === 'free' };
     }
     // Exact-slug lookup through an RPC: there is no public select on the table.

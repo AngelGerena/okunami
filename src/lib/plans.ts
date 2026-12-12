@@ -13,6 +13,19 @@ export const FREE_FALLBACK: TemplateId = 'arch';
 
 export const isLocked = (plan: PlanId, template: string) => plan === 'free' && !FREE_TEMPLATES.includes(template as TemplateId);
 
+/* Pro trial: new Lite accounts get every Pro design, with no badge, for their first TRIAL_DAYS days (one card, like Lite).
+   After that the account is plain Lite again: the card stays online, and a Pro design shows publicly as FREE_FALLBACK.
+   The server decides: fc_profiles.trial_ends_at and fc_trial_active() (migration 0035). Keep TRIAL_DAYS in step with the column default. */
+export const TRIAL_DAYS = 14;
+const DAY = 86_400_000;
+/** Whole days left on a trial, rounded up (0 when there is no trial or it has ended). */
+export const trialDaysLeft = (endsAt: string | null | undefined, now = Date.now()): number => {
+  const t = endsAt ? Date.parse(endsAt) : NaN;
+  return Number.isFinite(t) && t > now ? Math.ceil((t - now) / DAY) : 0;
+};
+/** The plan that decides which designs an account can publish: a Lite account on its Pro trial publishes like Pro. */
+export const lookPlan = (plan: PlanId, trialEndsAt: string | null | undefined): PlanId => (plan === 'free' && trialDaysLeft(trialEndsAt) > 0 ? 'pro' : plan);
+
 export interface PlanDef {
   id: PlanId; name: string; price: number; yearly: number; per: string; pitch: string; features: string[];
   featured?: boolean;
@@ -38,7 +51,7 @@ export const teamTotal = (cards: number, yearly: boolean): number => clampCards(
 export const PLANS: PlanDef[] = [
   { id: 'free', name: 'Lite', price: 0, yearly: 0, per: 'forever', cards: 1,
     pitch: 'A clean card that gets the job done.',
-    features: ['1 card', '3 Lite designs', 'Preview every Pro design on your own card', 'Colors, fonts and dice shuffle', 'Save to contacts, QR and link', 'Small "Made with OKUNAMI" badge'] },
+    features: ['1 card', '3 Lite designs', 'Every Pro design free for your first 14 days', 'Colors, fonts and dice shuffle', 'Save to contacts, QR and link', 'Small "Made with OKUNAMI" badge'] },
   { id: 'pro', name: 'Pro', price: 8, yearly: 79, per: 'month', featured: true, cards: 3,
     pitch: 'Every design, forever growing.',
     features: ['Up to 3 cards', 'All {designs} designs', 'Every new OKUNAMI Drop, 3 to 5 designs every other month', 'Brand kit and custom fonts', 'No badge', 'Scan and save stats (coming soon)'] },

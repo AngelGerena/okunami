@@ -14,7 +14,7 @@ export default function PublishDialog({ card, onConfirm, onClose, onChangeAddres
   card: Card; onConfirm: () => Promise<void>; onClose: () => void; onChangeAddress?: () => void;
 }) {
   const { t } = useT();
-  const { plan } = usePlan();
+  const { look: plan, trialDays, trialEndsAt } = usePlan();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const first = useRef<HTMLButtonElement>(null);
@@ -22,6 +22,8 @@ export default function PublishDialog({ card, onConfirm, onClose, onChangeAddres
   const autoAddress = /^card-/.test(card.data.slug);
   const locked = isLocked(plan, card.template);
   const nameOf = (id: string) => TEMPLATES.find((t) => t.id === id)?.name ?? id;
+  const trialPro = trialDays > 0 && isLocked('free', card.template);   // a Pro design, live only while the trial lasts
+  const trialEnd = trialEndsAt ? new Date(trialEndsAt).toLocaleDateString(document.documentElement.lang === 'es' ? 'es' : 'en-US', { month: 'long', day: 'numeric' }) : '';
   useBackToClose(() => { if (!busy) onClose(); });
 
   useEffect(() => {
@@ -47,6 +49,7 @@ export default function PublishDialog({ card, onConfirm, onClose, onChangeAddres
           <li>{t("Your latest edits are saved first.")}</li>
           <li>{t("You can unpublish at any time. The link then stops working until you publish again.")}</li>
           {autoAddress && <li className="warn">This is an automatic address. Once you print a QR code with it, changing it will break it.{onChangeAddress && <>{rich(t("<x1>Choose a better address first</x1>"), { x1: (c) => <button type="button" className="linklike" onClick={onChangeAddress}>{c}</button> })}</>}</li>}
+          {trialPro && <li className="warn">{t("{v} is a Pro design. It shows on your free trial until {date}. After that, visitors see {v2} unless you upgrade.", { v: nameOf(card.template), date: trialEnd, v2: nameOf(FREE_FALLBACK) })}</li>}
           {locked && <li className="warn">{t("Your Lite plan publishes only the free {v} design. Visitors will see that design instead of {v2} until you upgrade.", { v: nameOf(FREE_FALLBACK), v2: nameOf(card.template) })}</li>}
         </ul>
         {err && <p className="err" role="alert">{err}</p>}

@@ -244,8 +244,8 @@ export default function Login({ mode }: { mode: 'signup' | 'signin' }) {
 
             {isJoin && !plan && (
               <ul className="auth__perks">
-                <li><Check size={16} /> {t("One card free, forever")}</li>
-                <li><Check size={16} /> 3 free designs, and try all {DESIGN_COUNT} on your own card</li>
+                <li><Check size={16} /> {t("14 days of Pro free, all {n} designs unlocked", { n: DESIGN_COUNT })}</li>
+                <li><Check size={16} /> {t("Then keep 1 card free on Lite, forever")}</li>
                 <li><Check size={16} /> {t("No credit card to start")}</li>
               </ul>
             )}

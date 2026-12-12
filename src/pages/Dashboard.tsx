@@ -37,7 +37,7 @@ export default function Dashboard() {
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const nav = useNavigate();
-  const { plan, seats } = usePlan();
+  const { plan, seats, look, trialDays } = usePlan();   // look: Pro designs while a Lite account is on its trial
   const offer = useOffer();
   const { isAdmin } = useIsAdmin();
   const [intent, setIntent] = useState<string | null>(() => { try { return localStorage.getItem(INTENT_KEY); } catch { return null; } });
@@ -161,7 +161,9 @@ export default function Dashboard() {
           </div>
         ) : (
           <div className="plan-bar">
-            <span><b>{rich(t("{name} plan<x1>{v}</x1>", { name: planInfo.name, v: plan === 'free' ? t('Free') : t('Active') }), { x1: (c) => <span className="plan-pill">{c}</span> })}</b><small>{plan === 'free' ? `One card, 3 Lite designs and a small OKUNAMI badge. Upgrade to publish all ${DESIGN_COUNT} designs, every new Drop, and lose the badge.` : `${planInfo.pitch} ${cards ? `${cards.length} of ${cardLimit(plan, seats)} cards in use.` : ''}`}</small></span>
+            {trialDays > 0 ? (
+              <span><b>{rich(t("Pro trial<x1>{v}</x1>", { v: trialDays === 1 ? t('Ends tomorrow') : t('{n} days left', { n: trialDays }) }), { x1: (c) => <span className="plan-pill">{c}</span> })}</b><small>{t("Every Pro design is unlocked and your badge is off. When the trial ends, your card stays online on Lite: 3 Lite designs and a small OKUNAMI badge. Upgrade any time to keep your Pro look.")}</small></span>
+            ) : <span><b>{rich(t("{name} plan<x1>{v}</x1>", { name: planInfo.name, v: plan === 'free' ? t('Free') : t('Active') }), { x1: (c) => <span className="plan-pill">{c}</span> })}</b><small>{plan === 'free' ? `One card, 3 Lite designs and a small OKUNAMI badge. Upgrade to publish all ${DESIGN_COUNT} designs, every new Drop, and lose the badge.` : `${planInfo.pitch} ${cards ? `${cards.length} of ${cardLimit(plan, seats)} cards in use.` : ''}`}</small></span>}
             {plan === 'free' && <button type="button" className="btn btn--ghost btn--sm" onClick={() => setTeamOpen(true)} disabled={paying}>{t("Business, for teams")}</button>}
             {plan === 'free' && <button type="button" className="btn btn--ghost btn--sm" onClick={() => upgrade('plus')} disabled={paying}>{t("Upgrade to Care")}</button>}
             {plan === 'free' && <button type="button" className="btn btn--gold btn--sm" onClick={() => upgrade('pro')} disabled={paying}><Crown size={15} /> {t("Upgrade to Pro")}</button>}
@@ -198,7 +200,7 @@ export default function Dashboard() {
                   const more = untriedDesigns(c, n);
                   return (
                     <>
-                    {isLocked(plan, c.template) && <small className="dcard__lock">{t("Pro design · shows as {name} until you upgrade", { name: TEMPLATES.find((t) => t.id === FREE_FALLBACK)?.name })}</small>}
+                    {isLocked(look, c.template) && <small className="dcard__lock">{t("Pro design · shows as {name} until you upgrade", { name: TEMPLATES.find((t) => t.id === FREE_FALLBACK)?.name })}</small>}
                     <span className="dcard__niche">
                       <NicheBadge id={n.id} size="sm" />
                       {more.length > 0 && <Link to={`/app/cards/${c.id}?step=layout`} className="dcard__more">{t("{length} more design{v}{v2}", { length: more.length, v: more.length > 1 ? 's' : '', v2: more.some((d) => d.isNew) ? ' · new' : '' })}</Link>}
@@ -235,7 +237,7 @@ export default function Dashboard() {
             </div>
             {chosen ? (
               <>
-                {plan === 'free' && (
+                {look === 'free' && (
                   <>
                     <p className="lay-sub">{t("Free Lite designs")}</p>
                     <div className="tpl-grid tpl-grid--wide">
@@ -248,7 +250,7 @@ export default function Dashboard() {
                 )}
                 <div className="tpl-grid tpl-grid--wide">
                   {chosen.designs.map((d) => (
-                    <DesignTile key={d.template + d.name} card={sample} niche={chosen} design={d} confirm={false} sample locked={isLocked(plan, d.template)} onUse={() => create(chosen, d)} />
+                    <DesignTile key={d.template + d.name} card={sample} niche={chosen} design={d} confirm={false} sample locked={isLocked(look, d.template)} onUse={() => create(chosen, d)} />
                   ))}
                 </div>
               </>

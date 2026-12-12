@@ -44,7 +44,7 @@ Yearly is **2 months free** on every plan (yearly is about 10 times the monthly 
 
 | Plan | Monthly | Yearly | Cards | Notes |
 |---|---|---|---|---|
-| Lite | free | free | 1 | 3 Lite designs, small badge |
+| Lite | free | free | 1 | 3 Lite designs, small badge. New accounts start with a 14-day Pro trial (see below). |
 | Pro | $8 | $79 | 3 | Founding price $5 on Pro monthly only |
 | Care | $16 | $159 (was $149 until Nov 2026; existing yearly subscribers renew at $149) | 1 (one constant, see below) | Everything in Pro plus event sections, multiple languages, connect your own domain (Finesse Media connects it on request), up to 2 small edits a month by Finesse Media (see "Care edits" below). Event sections and languages are marked "coming soon" on the site until they exist. |
 | Business | $6 per card | $60 per card | 3 minimum, up to 100 | Priced per card; the customer picks how many with a stepper. Brand lock and team admin are marked "coming soon". |
@@ -63,3 +63,13 @@ Yearly is **2 months free** on every plan (yearly is about 10 times the monthly 
 - Members request edits from the "Request an edit" panel on their dashboard (Care only). The counter and the limit are enforced on the server: `fc_edit_limit()` and `fc_edit_submit` in migration 0028, `EDITS_PER_MONTH` in `src/lib/edits.ts`.
 - Angel gets an email for every request and works them from Admin > Edits ("Mark done" emails the member).
 - Keep in step: `src/lib/plans.ts`, `src/legal/content.ts` (Terms), `supabase/functions/okunami-reseller/prompts.ts` (Avira), and the hiram-okunami card copy.
+
+## Pro trial (December 2026)
+
+- Every new account gets **14 days of Pro free** on its one card: every design, no badge. No credit card.
+- When it ends nothing is charged. The account is plain Lite: the card stays online, its link and QR keep working, and a Pro design shows publicly as `arch` with the badge (the same rule as any Lite card).
+- The trial never changes `fc_profiles.plan`. It lives in `fc_profiles.trial_ends_at` (default `now() + 14 days`, so only accounts created after migration 0035 get one; earlier Lite accounts are unchanged) and `fc_trial_active()`. `fc_public_card()` honours it.
+- The card limit stays 1 during the trial, so nobody ends up with extra cards to keep after it.
+- Emails: `okunami-trial` (daily, pg_cron `okunami-trial-sweep`) sends "4 days left", "ends tomorrow" and "ended", once each, tracked in `fc_profiles.trial_notice`.
+- Screens: `TRIAL_DAYS`, `trialDaysLeft()` and `lookPlan()` in `src/lib/plans.ts`; `usePlan()` returns `look` (Pro while on the trial) and `trialDays`.
+- Keep in step: `src/lib/plans.ts` (Lite features), `src/legal/content.ts` (Terms), `supabase/functions/okunami-reseller/prompts.ts` (Avira), Landing and Login copy, `src/i18n/es.ts`.
