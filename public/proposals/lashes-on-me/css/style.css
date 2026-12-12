@@ -264,3 +264,11 @@ button.booksy{width:100%;color:var(--ink)}
 .bks-wait[hidden]{display:none}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid #eadfd5;border-top-color:#b8892f;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* Menu rows: each service opens Booksy straight to that service */
+.mhint{font-size:12.5px;color:var(--mut);margin-top:10px}
+.mpane li{padding:0}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 2px;text-align:left;color:var(--ink);font-size:14px}
+.mrow b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mrow .ico{width:16px;height:16px;color:var(--accent)}
+.mrow:active{background:var(--glass)}
