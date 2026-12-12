@@ -108,7 +108,7 @@ a{color:inherit}
 .sh::after{content:"";flex:1;height:1px;background:var(--line)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{position:relative;overflow:hidden;border-radius:22px;padding:14px 12px 14px;min-height:196px;display:flex;flex-direction:column;background:linear-gradient(160deg,var(--tile1),var(--tile2));border:1px solid var(--glass-b);box-shadow:0 14px 30px -22px rgba(40,20,10,.55),inset 0 1px 0 rgba(255,255,255,.35)}
-.tile-art{position:absolute;right:-14px;top:18px;width:118px;height:118px;color:var(--accent);opacity:.32}
+.tile-art{position:absolute;right:-8px;top:10px;width:84px;height:84px;color:var(--accent);opacity:.22}
 .tile-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-b);color:var(--accent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative}
 .tile-ic svg{width:26px;height:26px;stroke-width:2.2}
 .tile-art{stroke-width:1.6}
@@ -254,3 +254,7 @@ button.booksy{width:100%;color:var(--ink)}
 .h5 .cover{background:radial-gradient(90% 70% at 50% 30%,#7a5c4c,#3a2a24 60%,#21170f)}
 .h5 .cover>img:first-child{object-fit:contain;object-position:50% 100%;top:8%;height:92%}
 .h5 .shade{background:linear-gradient(180deg,rgba(20,14,12,0) 45%,rgba(20,14,12,.7) 78%,rgba(20,14,12,.95) 100%)}
+
+/* Latte Rail tiles are narrower: keep the background drawing clear of the text */
+.l4 .tile-art{width:68px;height:68px;right:-6px;top:8px}
+.l2 .tile-art{opacity:.3}
