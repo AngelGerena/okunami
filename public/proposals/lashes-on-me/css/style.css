@@ -258,3 +258,9 @@ button.booksy{width:100%;color:var(--ink)}
 /* Latte Rail tiles are narrower: keep the background drawing clear of the text */
 .l4 .tile-art{width:68px;height:68px;right:-6px;top:8px}
 .l2 .tile-art{opacity:.3}
+.bks-frame{position:relative;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bks-frame iframe{min-height:100%}
+.bks-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#fff;color:#6b5a50;font-size:14px}
+.bks-wait[hidden]{display:none}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid #eadfd5;border-top-color:#b8892f;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
