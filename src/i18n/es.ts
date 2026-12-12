@@ -1057,5 +1057,6 @@ export const ES: Record<string, string> = {
   "<b>{name} is a Pro design, live on your free trial.</b><small>Your trial ends tomorrow. After that your live card shows {fallback} unless you upgrade.</small>": "<b>{name} es un diseño Pro, activo en tu prueba gratis.</b><small>Tu prueba termina mañana. Después tu tarjeta mostrará {fallback} a menos que mejores tu plan.</small>",
   "Keep it with Pro": "Consérvalo con Pro",
   "{v} is a Pro design. It shows on your free trial until {date}. After that, visitors see {v2} unless you upgrade.": "{v} es un diseño Pro. Se muestra en tu prueba gratis hasta el {date}. Después, los visitantes verán {v2} a menos que mejores tu plan.",
-  "Founding price: {price} a month if a spot is still open when you pay. One per person; it lasts while your subscription stays active.": "Precio fundador: {price} al mes si todavía hay un cupo cuando pagues. Uno por persona; dura mientras tu suscripción siga activa."
+  "Founding price: {price} a month if a spot is still open when you pay. One per person; it lasts while your subscription stays active.": "Precio fundador: {price} al mes si todavía hay un cupo cuando pagues. Uno por persona; dura mientras tu suscripción siga activa.",
+  "By using okunami.pro, you agree to our <x1>Terms of Service</x1> and <x2>Privacy Policy</x2>.": "Al usar okunami.pro, aceptas nuestros <x1>Términos de Servicio</x1> y nuestra <x2>Política de Privacidad</x2>."
 };
