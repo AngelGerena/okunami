@@ -8,11 +8,37 @@
 
   /* ---------- live portrait: only the visible look plays; still photo for reduced motion ---------- */
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function lives(){
-    document.querySelectorAll("video.live").forEach(function(v){
-      var on = !calm && !v.closest(".card").hidden;
-      if(on){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else { v.pause(); }
+  /* Live portrait, like Vanessa's card: plays once when a look opens, rests on its still
+     pose, then plays again every 20 seconds. Paused on hidden looks and while the tab is
+     hidden; if autoplay is refused (Low Power Mode) it plays on the visitor's first touch;
+     skipped for reduced motion. */
+  var REPLAY = 20000, lvTimer = null, lvArmed = false;
+  function liveNow(){ return Array.prototype.filter.call(document.querySelectorAll("video.live"), function(v){ return !v.closest(".card").hidden; }); }
+  function playLive(){
+    clearTimeout(lvTimer);
+    if(calm) return;
+    if(document.hidden){ lvTimer = setTimeout(playLive, 2000); return; }
+    liveNow().forEach(function(v){
+      try{ v.currentTime = 0; }catch(e){}
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){
+        if(lvArmed) return; lvArmed = true;
+        var go = function(){ lvArmed = false; playLive(); };
+        ["pointerdown","touchstart","keydown"].forEach(function(ev){ document.addEventListener(ev, go, {once:true, passive:true}); });
+      });
     });
+  }
+  document.querySelectorAll("video.live").forEach(function(v){
+    v.loop = false; v.removeAttribute("loop");
+    v.addEventListener("ended", function(){
+      if(v.closest(".card").hidden) return;
+      clearTimeout(lvTimer); lvTimer = setTimeout(playLive, REPLAY);
+    });
+  });
+  function lives(){
+    clearTimeout(lvTimer);
+    document.querySelectorAll("video.live").forEach(function(v){ if(v.closest(".card").hidden || calm){ v.pause(); } });
+    lvTimer = setTimeout(playLive, 400);
   }
 
   /* ---------- picker ---------- */
