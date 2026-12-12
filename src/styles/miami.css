@@ -310,6 +310,7 @@
 .mx a:focus-visible, .mx button:focus-visible, .mx [tabindex="0"]:focus-visible, .mx-link:focus-visible { outline: 3px solid var(--o); outline-offset: 3px; border-radius: 6px; }
 .mx-strip:focus-visible { outline-offset: -3px; }
 .mx-foot__links { display: inline-flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.mx-foot__agree { flex-basis: 100%; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.62); }
 
 /* the two purchase paths */
 .mx-paths { background: #080A20; padding: clamp(56px, 7vw, 92px) clamp(18px, 4vw, 48px); border-top: 1px solid rgba(255,255,255,.08); }

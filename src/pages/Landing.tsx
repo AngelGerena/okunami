@@ -395,6 +395,7 @@ export default function Landing() {
           {HAS_LEGAL && <>{rich(t("<x1>Terms</x1><x2>Privacy</x2>"), { x1: (c) => <a href={LEGAL.termsUrl!} target="_blank" rel="noopener">{c}</a>, x2: (c) => <a href={LEGAL.privacyUrl!} target="_blank" rel="noopener">{c}</a> })}</>}
           <a href="https://www.finessemedia.pro">{t("finessemedia.pro")}</a>
         </span>
+        {HAS_LEGAL && <small className="mx-foot__agree">{rich(t("By using okunami.pro, you agree to our <x1>Terms of Service</x1> and <x2>Privacy Policy</x2>."), { x1: (c) => <a href={LEGAL.termsUrl!} target="_blank" rel="noopener">{c}</a>, x2: (c) => <a href={LEGAL.privacyUrl!} target="_blank" rel="noopener">{c}</a> })}</small>}
       </footer>
     </div>
   );
