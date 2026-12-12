@@ -231,3 +231,12 @@ body.bk-open{overflow:hidden}
 .l1 .tile-ic svg{width:48px;height:48px;stroke-width:2.6}
 .l1 .tile-art{width:84px;height:84px;right:-8px;top:10px;opacity:.22}
 .l1 .tile h3{padding-top:20px}
+
+/* Booksy booking pop-up (stays inside the card) */
+button.booksy{width:100%;color:var(--ink)}
+.bks-sheet{height:92vh;height:92dvh}
+.bks-frame{flex:1;min-height:0;background:#fff}
+.bks-frame iframe{width:100%;height:100%;border:0;display:block}
+.bks-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid #ece2da;background:#fbf7f3}
+.bks-alt{min-height:44px;font:600 13px var(--body);color:#8f6420;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.bks-out{font-size:12.5px;color:#6b5a50;white-space:nowrap;min-height:44px;display:flex;align-items:center}

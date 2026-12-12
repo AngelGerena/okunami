@@ -194,15 +194,36 @@
     bk.querySelector(".bk-x").setAttribute("aria-label", t.close);
     prevB.setAttribute("aria-label", t.prev); nextB.setAttribute("aria-label", t.next);
   }
-  document.querySelectorAll("[data-book]").forEach(function(b){ b.addEventListener("click", function(){
-    var card = b.closest(".card"); es = card && card.dataset.lang === "es";
-    sel = {date:null, hour:null, type: b.dataset.type !== undefined ? +b.dataset.type : null};
+  function openReq(b, type, es0){
+    es = es0;
+    sel = {date:null, hour:null, type: type !== undefined && type !== null && type !== "" ? +type : null};
     view = new Date(minDay.getFullYear(), minDay.getMonth(), 1);
     document.getElementById("bkName").value = ""; document.getElementById("bkNote").value = ""; document.getElementById("bkNew").selectedIndex = 0;
     translate(); drawCal(); drawChips(); update();
     bk.querySelector(".bk-body").scrollTop = 0;
     openM(bk, b);
+  }
+  document.querySelectorAll("[data-req]").forEach(function(b){ b.addEventListener("click", function(){
+    var card = b.closest(".card"); openReq(b, b.dataset.type, card && card.dataset.lang === "es");
   }); });
+
+  /* ---------- Booksy booking (her real calendar, inside the card) ---------- */
+  var bks = document.getElementById("bks"), bksIf = bks.querySelector("iframe"), bksType = null, bksEs = false;
+  var BK = {en:{title:"Book with Eydie", alt:"Prefer to text Eydie? Send a request", out:"Open in Booksy"},
+            es:{title:"Reserva con Eydie", alt:"¿Prefieres escribirle a Eydie? Envía una solicitud", out:"Abrir en Booksy"}};
+  function booksySrc(es){ return "https://booksy.com/widget-2021/index.html?id=1070431&businessId=&appointmentUid=&lang=" + (es ? "es" : "en") + "&country=us&mode=dialog&theme=default"; }
+  document.querySelectorAll("[data-book]").forEach(function(b){ b.addEventListener("click", function(){
+    var card = b.closest(".card"); bksEs = !!(card && card.dataset.lang === "es"); bksType = b.dataset.type;
+    var src = booksySrc(bksEs); if(bksIf.getAttribute("src") !== src) bksIf.setAttribute("src", src);
+    var t = BK[bksEs ? "es" : "en"];
+    bks.querySelectorAll("[data-i18n-bks]").forEach(function(el){ el.textContent = t[el.dataset.i18nBks]; });
+    openM(bks, b);
+  }); });
+  bks.querySelector("[data-bks-close]").addEventListener("click", closeM);
+  bks.addEventListener("click", function(e){ if(e.target === bks) closeM(); });
+  bks.querySelector("[data-req-from-bks]").addEventListener("click", function(){
+    var back = lastBtn; closeM(); openReq(back, bksType, bksEs);
+  });
   bk.querySelector("[data-bk-close]").addEventListener("click", closeM);
   bk.addEventListener("click", function(e){ if(e.target === bk) closeM(); });
 
