@@ -293,3 +293,7 @@ button.booksy{width:100%;color:var(--ink)}
 /* Cover Story: logo sized and placed so her pointing finger lands right on top of "LASHES" */
 .h5 .cover>.live{object-position:50% 0}
 .h5 .cover .logo{width:58%;bottom:2%}
+/* Latte Rail: large leaf-shaped portrait, like Vanessa's card */
+.h4 .face{width:100%;height:auto;aspect-ratio:4/5;border-radius:18px 64px 18px 64px;margin:46px 0 0;border:0;box-shadow:0 0 0 1px rgba(212,172,88,.55),0 30px 50px -26px rgba(40,20,10,.55)}
+.h4 .face .live{object-position:50% 0}
+.h4 .face+.logo{margin-top:14px}
