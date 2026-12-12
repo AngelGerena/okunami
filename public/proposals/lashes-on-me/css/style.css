@@ -82,7 +82,19 @@ a{color:inherit}
 /* look 4: rail (Vanessa layout) */
 .railwrap{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:100vh}
 .rail{position:sticky;top:96px;align-self:start;height:calc(100vh - 96px);background:linear-gradient(180deg,#4a3830,#2f231e);border-radius:0 26px 26px 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;color:#f3e8dc;overflow:hidden}
-.rail .medal{width:58px;height:58px;border-radius:50%;border:2px solid #d4ac58;box-shadow:0 0 0 3px rgba(212,172,88,.18);margin-bottom:8px}
+.rail .medal-wrap{position:relative;display:block;width:58px;height:58px;margin:4px 0 12px;flex:none;isolation:isolate}
+.rail .medal{position:relative;z-index:2;display:block;width:58px;height:58px;border-radius:50%;border:2px solid #d4ac58}
+/* soft breathing glow */
+.rail .medal-wrap::after{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:0;pointer-events:none;box-shadow:0 0 0 2px rgba(212,172,88,.16),0 0 14px 2px rgba(226,189,106,.35);animation:medalGlow 3.6s ease-in-out infinite}
+/* rotating gold comet ring */
+.rail .medal-wrap::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:1;pointer-events:none;background:conic-gradient(from 0deg,rgba(212,172,88,0) 0deg,rgba(212,172,88,0) 170deg,rgba(226,189,106,.85) 280deg,#fff6dc 354deg,rgba(212,172,88,0) 360deg);-webkit-mask:radial-gradient(circle,transparent 30.5px,#000 31px,#000 34.5px,transparent 35px);mask:radial-gradient(circle,transparent 30.5px,#000 31px,#000 34.5px,transparent 35px);animation:medalSpin 4.8s linear infinite}
+/* shimmer sweep across the logo */
+.rail .medal-spark{position:absolute;inset:2px;z-index:3;border-radius:50%;overflow:hidden;pointer-events:none}
+.rail .medal-spark::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,rgba(255,243,207,0),rgba(255,243,207,.55),rgba(255,243,207,0));animation:medalSheen 6s ease-in-out infinite}
+@keyframes medalSpin{to{transform:rotate(360deg)}}
+@keyframes medalGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes medalSheen{0%,62%{left:-60%}82%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.rail .medal-wrap::before,.rail .medal-wrap::after,.rail .medal-spark::before{animation:none}.rail .medal-spark{display:none}}
 .rail a,.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;min-height:56px;justify-content:center;border-radius:16px;font:500 10.5px var(--body);text-decoration:none;color:#f3e8dc}
 .rail a:first-of-type{background:rgba(255,255,255,.1)}
 .rail .ico{width:21px;height:21px;color:#e2bd6a}
