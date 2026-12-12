@@ -44,75 +44,11 @@
     var b = card.querySelector("[data-lang]");
     if(b){ b.textContent = es ? "EN" : "ES"; b.setAttribute("aria-label", es ? "Switch to English" : "Cambiar a español"); }
     card.querySelectorAll(".qr-hint").forEach(function(h){ h.textContent = es ? "Presiona el código para verlo en pantalla completa" : "Press the code to show it full screen"; });
-    if(redraw[card.id]) redraw[card.id]();
   }
   document.querySelectorAll(".card").forEach(function(card){
     var b = card.querySelector("[data-lang]");
     if(b) b.addEventListener("click", function(){ setLang(card, card.dataset.lang !== "es"); });
   });
-
-  /* ---------- Lash style finder ---------- */
-  var STY = [
-    {en:"Classic", es:"Clásico", t:"1 hr 50 min", p:85, f:"$70", per:1, len:30, spr:0, n:26,
-      wen:"One extension on each natural lash. Clean, natural and soft.", wes:"Una extensión en cada pestaña natural. Limpio, natural y suave."},
-    {en:"Hybrid", es:"Híbrido", t:"2 hr", p:95, f:"$75", per:2, len:33, spr:7, n:28,
-      wen:"A mix of classic and volume. Fuller than natural, still soft.", wes:"Mezcla de clásico y volumen. Más lleno que lo natural, pero suave."},
-    {en:"Volume", es:"Volumen", t:"2 hr", p:105, f:"$75", per:4, len:35, spr:12, n:30,
-      wen:"Light fans on each lash for a full, fluffy look.", wes:"Abanicos livianos en cada pestaña para un look lleno y esponjoso."},
-    {en:"Wet set", es:"Wet set", t:"2 hr", p:95, f:"$75", per:1, len:36, spr:0, n:24, wet:1,
-      wen:"Spiky, glossy clusters, like lashes fresh out of the water.", wes:"Puntas brillantes y definidas, como pestañas recién mojadas."},
-    {en:"Wispy", es:"Wispy", t:"2 hr 25 min", p:110, f:"$80", per:3, len:32, spr:10, n:30, wisp:1,
-      wen:"Long spikes mixed through soft volume. Textured and flirty.", wes:"Puntas largas entre volumen suave. Con textura y coqueto."},
-    {en:"Mega volume", es:"Mega volumen", t:"2 hr 45 min", p:130, f:"$100", per:7, len:38, spr:16, n:32,
-      wen:"The boldest set. Dense, dark and full of drama.", wes:"El set más atrevido. Denso, oscuro y lleno de drama."}
-  ];
-  function rnd(i){ var x = Math.sin(i*12.9898)*43758.5453; return x - Math.floor(x); }
-  function lid(t){ var x = 40+280*t, y = 118-62*Math.sin(Math.PI*t), dx = 280, dy = -62*Math.PI*Math.cos(Math.PI*t), l = Math.hypot(dx,dy); return {x:x, y:y, nx:dy/l, ny:-dx/l}; }
-  function eyeSvg(s){
-    var out = '<path d="M60 70 Q180 10 300 62" fill="none" stroke="var(--lid)" stroke-width="1.3" opacity=".55"/>' +
-      '<path d="M44 121 Q180 150 316 121" fill="none" stroke="var(--lid)" stroke-width="1.4" opacity=".45"/>' +
-      '<path d="M40 118 Q180 60 320 118" fill="none" stroke="var(--lashc)" stroke-width="3" stroke-linecap="round"/>';
-    for(var i=0;i<s.n;i++){
-      var t = 0.04+0.92*i/(s.n-1), q = lid(t), edge = Math.sin(Math.PI*t);
-      var len = s.len*(0.55+0.45*edge)*(0.78+0.45*t)*(0.9+0.2*rnd(i+s.n));
-      if(s.wisp && i%4===1) len *= 1.4;
-      var per = s.per, base = Math.atan2(q.ny,q.nx)+(t-0.5)*0.9;
-      for(var k=0;k<per;k++){
-        var a = per>1 ? (k/(per-1)-0.5) : 0, j = (rnd(i*9+k)-0.5)*0.12;
-        var ang = base + a*(s.spr/40) + j, L = len*(1-Math.abs(a)*0.14)*(0.92+0.16*rnd(i*7+k));
-        if(s.wet){ var g = (i%3)-1; ang = base - g*0.12; L = len*(i%3===1?1.12:0.96); }
-        var ex = q.x+Math.cos(ang)*L, ey = q.y+Math.sin(ang)*L;
-        var cx = q.x+Math.cos(ang)*L*0.5+(t-0.5)*10, cy = q.y+Math.sin(ang)*L*0.5+6;
-        var w = s.wet ? 2.8 : per>4 ? 0.85 : per>1 ? 1.1 : 1.7;
-        out += '<path d="M'+q.x.toFixed(1)+' '+q.y.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1)+'" stroke="var(--lashc)" stroke-width="'+w+'" fill="none" stroke-linecap="round"'+(per>4?' opacity=".85"':'')+'/>';
-      }
-    }
-    return out;
-  }
-  function finder(card){
-    var f = card.querySelector(".finder"); if(!f) return function(){};
-    var cur = 1, box = f.querySelector(".styles");
-    STY.forEach(function(s, i){
-      var b = document.createElement("button"); b.type = "button";
-      b.addEventListener("click", function(){ cur = i; draw(); });
-      box.appendChild(b);
-    });
-    function draw(){
-      var es = card.dataset.lang === "es", s = STY[cur];
-      [].forEach.call(box.children, function(b, i){ b.textContent = es ? STY[i].es : STY[i].en; b.setAttribute("aria-pressed", i===cur ? "true" : "false"); });
-      f.querySelector(".eye").innerHTML = eyeSvg(s);
-      f.querySelector(".eye").setAttribute("aria-label", (es ? "Dibujo del estilo " : "Drawing of the ") + (es ? s.es : s.en + " style"));
-      f.querySelector(".fd-n").textContent = es ? s.es : s.en;
-      f.querySelector(".fd-m").textContent = s.t + (es ? ", set completo" : " full set");
-      f.querySelector(".fd-p").textContent = "$" + s.p;
-      f.querySelector(".fd-w").textContent = es ? s.wes : s.wen;
-      f.querySelector(".fd-f").textContent = (es ? "Retoques desde " : "Fills from ") + s.f;
-      f.querySelector(".fd-b").dataset.note = (es ? "Estilo: " + s.es : "Style: " + s.en);
-    }
-    draw(); return draw;
-  }
-  var redraw = {};
-  document.querySelectorAll(".card").forEach(function(card){ redraw[card.id] = finder(card); });
 
   /* ---------- price menu tabs ---------- */
   document.querySelectorAll(".menu").forEach(function(m){
@@ -262,7 +198,7 @@
     var card = b.closest(".card"); es = card && card.dataset.lang === "es";
     sel = {date:null, hour:null, type: b.dataset.type !== undefined ? +b.dataset.type : null};
     view = new Date(minDay.getFullYear(), minDay.getMonth(), 1);
-    document.getElementById("bkName").value = ""; document.getElementById("bkNote").value = b.dataset.note || ""; document.getElementById("bkNew").selectedIndex = 0;
+    document.getElementById("bkName").value = ""; document.getElementById("bkNote").value = ""; document.getElementById("bkNew").selectedIndex = 0;
     translate(); drawCal(); drawChips(); update();
     bk.querySelector(".bk-body").scrollTop = 0;
     openM(bk, b);

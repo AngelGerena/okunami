@@ -226,24 +226,8 @@ body.bk-open{overflow:hidden}
 .fm-co a{color:#f0d68e}
 @media (min-width:480px){.card{border-radius:0 0 28px 28px;margin-bottom:0}}
 
-/* ---------- Lash style finder ---------- */
-.l1,.l3,.l4,.l5{--eyebg:radial-gradient(80% 90% at 50% 70%,#f8f1ea,#e8dacd);--lashc:#1d1411;--lid:#2a1d18;--sel:#2c211c;--selt:#f6ede4}
-.l2{--eyebg:radial-gradient(80% 90% at 50% 70%,#3a2b24,#1a1311);--lashc:#f3e6d4;--lid:#e2bd6a;--sel:#e2bd6a;--selt:#2a1c0c}
-.l3{--sel:#6e4436}
-.finder{border-radius:24px;background:var(--glass);border:1px solid var(--glass-b);padding:14px 14px 16px;box-shadow:0 18px 40px -28px rgba(60,30,10,.7)}
-.fk{font:500 italic 19px var(--serif);color:var(--mut);text-align:center;margin-bottom:8px}
-.eye{display:block;width:100%;height:auto;background:var(--eyebg);border-radius:18px;border:1px solid var(--glass-b)}
-.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
-.styles button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--btn2);font-size:13.5px;color:var(--ink)}
-.styles button[aria-pressed="true"]{background:var(--sel);color:var(--selt);border-color:transparent;font-weight:600}
-.fd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:14px}
-.fd-n{font:600 27px/1 var(--serif)}
-.fd-m{font-size:13px;color:var(--mut);margin-top:4px}
-.fd-p{font:600 26px var(--serif);white-space:nowrap}
-.fd-w{font:italic 500 18px/1.3 var(--serif);color:var(--mut);margin-top:8px}
-.fd-r{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
-.fd-b{width:auto;min-height:48px;padding:0 20px}
-.fd-f{font-size:12.5px;color:var(--mut)}
-.more-serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.more-serv button{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:52px;padding:0 12px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-b);font-size:13.5px;text-align:left;color:var(--ink)}
-.more-serv b{font-weight:600;color:var(--accent);white-space:nowrap}
+/* Mocha Satin: larger, clearer service icons; background art kept clear of the text */
+.l1 .tile-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.6)}
+.l1 .tile-ic svg{width:48px;height:48px;stroke-width:2.6}
+.l1 .tile-art{width:84px;height:84px;right:-8px;top:10px;opacity:.22}
+.l1 .tile h3{padding-top:20px}
