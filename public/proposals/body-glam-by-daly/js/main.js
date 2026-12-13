@@ -60,15 +60,46 @@
   });
 
   // Services: Facial / Body switch
-  cards.forEach(function(card){
-    var segs = card.querySelectorAll(".seg-b");
+  document.querySelectorAll(".seg").forEach(function(seg){
+    var panel = seg.closest(".panel"), segs = seg.querySelectorAll(".seg-b");
     segs.forEach(function(s){
       s.addEventListener("click", function(){
         segs.forEach(function(o){ o.setAttribute("aria-selected", o === s ? "true" : "false"); });
-        card.querySelectorAll("[data-pane]").forEach(function(p){ p.hidden = p.dataset.pane !== s.dataset.seg; });
+        panel.querySelectorAll("[data-pane]").forEach(function(p){ p.hidden = p.dataset.pane !== s.dataset.seg; });
       });
     });
   });
+
+  // Seasonal panels hide themselves after their end date
+  document.querySelectorAll("[data-expires]").forEach(function(el){
+    if(new Date() >= new Date(el.dataset.expires + "T00:00:00")) el.remove();
+  });
+
+  // Instagram posts play inside the card
+  var igm = document.getElementById("igm"), igFrame = document.getElementById("igmFrame"), igLast = null;
+  function igClose(){
+    igm.hidden = true; igFrame.innerHTML = ""; document.body.classList.remove("bk-open");
+    if(igLast) igLast.focus();
+  }
+  document.querySelectorAll("[data-ig]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault(); igLast = a;
+      var card = a.closest(".card"), isEs = card && card.dataset.lang === "es", cs = getComputedStyle(card);
+      ["--bg","--ink","--muted","--accent","--on","--panel","--line","--fd","--fb"].forEach(function(v){ igm.style.setProperty(v, cs.getPropertyValue(v)); });
+      var f = document.createElement("iframe");
+      f.src = "https://www.instagram.com/p/" + a.dataset.ig + "/embed/captioned/";
+      f.title = "Instagram post by @bodyglamby_daly"; f.loading = "lazy";
+      f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+      igFrame.innerHTML = ""; igFrame.appendChild(f);
+      document.getElementById("igmOut").href = a.href;
+      document.getElementById("igmOutT").textContent = isEs ? "¿No carga? Ábrelo en Instagram" : "Not loading? Open it on Instagram";
+      igm.querySelector(".bk-x").setAttribute("aria-label", isEs ? "Cerrar" : "Close");
+      igm.hidden = false; document.body.classList.add("bk-open"); igm.querySelector(".bk-x").focus();
+    });
+  });
+  igm.querySelector("[data-igm-close]").addEventListener("click", igClose);
+  igm.addEventListener("click", function(e){ if(e.target === igm) igClose(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !igm.hidden) igClose(); });
 
   // Toast
   function toast(msg){
