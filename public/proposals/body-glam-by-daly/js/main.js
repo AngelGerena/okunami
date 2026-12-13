@@ -332,6 +332,12 @@
 
   // Vagaro booking pop-up: Daly's real Vagaro booking runs inside the card
   var VAGARO_BOOK = "https://www.vagaro.com/bodyglambydaly/book-now";
+  /* Direct booking link for each Vagaro service, keyed by Vagaro service ID (data-sid on each service).
+     Create them in Daly's Vagaro account (Vagaro Links, one per service) and paste each URL here:
+     that service then opens already selected. Until then, the pop-up names the service at the top. */
+  var VAGARO_LINKS = {
+    /* "35225250": "", Signature facial */
+  };
   var vg = document.getElementById("vg"), vgLast = null, vgFrame = document.getElementById("vgFrame"), vgWait = document.getElementById("vgWait"), vgTimer = null, vgEsNow = null;
   var VT = {
     en:{kicker:"Book with Daly", title:"Pick your treatment and time", sub:"Choose your service and an open time. Vagaro confirms it right away.",
@@ -348,9 +354,19 @@
     VARS.forEach(function(v){ vg.style.setProperty(v, cs.getPropertyValue(v)); });
     vg.querySelectorAll("[data-vi18n]").forEach(function(el){ el.textContent = t[el.dataset.vi18n]; });
     vg.querySelector(".bk-x").setAttribute("aria-label", t.close);
-    if(!vgFrame.getAttribute("src")){
+    var sid = btn.dataset ? btn.dataset.sid : "", nm = btn.dataset ? (isEs ? btn.dataset.svcEs : btn.dataset.svcEn) : "";
+    var url = (sid && VAGARO_LINKS[sid]) ? VAGARO_LINKS[sid] : VAGARO_BOOK, pk = document.getElementById("vgPick");
+    pk.innerHTML = ""; pk.hidden = !nm;
+    if(nm){
+      var b = document.createElement("b"); b.textContent = nm;
+      if(url !== VAGARO_BOOK) pk.append(isEs ? "Reservando " : "Booking ", b, ".");
+      else if(btn.dataset.special && !sid) pk.append(isEs ? "Especial navideño: " : "Holiday special: ", b, isEs ? ". Elige un facial o servicio abajo y menciona el especial en las notas, o envíale una solicitud a Daly." : ". Pick a facial or service below and mention the special in the notes, or send Daly a request.");
+      else pk.append(isEs ? "Elegiste " : "You picked ", b, isEs ? ". Selecciónalo en la lista de abajo para ver las horas disponibles." : ". Select it in the list below to see open times.");
+    }
+    document.getElementById("vgOpen").href = url;
+    if(vgFrame.getAttribute("src") !== url){
       vgWait.hidden = false; document.getElementById("vgWaitT").textContent = t.wait;
-      vgFrame.src = VAGARO_BOOK;
+      vgFrame.src = url;
       clearTimeout(vgTimer); vgTimer = setTimeout(function(){ if(!vgWait.hidden) document.getElementById("vgWaitT").textContent = VT[vgEsNow ? "es" : "en"].slow; }, 9000);
     }
     vgEsNow = isEs;
