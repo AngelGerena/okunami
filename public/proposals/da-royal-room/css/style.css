@@ -526,3 +526,23 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
 .vp-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:#000;min-height:0}
 .vp-wrap video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}
 .vp-err{position:absolute;left:16px;right:16px;bottom:20px;text-align:center;font-size:14px;color:#f1e3b0}
+
+/* Gold Leaf: concierge actions (engraved rating, lacquer book button, gold-medallion plate) */
+.gl-rate{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:16px 0 0;padding:4px 0;background:none;border:0;color:#0f2c11;cursor:pointer}
+.gl-rule{flex:1;max-width:54px;height:1px;background:linear-gradient(90deg,transparent,rgba(15,44,17,.45))}
+.gl-rule:last-child{background:linear-gradient(90deg,rgba(15,44,17,.45),transparent)}
+.gl-stars{display:flex;gap:2px;color:#9a7a24}.gl-stars .ico{width:13px;height:13px}
+.gl-rt{font-family:Marcellus,serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.gl-book{position:relative;overflow:hidden;display:block;width:100%;margin-top:16px;padding:5px;border:0;border-radius:999px;background:linear-gradient(135deg,#0b2410,#1d4a22 50%,#0b2410);box-shadow:0 12px 26px -12px rgba(11,36,16,.7),inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer}
+.gl-book-in{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:999px;border:1px solid rgba(232,212,150,.55);font-family:Marcellus,serif;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#f1df9f}
+.gl-book-in .ico{width:18px;height:18px}
+.gl-book::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(240,223,160,.28) 47%,transparent 60%) 0 0/250% 100%;animation:foil 4.5s linear infinite;pointer-events:none}
+.gl-book:active{transform:scale(.985)}
+.gl-plate{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(154,122,36,.5);box-shadow:inset 0 0 0 4px rgba(255,255,255,.1),0 14px 30px -20px rgba(15,44,17,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:hidden}
+.gl-plate>*{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 14px;background:none;border:0;color:#0f2c11;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.gl-plate>*:nth-child(-n+3){border-bottom:1px solid rgba(154,122,36,.3)}
+.gl-plate>*:not(:nth-child(3n)){border-right:1px solid rgba(154,122,36,.3)}
+.gl-plate>*:active{background:rgba(255,255,255,.35)}
+.gl-med{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24552a,#0c2811 70%);color:#ecd998;box-shadow:0 0 0 1.5px #c3a453,0 0 0 4px rgba(255,255,255,.45),0 0 0 5px rgba(154,122,36,.35),0 6px 12px -6px rgba(0,0,0,.45)}
+.gl-med .ico{width:20px;height:20px}
+.gl-lb{font-family:Marcellus,serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
