@@ -515,3 +515,72 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
 @media (min-width:600px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .prod-desc{margin:8px 0 2px;padding-left:18px;list-style:disc;font-size:13.5px;line-height:1.5;color:#3d4a3b}
 .prod-desc li+li{margin-top:2px}
+
+/* Vagaro menu: every option books its own service */
+.cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:18px 0 4px;font-weight:600}
+.cat:first-of-type{margin-top:4px}
+.menu .svc{display:block;padding:12px 0}
+.menu-rows .svc+.svc,.menu-roman .svc+.svc,.menu-index .svc+.svc{border-top:1px solid var(--line)}
+.svc-t{min-width:0}
+.svc-t .svc-n{display:block;max-width:none;font-size:15.5px;line-height:1.25}
+.svc-d{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.4}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:99px;border:1.5px solid var(--acc);font-size:13px;color:inherit;background:transparent}
+.opt b{font-weight:700}
+.opt .ol{font-weight:500;opacity:.85}
+.opt .ico{width:14px;height:14px}
+.opt:active{transform:scale(.97)}
+.menu-roman .svc{display:grid;grid-template-columns:30px 1fr;column-gap:4px}
+.menu-roman .svc .opts{grid-column:2}
+.menu-cards .svc.card-s,.menu-cards .svc{display:flex;flex-direction:column;padding:14px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.menu-cards .svc-t .svc-n{font-size:14.5px;margin-top:6px}
+.menu-cards .opts{margin-top:auto;padding-top:10px}
+.menu-cards .opt{width:100%;justify-content:space-between}
+.menu-index .svc-t .svc-n{font-family:"Playfair Display",serif;font-weight:600;font-size:17px}
+.progs{margin-top:18px}
+.prog{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pg-n{font-weight:600;font-size:14.5px}
+.pg-p{font-size:14px;white-space:nowrap}.pg-p s{color:var(--mut);font-size:12.5px;margin-right:4px}
+.prog .ask{grid-column:1/-1;justify-self:start}
+.l2 .opt,.l2 .vg-cta{border-radius:3px}.l6 .opt{border-radius:0}
+
+/* ---------- Mely's photo, a different setting in every look ---------- */
+.ph{width:100%;height:100%;object-fit:cover}
+/* L1 arch with logo badge */
+.l1 .arch{position:relative;width:min(62vw,240px);aspect-ratio:4/5;margin:8px auto 34px}
+.l1 .arch .ph{border-radius:999px 999px 22px 22px;border:3px solid #d9b968;box-shadow:0 0 0 6px rgba(217,185,104,.18),0 18px 34px rgba(0,0,0,.45)}
+.l1 .arch .badge{position:absolute;left:50%;bottom:-34px;width:96px;height:96px;transform:translateX(-50%);filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
+/* L2 cameo */
+.cameo{width:min(50vw,190px);aspect-ratio:4/5;margin:2px auto 0;border-radius:50%;overflow:hidden;border:2px solid #d8b45a;box-shadow:0 0 0 5px #0d2a0f,0 0 0 6px rgba(216,180,90,.6),0 14px 26px rgba(0,0,0,.45)}
+.l2 .mark.sm{width:120px;margin-top:12px}
+/* L3 round photo + logo */
+.lg-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.face{display:block;border-radius:50%;overflow:hidden;flex:none}
+.l3 .lg-row .face{width:108px;height:108px;border:3px solid #fff;box-shadow:0 10px 20px rgba(26,39,27,.25)}
+.l3 .lg-row .lg{width:72px;margin:0}
+/* L4 photo card */
+.h4row{display:grid;grid-template-columns:1fr 38%;gap:12px;align-items:end;margin-top:10px}
+.h4row .head{margin-top:0}
+.pcard{display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 12px 24px rgba(18,42,20,.18);transform:rotate(2deg)}
+.pcard img{width:100%;height:100%;object-fit:cover}
+/* L5 ring of photo with logo seal */
+.ring5{position:relative;width:min(50vw,190px);margin:16px auto 0}
+.ring5 .face{width:100%;aspect-ratio:1;border:4px solid #fff;box-shadow:0 0 0 2px #8d7430,0 14px 26px rgba(22,51,25,.22)}
+.ring5 .lg5{position:absolute;right:-14px;bottom:-10px;width:82px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+/* L6 photo in medallion, logo in band */
+.medal{overflow:hidden}
+.medal .medal-ph{border-radius:50%}
+.slant-logo{position:absolute;left:14px;top:16px;width:78px;z-index:1}
+/* L7 photo and logo side by side */
+.duo{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.duo .face{width:132px;height:132px;border:4px solid #e3c08a;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.l7 .duo .lg{width:112px;margin:0}
+/* L8 cover star */
+.l8 .cover{background:#0c0f0c}
+.cover-ph{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;z-index:0!important}
+.l8 .cover::after{z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 48%,rgba(6,16,6,.88) 100%)}
+.l8 .cover .mark{width:84px;margin:auto 0 0;align-self:flex-start}
+.l8 .cl.c1{top:auto;bottom:220px}.l8 .cl.c2{top:22%}
+.h4row{align-items:center}
+.l8 .cover .mark{position:absolute!important;left:14px;top:96px;width:74px;margin:0;z-index:1}
+.l8 .cl.c1{bottom:auto;top:46%}

@@ -6,6 +6,13 @@
   var M_SMS = "sms:+13868378636?&body=";
   var CARD_URL = "https://okunami.pro/proposals/da-royal-room/";
   var VAGARO_BOOK = "https://www.vagaro.com/daroyalroom/book-now";
+  /* Direct booking link for each Vagaro service, keyed by Vagaro service ID.
+     Create them in Mely's Vagaro account (Vagaro Links, one per service) and paste each URL here:
+     that service's Book button then opens straight to it. Until a link is added, Book opens her
+     booking page with the service named at the top so the client knows what to pick. */
+  var VAGARO_LINKS = {
+    /* "30097486": "", Post-op massage */
+  };
   /* Mely's hours from Vagaro, by weekday (0 = Sunday): [open, close] in 24h, null = closed */
   var HOURS = {0:null, 1:[10,17], 2:[9,16], 3:[10,15], 4:[8,15], 5:[10,18], 6:[8,11]};
   var names = window.LOOK_NAMES || {}, notes = window.LOOK_NOTES || {};
@@ -157,28 +164,38 @@
   /* ---------- Vagaro: her real booking, in its own pop-up on the card ---------- */
   var vg = document.getElementById("vg"), vgIf = vg.querySelector("iframe"), vgWait = vg.querySelector(".fr-wait"), vgTimer = null, vgEs = false, vgFrom = null, vgType = null;
   var VG = {en:{title:"Book with Mely", wait:"Opening Mely’s booking...", slow:"Vagaro is taking a while. Use the booking page link below, or send Mely a request.", alt:"Prefer to text Mely? Send a request", out:"Open the booking page",
-                secure:"Secure booking by Vagaro.", any:"Choose your service and an open time below. Vagaro confirms it right away.", picked:"You picked", hint:"Choose it under Select Service.",
-                svc:["Post-op massage","Post-op package (20 sessions)","Lymphatic massage","Swedish massage","Wood therapy","Body sculpting","Lipo Lax or a single session"]},
+                secure:"Secure booking by Vagaro.", any:"Choose your service and an open time below. Vagaro confirms it right away.", picked:"You picked", hint:"Select it in the list below to see open times.", ready:"Booking",
+                },
             es:{title:"Reserva con Mely", wait:"Abriendo las reservas de Mely...", slow:"Vagaro está tardando. Usa el enlace de abajo o envíale una solicitud a Mely.", alt:"¿Prefieres escribirle a Mely? Envía una solicitud", out:"Abrir la página de reservas",
-                secure:"Reserva segura con Vagaro.", any:"Elige tu servicio y una hora disponible abajo. Vagaro te confirma al instante.", picked:"Elegiste", hint:"Búscalo en Select Service.",
-                svc:["Masaje postoperatorio","Paquete postoperatorio (20 sesiones)","Masaje linfático","Masaje sueco","Maderoterapia","Moldeo corporal","Lipo Lax o una sesión individual"]}};
+                secure:"Reserva segura con Vagaro.", any:"Elige tu servicio y una hora disponible abajo. Vagaro te confirma al instante.", picked:"Elegiste", hint:"Selecciónalo en la lista de abajo para ver las horas.", ready:"Reservando",
+                }};
   vgIf.addEventListener("load", function(){ if(vgIf.getAttribute("src")){ vgWait.hidden = true; clearTimeout(vgTimer); } });
   function openVagaro(b, es, type){
-    vgEs = !!es; vgFrom = b; vgType = (type === undefined || type === null || type === "") ? null : +type;
-    var t = VG[vgEs ? "es" : "en"];
+    vgEs = !!es; vgFrom = b; vgType = null;
+    var t = VG[vgEs ? "es" : "en"], sid = b && b.dataset ? b.dataset.sid : "", name = "";
+    if(sid){ name = vgEs ? b.dataset.svcEs : b.dataset.svcEn; vgType = name; }
+    else if(typeof type === "string" && type){ name = type; vgType = type; }
     vg.querySelectorAll("[data-i18n-vg]").forEach(function(el){ el.textContent = t[el.dataset.i18nVg]; });
-    var pk = document.getElementById("vgPick");
-    pk.innerHTML = "";
-    if(vgType !== null && t.svc[vgType]){ var bb = document.createElement("b"); bb.textContent = t.svc[vgType]; pk.append(t.picked + " ", bb, ". " + t.hint); }
-    else pk.textContent = t.any;
-    if(!vgIf.getAttribute("src")){
+    var pk = document.getElementById("vgPick"); pk.innerHTML = "";
+    var url = (sid && VAGARO_LINKS[sid]) ? VAGARO_LINKS[sid] : VAGARO_BOOK;
+    if(name){
+      var bb = document.createElement("b"); bb.textContent = name;
+      if(url !== VAGARO_BOOK) pk.append(t.ready + " ", bb, ".");
+      else pk.append(t.picked + " ", bb, ". " + t.hint);
+    } else pk.textContent = t.any;
+    vg.querySelector(".fr-out").href = url;
+    if(vgIf.getAttribute("src") !== url){
       vgWait.hidden = false; vgWait.querySelector("p").textContent = t.wait;
-      vgIf.src = VAGARO_BOOK;
+      vgIf.src = url;
       clearTimeout(vgTimer); vgTimer = setTimeout(function(){ if(!vgWait.hidden) vgWait.querySelector("p").textContent = t.slow; }, 9000);
     }
     openM(vg, b);
   }
-  document.querySelectorAll("[data-vagaro],[data-book]").forEach(function(b){ b.addEventListener("click", function(){ openVagaro(b, isEs(b), b.dataset.type); }); });
+  document.querySelectorAll("[data-vagaro],[data-book]").forEach(function(b){ b.addEventListener("click", function(){ openVagaro(b, isEs(b)); }); });
+  /* Programs from her website (not on Vagaro): ask Mely by message, inside the card */
+  var PROGRAMS_EN = ["Post-op package, 20 sessions","Body sculpting, 5 sessions","Body sculpting, 10 sessions","Lipo Lax + 3 sculpting sessions"];
+  var PROGRAMS_ES = ["Paquete postoperatorio, 20 sesiones","Moldeo corporal, 5 sesiones","Moldeo corporal, 10 sesiones","Lipo Lax + 3 sesiones de moldeo"];
+  document.querySelectorAll("[data-ask]").forEach(function(b){ b.addEventListener("click", function(){ var e = isEs(b); openReq(b, (e ? PROGRAMS_ES : PROGRAMS_EN)[+b.dataset.ask], e); }); });
   vg.querySelector("[data-req-from-vg]").addEventListener("click", function(){ var back = vgFrom; closeM(true, true); openReq(back, vgType, vgEs); });
 
   /* ---------- fajas shop: browse and order from Mely inside the card ---------- */
@@ -250,13 +267,13 @@
       fName:"Your name", fNew:"Visit", fSurg:"Surgery date, if post-op (optional)", fNote:"Anything Mely should know? (optional)", sms:"Text", close:"Close", prev:"Previous month", next:"Next month",
       months:["January","February","March","April","May","June","July","August","September","October","November","December"],
       dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-      types:["Post-op massage","Post-op package","Lymphatic massage","Swedish massage","Wood therapy","Body sculpting","Lipo Lax or single sessions"],
+      types:["Post-op massage","Lymphatic massage","Swedish or deep tissue","Wood therapy","Body sculpting program","Wellness Pack","Consultation"],
       visit:["New client","Returning client"], pick:"Pick a day and a time to send your request.", pickDay:"Pick a day to see Mely’s times.", closed:"Closed on Sundays", at:"at", none:"To be confirmed"},
     es:{kicker:"Da Royal Room", title:"Reserva con Mely", vg:"Reserva al instante en Vagaro", s1:"1. Elige el servicio", s2:"2. Elige el día", s3:"3. Elige la hora",
       fName:"Tu nombre", fNew:"Visita", fSurg:"Fecha de tu cirugía, si es post-op (opcional)", fNote:"¿Algo que Mely deba saber? (opcional)", sms:"Texto", close:"Cerrar", prev:"Mes anterior", next:"Mes siguiente",
       months:["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
       dow:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], days:["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
-      types:["Masaje postoperatorio","Paquete postoperatorio","Masaje linfático","Masaje sueco","Maderoterapia","Moldeo corporal","Lipo Lax o sesiones individuales"],
+      types:["Masaje postoperatorio","Masaje linfático","Sueco o tejido profundo","Maderoterapia","Programa de moldeo","Wellness Pack","Consulta"],
       visit:["Clienta nueva","Ya soy clienta"], pick:"Elige un día y una hora para enviar tu solicitud.", pickDay:"Elige un día para ver las horas de Mely.", closed:"Cerrado los domingos", at:"a las", none:"Por confirmar"}
   };
   var today = new Date(); today.setHours(0,0,0,0);
@@ -308,7 +325,7 @@
     t.types.forEach(function(name, i){
       var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = name;
       b.setAttribute("aria-pressed", sel.type === i ? "true" : "false");
-      b.addEventListener("click", function(){ sel.type = sel.type === i ? null : i; drawChips(); update(); });
+      b.addEventListener("click", function(){ sel.type = sel.type === i ? null : i; sel.custom = ""; drawChips(); update(); });
       types.appendChild(b);
     });
     var keep = nv.selectedIndex;
@@ -331,7 +348,7 @@
     sum.innerHTML = "<b>" + dateText() + "</b> " + t.at + " <b>" + ampm(sel.hour) + "</b>";
     var name = document.getElementById("bkName").value.trim(), extra = document.getElementById("bkNote").value.trim(), surg = document.getElementById("bkSurg").value.trim();
     var nv = document.getElementById("bkNew"), visit = nv.selectedIndex > 0 ? nv.value : "";
-    var type = sel.type === null ? "" : t.types[sel.type];
+    var type = sel.type === null ? (sel.custom || "") : t.types[sel.type];
     var msg = es
       ? "Hola Mely" + (name ? ", soy " + name : "") + ". Me gustaría reservar una cita en Da Royal Room.\nServicio: " + (type || t.none) + "\nFecha: " + dateText() + "\nHora: " + ampm(sel.hour) + "\nVisita: " + (visit || t.none) + (surg ? "\nFecha de cirugía: " + surg : "") + (extra ? "\nNota: " + extra : "")
       : "Hi Mely" + (name ? ", this is " + name : "") + ". I'd like to book an appointment at Da Royal Room.\nService: " + (type || t.none) + "\nDate: " + dateText() + "\nTime: " + ampm(sel.hour) + "\nVisit: " + (visit || t.none) + (surg ? "\nSurgery date: " + surg : "") + (extra ? "\nNote: " + extra : "");
@@ -348,7 +365,7 @@
   }
   function openReq(b, type, es0){
     es = !!es0; bkFrom = b;
-    sel = {date:null, hour:null, type: type !== undefined && type !== null && type !== "" ? +type : null};
+    sel = {date:null, hour:null, type: null, custom: (typeof type === "string" && type) ? type : ""};
     view = new Date(minDay.getFullYear(), minDay.getMonth(), 1);
     ["bkName","bkNote","bkSurg"].forEach(function(id){ document.getElementById(id).value = ""; });
     document.getElementById("bkNew").selectedIndex = 0;
@@ -356,7 +373,7 @@
     bk.querySelector(".bk-body").scrollTop = 0;
     openM(bk, b);
   }
-  bk.querySelector("[data-vagaro-from-bk]").addEventListener("click", function(){ var back = bkFrom; closeM(true, true); openVagaro(back, es, sel.type); });
+  bk.querySelector("[data-vagaro-from-bk]").addEventListener("click", function(){ var back = bkFrom; closeM(true, true); openVagaro(back, es, sel.custom || (sel.type === null ? "" : L().types[sel.type])); });
 
   /* ---------- Save Contact ---------- */
   var vcf = ["BEGIN:VCARD","VERSION:3.0","N:Recio;Mely;;;","FN:Mely Recio",
@@ -367,9 +384,29 @@
     "X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/massagetherapybymely/",
     "NOTE:Post-op massage\\, lymphatic drainage\\, wood therapy and body sculpting in Orange City\\, FL. Text or WhatsApp (386) 837-8636.",
     "END:VCARD"].join("\r\n");
+  /* Mely's photo goes into the saved contact: prepared once on load so Save stays instant */
+  var vcfPhoto = "";
+  (function(){
+    var im = new Image();
+    im.onload = function(){
+      try{
+        var c = document.createElement("canvas"); c.width = 300; c.height = 300;
+        c.getContext("2d").drawImage(im, 0, 0, 300, 300);
+        vcfPhoto = c.toDataURL("image/jpeg", 0.82).split(",")[1] || "";
+      }catch(e){}
+    };
+    im.src = "images/mely-face.webp";
+  })();
+  function vcfText(){
+    if(!vcfPhoto) return vcf;
+    var lines = vcf.split("\r\n"), end = lines.pop();
+    var ph = "PHOTO;ENCODING=b;TYPE=JPEG:" + vcfPhoto, folded = [];
+    for(var i = 0; i < ph.length; i += 74) folded.push((i ? " " : "") + ph.slice(i, i + 74));
+    return lines.concat(folded, [end]).join("\r\n");
+  }
   document.querySelectorAll("[data-save]").forEach(function(b){
     b.addEventListener("click", function(){
-      var url = URL.createObjectURL(new Blob([vcf], {type:"text/vcard;charset=utf-8"}));
+      var url = URL.createObjectURL(new Blob([vcfText()], {type:"text/vcard;charset=utf-8"}));
       var a = document.createElement("a"); a.href = url; a.download = "Mely-Recio-Da-Royal-Room.vcf";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
