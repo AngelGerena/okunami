@@ -162,6 +162,21 @@
     openM(map, b);
   }); });
 
+  /* ---------- Moving portrait: plays once, rests on its last frame, starts again every 20 seconds ---------- */
+  document.querySelectorAll("video[data-every]").forEach(function(v){
+    var every = (parseFloat(v.dataset.every) || 20) * 1000, timer = null;
+    v.addEventListener("play", function(){ clearTimeout(timer); });
+    v.addEventListener("ended", function(){
+      var rest = Math.max(0, every - (v.duration || 10) * 1000);
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        if(v.closest(".card") && v.closest(".card").hidden) return;
+        try{ v.currentTime = 0; }catch(e){}
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      }, rest);
+    });
+  });
+
   /* ---------- Mely's reels play inside the card (files in /videos) ---------- */
   var ig = document.getElementById("ig"), vpVid = document.getElementById("vpVid"), vpErr = document.getElementById("vpErr");
   vpVid.addEventListener("error", function(){ vpErr.hidden = false; });
