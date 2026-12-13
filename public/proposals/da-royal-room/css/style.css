@@ -499,3 +499,17 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
   .menu-cards{grid-template-columns:1fr}
 }
 @media (min-width:521px){.card{box-shadow:0 0 0 1px rgba(199,189,150,.2),0 30px 60px rgba(0,0,0,.4)}}
+
+/* in-card booking, website and shop */
+.vg-pick{padding:8px 16px;font-size:13px;background:#efe9d6;border-bottom:1px solid rgba(16,46,14,.12)}
+.fr-sec{font-size:12px;font-weight:500;color:#5d6a5a;width:100%}
+.fr-note{font-weight:500;color:#5d6a5a}
+.prod{text-align:left;color:inherit}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-top:10px}
+.shop-grid .prod{display:flex;flex-direction:column;gap:4px}
+.shop-grid .pp s{color:#6a7266}
+.prod-img{border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#e5dcc0,#c7bd96);aspect-ratio:4/5;max-height:46vh;margin:0 auto}
+.prod-img img{width:100%;height:100%;object-fit:cover}
+.prod-price{font-size:20px;margin-top:10px}.prod-price s{font-size:14px;color:#6a7266;margin-right:6px}
+.prod-web{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border-radius:12px;border:1.5px solid #102e0e;font-weight:600;font-size:14px}
+@media (min-width:600px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

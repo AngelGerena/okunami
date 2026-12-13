@@ -5,7 +5,7 @@
   var M_WA = "https://wa.me/13868378636?text=";
   var M_SMS = "sms:+13868378636?&body=";
   var CARD_URL = "https://okunami.pro/proposals/da-royal-room/";
-  var VAGARO_WIDGET = "https://www.vagaro.com/Users/BusinessWidget.aspx?enc=MMLjhIwJMcwFQhXLL7ifVElFqrR/rAiENJJUDGqRLE1yQJ+FWgQocMPHu33bsbpoCRoSYwLXpGMrnnSJgNNoitGpWL+bmYX5Q6FgC+bK8Zp4En40DG91R2lyiJr4gXvy6Xik5lC2WjJ1DASEQgTkPCevFzgm2D6lfDR4kIUnsRWEam/NjCJBWzoH6E6Mrm0JfRPi4UJpdbhQ8QzDPR1ues56uYnT+6ozj7xtRgSMLy2fwzssrhHHYzu3KhRvgp2OWe6f6AgPUkO/i6R3DJ0jxZTYlNE99pYdEyxY6SbEOS5T+ZZ3Cu1bXXWVejbh4yzLS4YYT5z7bQ7Lv0OnQ257pzpoV7E5kMsw4v3PeW7tf8Ofr9LPam8pjmWt0FhN213gQwC12Pem6fI5vKvJkoiEH9/r/4EYTHBMMtor5Fw2IZjth4kRwYukOo9dYUNM6RQ81hZ4lo9/4YOvECA6I66PvA==";
+  var VAGARO_BOOK = "https://www.vagaro.com/daroyalroom/book-now";
   /* Mely's hours from Vagaro, by weekday (0 = Sunday): [open, close] in 24h, null = closed */
   var HOURS = {0:null, 1:[10,17], 2:[9,16], 3:[10,15], 4:[8,15], 5:[10,18], 6:[8,11]};
   var names = window.LOOK_NAMES || {}, notes = window.LOOK_NOTES || {};
@@ -114,9 +114,16 @@
     if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
     else if(!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
   }
-  function openM(m, btn){ if(openModal) closeM(true); lastBtn = btn; openModal = m; m.hidden = false; document.body.classList.add("bk-open"); m.querySelector(".bk-x").focus(); }
-  function closeM(silent){
+  var pushed = false;
+  function openM(m, btn){
+    var was = !!openModal; if(openModal) closeM(true, true);
+    lastBtn = btn; openModal = m; m.hidden = false; document.body.classList.add("bk-open"); m.querySelector(".bk-x").focus();
+    if(!was && !pushed){ try{ history.pushState({drr:1}, ""); pushed = true; }catch(e){} }
+  }
+  window.addEventListener("popstate", function(){ if(pushed){ pushed = false; closeM(false, true); } });
+  function closeM(silent, keepHistory){
     if(!openModal) return;
+    if(!keepHistory && pushed){ pushed = false; try{ history.back(); }catch(e){} }
     var m = openModal; m.hidden = true; openModal = null; document.body.classList.remove("bk-open");
     if(m.id === "ig"){ m.querySelector("iframe").removeAttribute("src"); }
     if(!silent && lastBtn) lastBtn.focus();
@@ -147,23 +154,98 @@
     openM(ig, a);
   }); });
 
-  /* ---------- Vagaro (her real calendar, inside the card) ---------- */
-  var vg = document.getElementById("vg"), vgIf = vg.querySelector("iframe"), vgWait = vg.querySelector(".fr-wait"), vgTimer = null, vgEs = false, vgFrom = null;
-  var VG = {en:{title:"Book on Vagaro", wait:"Loading Mely’s calendar...", slow:"Vagaro is taking a while. Open it in Vagaro or send Mely a request instead.", alt:"Prefer to text Mely? Send a request", out:"Open in Vagaro"},
-            es:{title:"Reserva en Vagaro", wait:"Cargando el calendario de Mely...", slow:"Vagaro está tardando. Ábrelo en Vagaro o envíale una solicitud a Mely.", alt:"¿Prefieres escribirle a Mely? Envía una solicitud", out:"Abrir en Vagaro"}};
+  /* ---------- Vagaro: her real booking, in its own pop-up on the card ---------- */
+  var vg = document.getElementById("vg"), vgIf = vg.querySelector("iframe"), vgWait = vg.querySelector(".fr-wait"), vgTimer = null, vgEs = false, vgFrom = null, vgType = null;
+  var VG = {en:{title:"Book with Mely", wait:"Opening Mely’s booking...", slow:"Vagaro is taking a while. Use the booking page link below, or send Mely a request.", alt:"Prefer to text Mely? Send a request", out:"Open the booking page",
+                secure:"Secure booking by Vagaro.", any:"Choose your service and an open time below. Vagaro confirms it right away.", picked:"You picked", hint:"Choose it under Select Service.",
+                svc:["Post-op massage","Post-op package (20 sessions)","Lymphatic massage","Swedish massage","Wood therapy","Body sculpting","Lipo Lax or a single session"]},
+            es:{title:"Reserva con Mely", wait:"Abriendo las reservas de Mely...", slow:"Vagaro está tardando. Usa el enlace de abajo o envíale una solicitud a Mely.", alt:"¿Prefieres escribirle a Mely? Envía una solicitud", out:"Abrir la página de reservas",
+                secure:"Reserva segura con Vagaro.", any:"Elige tu servicio y una hora disponible abajo. Vagaro te confirma al instante.", picked:"Elegiste", hint:"Búscalo en Select Service.",
+                svc:["Masaje postoperatorio","Paquete postoperatorio (20 sesiones)","Masaje linfático","Masaje sueco","Maderoterapia","Moldeo corporal","Lipo Lax o una sesión individual"]}};
   vgIf.addEventListener("load", function(){ if(vgIf.getAttribute("src")){ vgWait.hidden = true; clearTimeout(vgTimer); } });
-  function openVagaro(b, es){
-    vgEs = !!es; vgFrom = b; var t = VG[vgEs ? "es" : "en"];
+  function openVagaro(b, es, type){
+    vgEs = !!es; vgFrom = b; vgType = (type === undefined || type === null || type === "") ? null : +type;
+    var t = VG[vgEs ? "es" : "en"];
     vg.querySelectorAll("[data-i18n-vg]").forEach(function(el){ el.textContent = t[el.dataset.i18nVg]; });
+    var pk = document.getElementById("vgPick");
+    pk.innerHTML = "";
+    if(vgType !== null && t.svc[vgType]){ var bb = document.createElement("b"); bb.textContent = t.svc[vgType]; pk.append(t.picked + " ", bb, ". " + t.hint); }
+    else pk.textContent = t.any;
     if(!vgIf.getAttribute("src")){
       vgWait.hidden = false; vgWait.querySelector("p").textContent = t.wait;
-      vgIf.src = VAGARO_WIDGET;
+      vgIf.src = VAGARO_BOOK;
       clearTimeout(vgTimer); vgTimer = setTimeout(function(){ if(!vgWait.hidden) vgWait.querySelector("p").textContent = t.slow; }, 9000);
     }
     openM(vg, b);
   }
-  document.querySelectorAll("[data-vagaro]").forEach(function(b){ b.addEventListener("click", function(){ openVagaro(b, isEs(b)); }); });
-  vg.querySelector("[data-req-from-vg]").addEventListener("click", function(){ var back = vgFrom; closeM(true); openReq(back, null, vgEs); });
+  document.querySelectorAll("[data-vagaro],[data-book]").forEach(function(b){ b.addEventListener("click", function(){ openVagaro(b, isEs(b), b.dataset.type); }); });
+  vg.querySelector("[data-req-from-vg]").addEventListener("click", function(){ var back = vgFrom; closeM(true, true); openReq(back, vgType, vgEs); });
+
+  /* ---------- her website, inside the card ---------- */
+  var web = document.getElementById("web"), webIf = web.querySelector("iframe"), webWait = web.querySelector(".fr-wait"), webTimer = null;
+  webIf.addEventListener("load", function(){ if(webIf.getAttribute("src")){ webWait.hidden = true; clearTimeout(webTimer); } });
+  function openWeb(b, url, title, es){
+    document.getElementById("webTitle").textContent = title || "Da Royal Room";
+    document.getElementById("webNote").textContent = es ? "¿La página no aparece?" : "Page not showing?";
+    var out = document.getElementById("webOut"); out.href = url; out.textContent = es ? "Ábrela en el navegador" : "Open it in your browser";
+    if(webIf.getAttribute("src") !== url){
+      webWait.hidden = false; webWait.querySelector("p").textContent = es ? "Cargando..." : "Loading...";
+      webIf.src = url;
+      clearTimeout(webTimer); webTimer = setTimeout(function(){ if(!webWait.hidden) webWait.querySelector("p").textContent = es ? "Está tardando. Usa el enlace de abajo." : "This is taking a while. Use the link below."; }, 9000);
+    }
+    openM(web, b);
+  }
+  document.querySelectorAll("[data-web]").forEach(function(b){ b.addEventListener("click", function(){ openWeb(b, b.dataset.web, "daroyalroom.com", isEs(b)); }); });
+
+  /* ---------- fajas shop: browse and order inside the card ---------- */
+  var SHOP = window.SHOP || [], shopm = document.getElementById("shopm"), prodM = document.getElementById("prod"), shopEs = false, prodI = 0, prodFrom = null;
+  var SIZES = ["XS","S","M","L","XL","2XL","3XL"];
+  function shopGrid(es){
+    document.getElementById("shopTitle").textContent = es ? "Fajas Da Royal Room" : "Da Royal Room fajas";
+    document.getElementById("shopHint").textContent = es ? "Presiona una faja para verla y pedirla." : "Press a faja to see it and order.";
+    var g = document.getElementById("shopGrid"); g.innerHTML = "";
+    SHOP.forEach(function(p, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "prod";
+      var im = document.createElement("span"); im.className = "pimg";
+      var img = document.createElement("img"); img.src = p.img; img.alt = es ? p.es : p.en; img.loading = "lazy"; img.width = 240; img.height = 300; im.appendChild(img);
+      var n = document.createElement("span"); n.className = "pn"; n.textContent = es ? p.es : p.en;
+      var pr = document.createElement("span"); pr.className = "pp";
+      if(p.was){ var w = document.createElement("s"); w.textContent = p.was; pr.append(w, " "); }
+      pr.append(p.p);
+      b.append(im, n, pr);
+      b.addEventListener("click", function(){ openProd(b, i, es); });
+      g.appendChild(b);
+    });
+  }
+  document.querySelectorAll("[data-shop]").forEach(function(b){ b.addEventListener("click", function(){ shopEs = isEs(b); shopGrid(shopEs); shopm.querySelector(".bk-body").scrollTop = 0; openM(shopm, b); }); });
+  function prodMsg(){
+    var p = SHOP[prodI], es = shopEs, size = document.getElementById("prodSize").value, qty = document.getElementById("prodQty").value;
+    return es ? "Hola Mely, me interesa esta faja de Da Royal Room:\n" + p.es + " (" + p.p + ")\nTalla: " + (size || "Por confirmar") + "\nCantidad: " + qty + "\n¿La tienes disponible?"
+              : "Hi Mely, I'm interested in this Da Royal Room faja:\n" + p.en + " (" + p.p + ")\nSize: " + (size || "To be confirmed") + "\nQuantity: " + qty + "\nIs it available?";
+  }
+  function prodLinks(){ var m = encodeURIComponent(prodMsg()); document.getElementById("prodWa").href = M_WA + m; document.getElementById("prodSms").href = M_SMS + m; }
+  function openProd(b, i, es){
+    prodI = i; shopEs = !!es; prodFrom = b; var p = SHOP[i];
+    document.getElementById("prodTitle").textContent = es ? p.es : p.en;
+    var img = document.getElementById("prodImg"); img.src = p.img; img.alt = es ? p.es : p.en;
+    var pr = document.getElementById("prodPrice"); pr.innerHTML = "";
+    if(p.was){ var w = document.createElement("s"); w.textContent = p.was; pr.append(w, " "); }
+    var bb = document.createElement("b"); bb.textContent = p.p; pr.appendChild(bb);
+    document.getElementById("prodHint").textContent = es ? "Recógela en el estudio o pregúntale a Mely por el envío. Pídela por WhatsApp o texto." : "Pick it up at the studio or ask Mely about shipping. Order by WhatsApp or text.";
+    document.getElementById("prodSizeL").textContent = es ? "Talla" : "Size";
+    document.getElementById("prodQtyL").textContent = es ? "Cantidad" : "Quantity";
+    document.getElementById("prodSmsL").textContent = es ? "Texto" : "Text";
+    var sz = document.getElementById("prodSize");
+    sz.innerHTML = "<option value=''>" + (es ? "No sé mi talla" : "Not sure") + "</option>" + SIZES.map(function(x){ return "<option>"+x+"</option>"; }).join("");
+    document.getElementById("prodQty").selectedIndex = 0;
+    document.getElementById("prodWeb").textContent = es ? "Ver detalles y comprar en línea" : "See details and buy online";
+    prodLinks();
+    prodM.querySelector(".bk-body").scrollTop = 0;
+    openM(prodM, b);
+  }
+  ["prodSize","prodQty"].forEach(function(id){ document.getElementById(id).addEventListener("change", prodLinks); });
+  document.querySelectorAll("[data-prod]").forEach(function(b){ b.addEventListener("click", function(){ shopEs = isEs(b); openProd(b, +b.dataset.prod, shopEs); }); });
+  document.getElementById("prodWeb").addEventListener("click", function(){ var p = SHOP[prodI]; var back = prodFrom; closeM(true, true); openWeb(back, p.url, shopEs ? p.es : p.en, shopEs); });
 
   /* ---------- booking pop-up (messages go to Mely) ---------- */
   var bk = document.getElementById("bk"), es = false, bkFrom = null;
@@ -278,8 +360,7 @@
     bk.querySelector(".bk-body").scrollTop = 0;
     openM(bk, b);
   }
-  document.querySelectorAll("[data-req]").forEach(function(b){ b.addEventListener("click", function(){ openReq(b, b.dataset.type, isEs(b)); }); });
-  bk.querySelector("[data-vagaro-from-bk]").addEventListener("click", function(){ var back = bkFrom; closeM(true); openVagaro(back, es); });
+  bk.querySelector("[data-vagaro-from-bk]").addEventListener("click", function(){ var back = bkFrom; closeM(true, true); openVagaro(back, es, sel.type); });
 
   /* ---------- Save Contact ---------- */
   var vcf = ["BEGIN:VCARD","VERSION:3.0","N:Recio;Mely;;;","FN:Mely Recio",
