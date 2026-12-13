@@ -422,3 +422,21 @@ button.row{width:100%;border:0;border-top:1px solid var(--line);background:none;
 .map-addr small{color:var(--muted);font-size:13px}
 .map-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .mapm .vg-sec{margin-top:10px}
+
+/* Instagram gallery, hosted on the card */
+.ig-hint{margin:-4px 0 12px;font-size:13.5px;color:var(--muted)}
+.ig-g{grid-template-columns:repeat(3,1fr);gap:6px}
+.ig-th{position:relative;display:block;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer}
+.ig-th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.ig-th:active img{transform:scale(.96)}
+.ig-play{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.ig-play .ico{width:18px;height:18px}
+.igm .bk-sheet{padding-top:60px}
+.igm-stage{border-radius:16px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;max-height:62vh}
+.igm-stage img,.igm-stage video{display:block;width:100%;max-height:62vh;object-fit:contain;background:#000}
+.igm-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.igm-arrow{width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.igm-count{margin:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.igm-cap{margin:10px 0 0;display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.45}
+.igm-cap b{font-family:var(--fd);font-size:20px;font-weight:600}
+.igm-cap span{color:var(--muted)}
