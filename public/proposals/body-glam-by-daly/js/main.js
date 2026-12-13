@@ -75,6 +75,28 @@
     if(new Date() >= new Date(el.dataset.expires + "T00:00:00")) el.remove();
   });
 
+  // Daly's portrait video: plays once, holds her pose, plays again 20 seconds after it ends
+  var WAVE_GAP = 20000, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("video[data-wave]").forEach(function(v){
+    v.muted = true; var timer = null, seen = false;
+    function play(){
+      if(!seen || document.hidden || v.closest(".card").hidden) return;
+      var p = v.play(); if(p && p.catch) p.catch(function(){});
+    }
+    v.addEventListener("ended", function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ timer = null; v.currentTime = 0; play(); }, WAVE_GAP);
+    });
+    if(reduce) return;
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        seen = e.isIntersecting;
+        if(seen && v.paused && !timer){ if(v.ended) v.currentTime = 0; play(); }
+        if(!seen && !v.paused) v.pause();
+      }); }, {threshold:0.4}).observe(v);
+    } else { seen = true; play(); }
+  });
+
   // Map: the address opens a map inside the card
   var mapm = document.getElementById("mapm"), mapLast = null;
   var MT = {en:{kicker:"Body Glam by Daly", title:"Find the suite", inside:"Inside Jahileen's Nails & Beauty Studio", note:"Directions open in your maps app.", close:"Close"},
