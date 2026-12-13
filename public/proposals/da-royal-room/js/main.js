@@ -21,7 +21,13 @@
   var tabs = document.querySelectorAll(".tab"), pick = document.getElementById("pickBtn"), pickSms = document.getElementById("pickSms"), note = document.getElementById("note");
   function show(id){
     tabs.forEach(function(t){ t.setAttribute("aria-selected", t.dataset.look === id ? "true" : "false"); });
-    document.querySelectorAll(".card").forEach(function(c){ c.hidden = c.id !== id; });
+    document.querySelectorAll(".card").forEach(function(c){
+      c.hidden = c.id !== id;
+      c.querySelectorAll("video[autoplay]").forEach(function(v){
+        if(c.hidden){ try{ v.pause(); }catch(e){} }
+        else { var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+      });
+    });
     note.textContent = notes[id] || "";
     var msg = "Hi Angel, this is Mely Recio from Da Royal Room. I want the " + names[id] + " look for my vCard.";
     pick.href = WA + encodeURIComponent(msg); pickSms.href = SMS + encodeURIComponent(msg);

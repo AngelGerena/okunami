@@ -546,3 +546,7 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
 .gl-med{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24552a,#0c2811 70%);color:#ecd998;box-shadow:0 0 0 1.5px #c3a453,0 0 0 4px rgba(255,255,255,.45),0 0 0 5px rgba(154,122,36,.35),0 6px 12px -6px rgba(0,0,0,.45)}
 .gl-med .ico{width:20px;height:20px}
 .gl-lb{font-family:Marcellus,serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+
+/* moving portrait */
+.pcard video{width:100%;height:100%;object-fit:cover;display:block}
+video.ph,video.cover-ph{display:block;background:#1b1b1b}
