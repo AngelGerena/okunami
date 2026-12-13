@@ -550,3 +550,19 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
 /* moving portrait */
 .pcard video{width:100%;height:100%;object-fit:cover;display:block}
 video.ph,video.cover-ph{display:block;background:#1b1b1b}
+
+/* Eucalyptus hero: full-bleed portrait that melts into sage, sprigs framing it, logo seal on the seam */
+.l5 .hero{padding:0 20px 30px}
+.l5 .e-photo{position:relative;margin:0 -20px;height:min(116vw,470px);overflow:hidden}
+.l5 .e-photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.l5 .e-fade{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(238,242,233,0) 0%,rgba(238,242,233,.55) 45%,#edf1e8 88%);pointer-events:none}
+.l5 .e-photo .lang{position:absolute;top:14px;right:14px;z-index:3;background:rgba(238,242,233,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.l5 .branch.e-bl,.l5 .branch.e-br{top:auto;bottom:-8px;width:150px;height:150px;opacity:.9;color:#3f6b43;z-index:2}
+.l5 .branch.e-bl{left:-18px;transform:rotate(-90deg)}
+.l5 .branch.e-br{right:-18px;transform:scaleX(-1) rotate(-90deg)}
+.l5 .e-seal{position:relative;z-index:3;display:grid;place-items:center;width:104px;height:104px;margin:-62px auto 0;border-radius:50%;background:#f6f8f2;box-shadow:0 0 0 1.5px #b39a52,0 0 0 6px rgba(246,248,242,.85),0 0 0 7px rgba(141,116,48,.35),0 12px 24px -10px rgba(22,51,25,.45)}
+.l5 .e-seal img{width:84px;height:auto}
+.l5 .e-seal+.name{margin-top:14px}
+.l5 .e-bl ellipse,.l5 .e-br ellipse{fill:#86ab89;fill-opacity:.85;stroke:#3f6b43}
+.l5 .e-bl path,.l5 .e-br path{stroke:#3f6b43;stroke-width:1.8}
+.l5 .e-fade{height:52%;background:linear-gradient(180deg,rgba(237,241,232,0) 0%,rgba(237,241,232,.35) 35%,rgba(237,241,232,.85) 70%,#edf1e8 92%)}
