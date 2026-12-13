@@ -413,3 +413,12 @@ button.bk-vag{border:0;background:none;padding:0;font:inherit;font-size:14px;cur
 .vg-foot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
 .vg-sec{margin:0;font-size:12.5px;color:var(--muted);text-align:center}
 .vg-sec a{color:var(--accent)}
+
+/* Map inside the card */
+button.row{width:100%;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.map-frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e8e4dc;margin-top:12px}
+.map-frame iframe{display:block;width:100%;height:min(46vh,340px);border:0}
+.map-addr{margin:12px 0 0;font-size:15px;line-height:1.5}
+.map-addr small{color:var(--muted);font-size:13px}
+.map-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mapm .vg-sec{margin-top:10px}

@@ -75,6 +75,26 @@
     if(new Date() >= new Date(el.dataset.expires + "T00:00:00")) el.remove();
   });
 
+  // Map: the address opens a map inside the card
+  var mapm = document.getElementById("mapm"), mapLast = null;
+  var MT = {en:{kicker:"Body Glam by Daly", title:"Find the suite", inside:"Inside Jahileen's Nails & Beauty Studio", note:"Directions open in your maps app.", close:"Close"},
+            es:{kicker:"Body Glam by Daly", title:"Cómo llegar", inside:"Dentro de Jahileen's Nails & Beauty Studio", note:"Las direcciones se abren en tu app de mapas.", close:"Cerrar"}};
+  function mapClose(){ mapm.hidden = true; document.body.classList.remove("bk-open"); if(mapLast) mapLast.focus(); }
+  document.querySelectorAll("[data-map]").forEach(function(b){
+    b.addEventListener("click", function(){
+      mapLast = b; var card = b.closest(".card"), t = MT[card && card.dataset.lang === "es" ? "es" : "en"], cs = getComputedStyle(card);
+      ["--bg","--ink","--muted","--accent","--on","--panel","--line","--fd","--fb"].forEach(function(v){ mapm.style.setProperty(v, cs.getPropertyValue(v)); });
+      mapm.querySelectorAll("[data-mi18n]").forEach(function(el){ el.textContent = t[el.dataset.mi18n]; });
+      mapm.querySelector(".bk-x").setAttribute("aria-label", t.close);
+      var f = document.getElementById("mapFrame");
+      if(!f.getAttribute("src")) f.src = "https://www.google.com/maps?q=577+Deltona+Blvd+Unit+12,+Deltona,+FL+32725&output=embed";
+      mapm.hidden = false; document.body.classList.add("bk-open"); mapm.querySelector(".bk-x").focus();
+    });
+  });
+  mapm.querySelector("[data-map-close]").addEventListener("click", mapClose);
+  mapm.addEventListener("click", function(e){ if(e.target === mapm) mapClose(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !mapm.hidden) mapClose(); });
+
   // Instagram posts play inside the card
   var igm = document.getElementById("igm"), igFrame = document.getElementById("igmFrame"), igLast = null;
   function igClose(){
