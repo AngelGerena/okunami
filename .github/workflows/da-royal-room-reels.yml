@@ -1,0 +1,43 @@
+name: Add Da Royal Room reels (one-time)
+on:
+  push:
+    branches: [proposal/da-royal-room]
+    paths: ['.github/workflows/da-royal-room-reels.yml']
+permissions:
+  contents: write
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: proposal/da-royal-room
+      - name: Download and shrink Mely's reels
+        env:
+          UA: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+        run: |
+          set -e
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          D=public/proposals/da-royal-room/videos
+          mkdir -p "$D"
+          curl -fsSL -A "$UA" -o "/tmp/11-weeks-post-op.mp4" "https://scontent-lhr6-2.cdninstagram.com/o1/v/t16/f2/m84/AQOMVZCdvi62H4NWWz7u-FsxBsBWKnJGg18D_gIyoOirCu8iiXAECR7ytMzM6-uqzJkBszB3gcCFCiK2GFrvmjJYcv4_TTwNsnw2A9U.mp4?_nc_cat=103&_nc_sid=5e9851&_nc_ht=scontent-lhr6-2.cdninstagram.com&_nc_ohc=so4TNs-9LxwQ7kNvwFUqB01&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTE2NjQxNDI1MjY3Mjg3NywiYXNzZXRfYWdlX2RheXMiOjksInZpX3VzZWNhc2VfaWQiOjEwODI3LCJkdXJhdGlvbl9zIjoxNSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=e7dec623def896e&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xM0YzOEQwMjg3OEQ0NzNCQkRGREE1NTE1Mjc1M0NEQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE0NEY3M0RCRkQ2ODQxNEU5MEZCMTI4QzQ5NTRGNDNGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbanYizn7aSBBUCKAJDMywXQC6qfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZZapAQA&_nc_gid=N7lBvPx7ZuK27EROUt_OlQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U193KpwdELUM8p7QS19P6rqHnTZdzfRW3LgTmU5Uw5vuAHISCe5CLlWtKniZJ4c5PB58cU6Q8g_2WdqI_da2cs4cbmY0Q-oiF_fWPcE-86hdIH9CwRfjmS7lgKg&oh=00_AQWRbhfOWPNDSYTDTBlQChP-N0n8ruc29dk_ypwoFQal3Q&oe=6B1FBC3D"
+          ffmpeg -nostdin -v error -y -i "/tmp/11-weeks-post-op.mp4" -vf "scale='min(720,iw)':-2" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 96k -movflags +faststart "$D/11-weeks-post-op.mp4"
+          ffmpeg -nostdin -v error -y -ss 0.5 -i "$D/11-weeks-post-op.mp4" -frames:v 1 -vf "scale=720:-2" -q:v 4 "$D/11-weeks-post-op.jpg"
+          curl -fsSL -A "$UA" -o "/tmp/book-with-mely.mp4" "https://scontent-arn2-1.cdninstagram.com/o1/v/t16/f2/m84/AQMWuzjByplLiNinvFj6U75CZZTzJkhusLHDZPHDrahtYbOiujLcjgGEOWiL7WN4nB35GcVHQVUXmXjlAoVA1NYteRqnQzQeB7Eyenw.mp4?_nc_cat=106&_nc_sid=5e9851&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_ohc=t345ntfcb1kQ7kNvwE-JJq-&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTc5NTMyMTY4MjU5ODg0MCwiYXNzZXRfYWdlX2RheXMiOjIsInZpX3VzZWNhc2VfaWQiOjEwODI3LCJkdXJhdGlvbl9zIjoxOCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=7db06ab306b5e437&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8yNzE3MUQxNzEyQzk0QjM2QUY0MzRBQjk1MDMxNDlDRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0RDQzNBNEMwMEU3RTQ1QUM4RkI1M0VBNDhGQjNGQjAyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbw7rDyvLWwBhUCKAJDMywXQDLMzMzMzM0YEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZZapAQA&_nc_gid=tp65aCgdYXmbnTFXlVBAMQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9TEOKoMhTliN8C7P-vfz_RdO8yfpHnBk_crHSLRnAHgGMggagPYZw660w38UjejeB5L7EV7gSOVeTlI8MOYjhvtwoyuYUx9n_nU8S5seL-Y6TPtIeUrmEXR8dg&oh=00_AQWm8DKsDEKn1ihVbV22rG74XIC5snEYX-lwJXO-xwTpyQ&oe=6B1FBBCA"
+          ffmpeg -nostdin -v error -y -i "/tmp/book-with-mely.mp4" -vf "scale='min(720,iw)':-2" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 96k -movflags +faststart "$D/book-with-mely.mp4"
+          ffmpeg -nostdin -v error -y -ss 0.5 -i "$D/book-with-mely.mp4" -frames:v 1 -vf "scale=720:-2" -q:v 4 "$D/book-with-mely.jpg"
+          curl -fsSL -A "$UA" -o "/tmp/the-best-fajas.mp4" "https://scontent-lhr11-1.cdninstagram.com/o1/v/t2/f2/m86/AQMFbPEh15OfNbVh6iNsWSp0xDgUX1U13BYaTQSiVUjpAJStpkZnJH5U00pdNEKbdw5j7YWiEZdUFknJISYbvSZbL9lJlS3wciIl-vI.mp4?_nc_cat=104&_nc_sid=5e9851&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_ohc=SoUy2s_V078Q7kNvwH4m_aC&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTc4OTE4MjU5Mjg0NDk1ODYsImFzc2V0X2FnZV9kYXlzIjoyNDcsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoxMzAsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=90bd7ad53292f1c9&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9GQjQ2RTE3Qzc4MEIxNThENEJEOTExOTg5OEM2RjI5OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI3NDMzRkMzNTI1MzRCREUwNkEzNjM0NjFCQkQ0NEJBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbkuMmNq6HIPxUCKAJDMywXQGBDMzMzMzMYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=I5SZ7hw_5c8IVGxe8xreig&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U7zwi8ZQ5JY7UXTAo7yOwD4vcHZIlqcHniwp2ZKQqNPn2n0oMZybD6Gt01IRce95mKNQR7i_u7X4M0isndPNeQRUhmksqtj6G8SSXZ2JM6LfZwWnfZGD7VxohMA&oh=00_AQVnTl3rdcRm0s5s6ryLCreSc3nUzGd6qrcO7P21_nq4eQ&oe=6B1F9FC9"
+          ffmpeg -nostdin -v error -y -i "/tmp/the-best-fajas.mp4" -vf "scale='min(720,iw)':-2" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 96k -movflags +faststart "$D/the-best-fajas.mp4"
+          ffmpeg -nostdin -v error -y -ss 0.5 -i "$D/the-best-fajas.mp4" -frames:v 1 -vf "scale=720:-2" -q:v 4 "$D/the-best-fajas.jpg"
+          curl -fsSL -A "$UA" -o "/tmp/pricing-humor.mp4" "https://scontent-arn2-1.cdninstagram.com/o1/v/t2/f2/m86/AQPdOxfdVcgwbAF4MDVdWiCVb3sSaFE7gSWgsSwy2LWdGJgwJ8JFkmOqzXVTCtRQXkarbgUGJ9zSp7bw5XxdohB4IJUUtw9QHfAEzoQ.mp4?_nc_cat=108&_nc_sid=5e9851&_nc_ht=scontent-arn2-1.cdninstagram.com&_nc_ohc=Hw01w3vAv-8Q7kNvwHYDaMS&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQUQuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTMxNTE1MDIxNjg4NTUwMywiYXNzZXRfYWdlX2RheXMiOjE3NywidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjE4LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=fc35c49636762d8c&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8yNTQyQUY5RTU4N0VENzM5OUYzQjcyQjQxOEU2NUU5RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzA5NDFFNEQ1QjM1QUIxRTgzMzY3QjcyMTBGOTI3MjlGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb-04fY6IfWBBUCKAJDMywXQDJdsi0OVgQYEmRhc2hfYmFzZWxpbmVfMV92MREAdfAHZeadAQA&_nc_gid=vt-5eXn5UcnmydhzRlUHjg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U3x4YlG2N2pgSbpJUvwJjTBcA3OnwrNG7k2mvn_woFPJBweKh8Tz46DBQja1IZOFu37zgiQKLf3iwTRk5DQkmYJM9pgk1-wEQ15OZMi_-eVIOd7jYUkDfb_5bXg&oh=00_AQUP3nlrAlb1JsaNj7_TK9tvdPYbA04t_YBxGAjHHd9-aA&oe=6B1FB229"
+          ffmpeg -nostdin -v error -y -i "/tmp/pricing-humor.mp4" -vf "scale='min(720,iw)':-2" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -profile:v high -c:a aac -b:a 96k -movflags +faststart "$D/pricing-humor.mp4"
+          ffmpeg -nostdin -v error -y -ss 0.5 -i "$D/pricing-humor.mp4" -frames:v 1 -vf "scale=720:-2" -q:v 4 "$D/pricing-humor.jpg"
+          ls -la "$D"
+      - name: Save them to the branch and remove this one-time job
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/da-royal-room-reels.yml
+          git add public/proposals/da-royal-room/videos
+          git commit -m "Add Da Royal Room reels for the in-card video player"
+          git push origin HEAD:proposal/da-royal-room
