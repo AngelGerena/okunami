@@ -95,28 +95,44 @@
   mapm.addEventListener("click", function(e){ if(e.target === mapm) mapClose(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !mapm.hidden) mapClose(); });
 
-  // Instagram posts play inside the card
-  var igm = document.getElementById("igm"), igFrame = document.getElementById("igmFrame"), igLast = null;
+  // Daly's Instagram photos and videos, hosted on the card and shown in a lightbox
+  var GAL = [{"n": "results", "k": "v", "id": "Df0unngRwJ6", "t": "Real results", "te": "Resultados reales", "d": "Wood therapy + radio frequency, no shortcuts.", "de": "Maderoterapia + radiofrecuencia, sin atajos."}, {"n": "hello", "k": "v", "id": "DEiGxmNRi5s", "t": "Hello, I'm Daly", "te": "Hola, soy Daly", "d": "15+ years of body sculpting.", "de": "Más de 15 años de moldeo corporal."}, {"n": "nominee", "k": "v", "id": "DRAYukyEXT-", "t": "Best of Deltona", "te": "Best of Deltona", "d": "Nominated for Wellness Spa.", "de": "Nominada en Spa y bienestar."}, {"n": "why", "k": "v", "id": "Dg3NOp_pQSo", "t": "Why I do this", "te": "Por qué lo hago", "d": "A career that's a blessing.", "de": "Una carrera que es una bendición."}, {"n": "intro", "k": "p", "id": "DTlYFbRkSXq", "t": "The CEO of Body Glam", "te": "La CEO de Body Glam", "d": "Licensed esthetician and certified medical assistant.", "de": "Esteticista licenciada y asistente médica certificada."}, {"n": "menu", "k": "p", "id": "DgypXd0xZve", "t": "Holiday facial menu", "te": "Menú de faciales navideños", "d": "Valid through December 31, 2026.", "de": "Válido hasta el 31 de diciembre de 2026."}, {"n": "packages", "k": "p", "id": "Dgdi5b5j53K", "t": "December body packages", "te": "Paquetes corporales de diciembre", "d": "10 sessions, December 2 to January 2.", "de": "10 sesiones, del 2 de diciembre al 2 de enero."}, {"n": "sauna", "k": "p", "id": "DgzZh9vjpVY", "t": "Sauna Christmas special", "te": "Especial navideño de sauna", "d": "Sweat it out, detox and glow.", "de": "Suda, desintoxica y brilla."}, {"n": "gift", "k": "p", "id": "Dgyp7ykRbaI", "t": "Signature facial gift", "te": "Regalo de Signature Facial", "d": "Buy 2, get 1 free.", "de": "Compra 2 y el tercero es gratis."}];
+  var igm = document.getElementById("igm"), igStage = document.getElementById("igmStage"), igLast = null, igI = 0, igEs = false, igX = null;
+  function igShow(i){
+    igI = (i + GAL.length) % GAL.length; var it = GAL[igI];
+    igStage.innerHTML = "";
+    if(it.k === "v"){
+      var v = document.createElement("video"); v.src = "videos/" + it.n + ".mp4"; v.poster = "images/ig/" + it.n + "-p.webp";
+      v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "metadata";
+      igStage.appendChild(v); var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+    } else {
+      var im = document.createElement("img"); im.src = "images/ig/" + it.n + ".webp"; im.alt = igEs ? it.te : it.t; igStage.appendChild(im);
+    }
+    document.getElementById("igmT").textContent = igEs ? it.te : it.t;
+    document.getElementById("igmD").textContent = igEs ? it.de : it.d;
+    document.getElementById("igmCount").textContent = (igI + 1) + " / " + GAL.length;
+    document.getElementById("igmOut").href = "https://www.instagram.com/p/" + it.id + "/";
+  }
   function igClose(){
-    igm.hidden = true; igFrame.innerHTML = ""; document.body.classList.remove("bk-open");
+    var v = igStage.querySelector("video"); if(v){ try{ v.pause(); }catch(e){} }
+    igm.hidden = true; igStage.innerHTML = ""; document.body.classList.remove("bk-open");
     if(igLast) igLast.focus();
   }
-  document.querySelectorAll("[data-ig]").forEach(function(a){
-    a.addEventListener("click", function(e){
-      e.preventDefault(); igLast = a;
-      var card = a.closest(".card"), isEs = card && card.dataset.lang === "es", cs = getComputedStyle(card);
+  document.querySelectorAll("[data-gi]").forEach(function(b){
+    b.addEventListener("click", function(){
+      igLast = b; var card = b.closest(".card"), cs = getComputedStyle(card);
+      igEs = !!(card && card.dataset.lang === "es");
       ["--bg","--ink","--muted","--accent","--on","--panel","--line","--fd","--fb"].forEach(function(v){ igm.style.setProperty(v, cs.getPropertyValue(v)); });
-      var f = document.createElement("iframe");
-      f.src = "https://www.instagram.com/p/" + a.dataset.ig + "/embed/captioned/";
-      f.title = "Instagram post by @bodyglamby_daly"; f.loading = "lazy";
-      f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
-      igFrame.innerHTML = ""; igFrame.appendChild(f);
-      document.getElementById("igmOut").href = a.href;
-      document.getElementById("igmOutT").textContent = isEs ? "¿No carga? Ábrelo en Instagram" : "Not loading? Open it on Instagram";
-      igm.querySelector(".bk-x").setAttribute("aria-label", isEs ? "Cerrar" : "Close");
-      igm.hidden = false; document.body.classList.add("bk-open"); igm.querySelector(".bk-x").focus();
+      document.getElementById("igmOutT").textContent = igEs ? "Verlo en Instagram" : "See it on Instagram";
+      igm.querySelector(".bk-x").setAttribute("aria-label", igEs ? "Cerrar" : "Close");
+      igm.hidden = false; document.body.classList.add("bk-open"); igShow(+b.dataset.gi); igm.querySelector(".bk-x").focus();
     });
   });
+  document.getElementById("igmPrev").addEventListener("click", function(){ igShow(igI - 1); });
+  document.getElementById("igmNext").addEventListener("click", function(){ igShow(igI + 1); });
+  igStage.addEventListener("touchstart", function(e){ igX = e.touches[0].clientX; }, {passive:true});
+  igStage.addEventListener("touchend", function(e){ if(igX === null) return; var dx = e.changedTouches[0].clientX - igX; igX = null; if(Math.abs(dx) > 40) igShow(igI + (dx < 0 ? 1 : -1)); });
+  document.addEventListener("keydown", function(e){ if(igm.hidden) return; if(e.key === "ArrowRight") igShow(igI + 1); if(e.key === "ArrowLeft") igShow(igI - 1); });
   igm.querySelector("[data-igm-close]").addEventListener("click", igClose);
   igm.addEventListener("click", function(e){ if(e.target === igm) igClose(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !igm.hidden) igClose(); });
