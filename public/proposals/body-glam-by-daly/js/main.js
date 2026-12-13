@@ -253,6 +253,7 @@
     if(lastBtn) lastBtn.focus();
   }
   document.querySelectorAll("[data-book]").forEach(function(b){ b.addEventListener("click", function(){ openVg(b); }); });
+  document.querySelector("[data-to-vg]").addEventListener("click", function(){ var src = lastBtn; closeBk(); openVg(src); });
   document.querySelectorAll("[data-request]").forEach(function(b){
     b.addEventListener("click", function(){
       if(b.closest("#vg")){ var src = vgLast; closeVg(true); openBk(src); } else openBk(b);
@@ -271,28 +272,30 @@
     }
   });
 
-  // Vagaro booking pop-up. Paste the script src from Daly's Vagaro booking widget code
-  // (Vagaro: Settings > Booking Widget) into VAGARO_WIDGET_SRC to show her live calendar right in the card.
-  var VAGARO_WIDGET_SRC = "";
-  var vg = document.getElementById("vg"), vgLast = null, vgLoaded = false;
+  // Vagaro booking pop-up: Daly's real Vagaro booking runs inside the card
+  var VAGARO_BOOK = "https://www.vagaro.com/bodyglambydaly/book-now";
+  var vg = document.getElementById("vg"), vgLast = null, vgFrame = document.getElementById("vgFrame"), vgWait = document.getElementById("vgWait"), vgTimer = null, vgEsNow = null;
   var VT = {
-    en:{kicker:"Book with Daly", title:"Pick your treatment and time", sub:"See Daly's open times and book instantly on Vagaro. You'll get a confirmation right away.",
-      open:"Open Daly's Vagaro booking", st1:"Choose a facial or body sculpting service", st2:"Pick a day and an open time",
-      st3:"Confirm, and Vagaro sends your reminder", req:"Can't find a time? Send Daly a request", close:"Close"},
-    es:{kicker:"Reserva con Daly", title:"Elige tu tratamiento y tu hora", sub:"Mira las horas disponibles de Daly y reserva al instante en Vagaro. Recibirás tu confirmación enseguida.",
-      open:"Abrir las reservas de Daly en Vagaro", st1:"Elige un facial o un servicio de moldeo corporal", st2:"Elige un día y una hora disponible",
-      st3:"Confirma, y Vagaro te envía tu recordatorio", req:"¿No encuentras hora? Envíale una solicitud a Daly", close:"Cerrar"}
+    en:{kicker:"Book with Daly", title:"Pick your treatment and time", sub:"Choose your service and an open time. Vagaro confirms it right away.",
+      wait:"Loading Daly's calendar...", slow:"Vagaro is taking a while. Use the booking page link below, or send Daly a request.",
+      open:"Open the booking page", secure:"Secure booking by Vagaro.", req:"Can't find a time? Send Daly a request", close:"Close"},
+    es:{kicker:"Reserva con Daly", title:"Elige tu tratamiento y tu hora", sub:"Elige tu servicio y una hora disponible. Vagaro te confirma al instante.",
+      wait:"Cargando el calendario de Daly...", slow:"Vagaro está tardando. Usa el enlace de abajo o envíale una solicitud a Daly.",
+      open:"Abrir la página de reservas", secure:"Reserva segura con Vagaro.", req:"¿No encuentras hora? Envíale una solicitud a Daly", close:"Cerrar"}
   };
+  vgFrame.addEventListener("load", function(){ if(vgFrame.getAttribute("src")){ vgWait.hidden = true; clearTimeout(vgTimer); } });
   function openVg(btn){
-    vgLast = btn; var card = btn.closest(".card"), isEs = card && card.dataset.lang === "es", t = VT[isEs ? "es" : "en"];
+    vgLast = btn; var card = btn.closest(".card"), isEs = !!(card && card.dataset.lang === "es"), t = VT[isEs ? "es" : "en"];
     var cs = getComputedStyle(card);
     VARS.forEach(function(v){ vg.style.setProperty(v, cs.getPropertyValue(v)); });
     vg.querySelectorAll("[data-vi18n]").forEach(function(el){ el.textContent = t[el.dataset.vi18n]; });
     vg.querySelector(".bk-x").setAttribute("aria-label", t.close);
-    if(VAGARO_WIDGET_SRC && !vgLoaded){
-      vgLoaded = true; var w = document.getElementById("vgWidget"), sc = document.createElement("script");
-      sc.src = VAGARO_WIDGET_SRC; sc.async = true; w.appendChild(sc); vg.classList.add("has-widget");
+    if(!vgFrame.getAttribute("src")){
+      vgWait.hidden = false; document.getElementById("vgWaitT").textContent = t.wait;
+      vgFrame.src = VAGARO_BOOK;
+      clearTimeout(vgTimer); vgTimer = setTimeout(function(){ if(!vgWait.hidden) document.getElementById("vgWaitT").textContent = VT[vgEsNow ? "es" : "en"].slow; }, 9000);
     }
+    vgEsNow = isEs;
     vg.hidden = false; document.body.classList.add("bk-open");
     vg.querySelector(".bk-sheet").scrollTop = 0; vg.querySelector(".bk-x").focus();
   }
