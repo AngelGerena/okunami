@@ -95,6 +95,13 @@
   setInterval(function(){ document.querySelectorAll(".card").forEach(paintNow); }, 60000);
   function isEs(el){ var c = el && el.closest(".card"); return !!(c && c.dataset.lang === "es"); }
 
+  /* ---------- in-card jump links (La Reina contents strip) ---------- */
+  document.querySelectorAll("[data-jump]").forEach(function(b){ b.addEventListener("click", function(){
+    var t = document.getElementById(b.dataset.jump); if(!t) return;
+    var h = document.querySelector(".picker").offsetHeight + 8;
+    window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - h, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }); });
+
   /* ---------- toast & share ---------- */
   var toast = document.getElementById("toast"), tt;
   function say(msg){ toast.textContent = msg; toast.hidden = false; clearTimeout(tt); tt = setTimeout(function(){ toast.hidden = true; }, 2400); }
