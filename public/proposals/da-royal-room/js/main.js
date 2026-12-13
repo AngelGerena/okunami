@@ -139,7 +139,7 @@
     if(!openModal) return;
     if(!keepHistory && pushed){ pushed = false; try{ history.back(); }catch(e){} }
     var m = openModal; m.hidden = true; openModal = null; document.body.classList.remove("bk-open");
-    if(m.id === "ig"){ m.querySelector("iframe").removeAttribute("src"); }
+    if(m.id === "ig"){ try{ vpVid.pause(); }catch(e){} vpVid.removeAttribute("src"); vpVid.load(); }
     if(!silent && lastBtn) lastBtn.focus();
   }
   document.addEventListener("keydown", function(e){ if(!openModal) return; if(e.key === "Escape") closeM(); else trap(e, openModal); });
@@ -156,16 +156,17 @@
     openM(map, b);
   }); });
 
-  /* ---------- Instagram videos play inside the card ---------- */
-  var ig = document.getElementById("ig"), igIf = ig.querySelector("iframe"), igOut = document.getElementById("igOut");
-  document.querySelectorAll("[data-ig]").forEach(function(a){ a.addEventListener("click", function(e){
-    e.preventDefault();
-    var es = isEs(a), cap = a.querySelector(".vcap");
-    document.getElementById("igTitle").textContent = cap ? cap.textContent : "Instagram";
-    igOut.href = a.getAttribute("href");
-    igOut.textContent = es ? "¿No se reproduce? Ábrelo en Instagram" : "Video not playing? Open it on Instagram";
-    igIf.src = "https://www.instagram.com/reel/" + a.dataset.ig + "/embed/";
-    openM(ig, a);
+  /* ---------- Mely's reels play inside the card (files in /videos) ---------- */
+  var ig = document.getElementById("ig"), vpVid = document.getElementById("vpVid"), vpErr = document.getElementById("vpErr");
+  vpVid.addEventListener("error", function(){ vpErr.hidden = false; });
+  document.querySelectorAll("[data-vid]").forEach(function(btn){ btn.addEventListener("click", function(){
+    var es = isEs(btn), id = btn.dataset.vid;
+    document.getElementById("igTitle").textContent = es ? btn.dataset.capEs : btn.dataset.capEn;
+    vpErr.hidden = true; vpErr.textContent = es ? "Este video no se pudo cargar. Inténtalo de nuevo en un momento." : "This video couldn't load. Please try again in a moment.";
+    vpVid.poster = "videos/" + id + ".jpg";
+    vpVid.src = "videos/" + id + ".mp4";
+    openM(ig, btn);
+    var p = vpVid.play(); if(p && p.catch) p.catch(function(){});
   }); });
 
   /* ---------- Vagaro: her real booking, in its own pop-up on the card ---------- */

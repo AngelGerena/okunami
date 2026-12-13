@@ -514,3 +514,15 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
 .l8 .s-revs .rate{border-color:rgba(242,230,196,.4)}
 .mz-visit .addr{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:26px;line-height:1.15}
 .l8 .vg-cta{border-radius:6px}
+
+/* in-card reel player */
+.vid{border:0;cursor:pointer;text-align:left}
+.vposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7));pointer-events:none}
+.vid .vplay,.vid .vcap{position:absolute;z-index:1}
+.vid .vcap{left:8px;right:8px;bottom:8px}
+.vp-sheet{background:#0a0a0a;color:#fff}
+.vp-sheet .bk-head{border-color:rgba(255,255,255,.12)}.vp-sheet .bk-kicker{color:#d8c48d}
+.vp-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:#000;min-height:0}
+.vp-wrap video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}
+.vp-err{position:absolute;left:16px;right:16px;bottom:20px;text-align:center;font-size:14px;color:#f1e3b0}
