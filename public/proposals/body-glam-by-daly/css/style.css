@@ -440,3 +440,21 @@ button.row{width:100%;border:0;border-top:1px solid var(--line);background:none;
 .igm-cap{margin:10px 0 0;display:flex;flex-direction:column;gap:3px;font-size:14.5px;line-height:1.45}
 .igm-cap b{font-family:var(--fd);font-size:20px;font-weight:600}
 .igm-cap span{color:var(--muted)}
+
+/* Vagaro service menu */
+.svc-menu{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.svc-menu li{padding:0;border:0}
+.svc-row,.deal-b{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:10px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.svc-menu li:last-child .svc-row{border-bottom:0}
+.svc-n{font-size:15px;line-height:1.35}
+.svc-p{font-family:var(--fd);font-weight:600;font-size:19px;color:var(--accent);white-space:nowrap}
+.svc-row::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-left:2px}
+.svc-row:active,.deal-b:active{opacity:.7}
+.deal-b{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:3px;border-bottom:0;padding:0}
+.deals li{cursor:pointer}
+.vg-pick{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:14px;line-height:1.45}
+.vg-pick b{color:var(--accent)}
+.card .svc-menu li{padding:0!important;border:0!important;border-radius:0!important;background:none!important}
+.deals li{display:block}
+.deals li .deal-b{padding:0}
+.svc-n{flex:1}
