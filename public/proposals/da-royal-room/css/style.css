@@ -513,3 +513,5 @@ body[data-look="l8"] .fm-foot{padding-bottom:110px}
 .prod-price{font-size:20px;margin-top:10px}.prod-price s{font-size:14px;color:#6a7266;margin-right:6px}
 .prod-web{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:12px;border-radius:12px;border:1.5px solid #102e0e;font-weight:600;font-size:14px}
 @media (min-width:600px){.shop-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prod-desc{margin:8px 0 2px;padding-left:18px;list-style:disc;font-size:13.5px;line-height:1.5;color:#3d4a3b}
+.prod-desc li+li{margin-top:2px}

@@ -181,37 +181,23 @@
   document.querySelectorAll("[data-vagaro],[data-book]").forEach(function(b){ b.addEventListener("click", function(){ openVagaro(b, isEs(b), b.dataset.type); }); });
   vg.querySelector("[data-req-from-vg]").addEventListener("click", function(){ var back = vgFrom; closeM(true, true); openReq(back, vgType, vgEs); });
 
-  /* ---------- her website, inside the card ---------- */
-  var web = document.getElementById("web"), webIf = web.querySelector("iframe"), webWait = web.querySelector(".fr-wait"), webTimer = null;
-  webIf.addEventListener("load", function(){ if(webIf.getAttribute("src")){ webWait.hidden = true; clearTimeout(webTimer); } });
-  function openWeb(b, url, title, es){
-    document.getElementById("webTitle").textContent = title || "Da Royal Room";
-    document.getElementById("webNote").textContent = es ? "¿La página no aparece?" : "Page not showing?";
-    var out = document.getElementById("webOut"); out.href = url; out.textContent = es ? "Ábrela en el navegador" : "Open it in your browser";
-    if(webIf.getAttribute("src") !== url){
-      webWait.hidden = false; webWait.querySelector("p").textContent = es ? "Cargando..." : "Loading...";
-      webIf.src = url;
-      clearTimeout(webTimer); webTimer = setTimeout(function(){ if(!webWait.hidden) webWait.querySelector("p").textContent = es ? "Está tardando. Usa el enlace de abajo." : "This is taking a while. Use the link below."; }, 9000);
-    }
-    openM(web, b);
+  /* ---------- fajas shop: browse and order from Mely inside the card ---------- */
+  var SHOP = window.SHOP || [], shopm = document.getElementById("shopm"), prodM = document.getElementById("prod"), shopEs = false, prodI = 0;
+  function priceEl(el, p){
+    el.innerHTML = "";
+    if(p.was){ var w = document.createElement("s"); w.textContent = p.was; el.append(w, " "); }
+    var bb = document.createElement("b"); bb.textContent = p.p; el.appendChild(bb);
   }
-  document.querySelectorAll("[data-web]").forEach(function(b){ b.addEventListener("click", function(){ openWeb(b, b.dataset.web, "daroyalroom.com", isEs(b)); }); });
-
-  /* ---------- fajas shop: browse and order inside the card ---------- */
-  var SHOP = window.SHOP || [], shopm = document.getElementById("shopm"), prodM = document.getElementById("prod"), shopEs = false, prodI = 0, prodFrom = null;
-  var SIZES = ["XS","S","M","L","XL","2XL","3XL"];
   function shopGrid(es){
     document.getElementById("shopTitle").textContent = es ? "Fajas Da Royal Room" : "Da Royal Room fajas";
-    document.getElementById("shopHint").textContent = es ? "Presiona una faja para verla y pedirla." : "Press a faja to see it and order.";
+    document.getElementById("shopHint").textContent = es ? "Presiona una faja para elegir tu talla y pedirla." : "Press a faja to pick your size and order.";
     var g = document.getElementById("shopGrid"); g.innerHTML = "";
     SHOP.forEach(function(p, i){
       var b = document.createElement("button"); b.type = "button"; b.className = "prod";
       var im = document.createElement("span"); im.className = "pimg";
       var img = document.createElement("img"); img.src = p.img; img.alt = es ? p.es : p.en; img.loading = "lazy"; img.width = 240; img.height = 300; im.appendChild(img);
       var n = document.createElement("span"); n.className = "pn"; n.textContent = es ? p.es : p.en;
-      var pr = document.createElement("span"); pr.className = "pp";
-      if(p.was){ var w = document.createElement("s"); w.textContent = p.was; pr.append(w, " "); }
-      pr.append(p.p);
+      var pr = document.createElement("span"); pr.className = "pp"; priceEl(pr, p);
       b.append(im, n, pr);
       b.addEventListener("click", function(){ openProd(b, i, es); });
       g.appendChild(b);
@@ -219,33 +205,43 @@
   }
   document.querySelectorAll("[data-shop]").forEach(function(b){ b.addEventListener("click", function(){ shopEs = isEs(b); shopGrid(shopEs); shopm.querySelector(".bk-body").scrollTop = 0; openM(shopm, b); }); });
   function prodMsg(){
-    var p = SHOP[prodI], es = shopEs, size = document.getElementById("prodSize").value, qty = document.getElementById("prodQty").value;
-    return es ? "Hola Mely, me interesa esta faja de Da Royal Room:\n" + p.es + " (" + p.p + ")\nTalla: " + (size || "Por confirmar") + "\nCantidad: " + qty + "\n¿La tienes disponible?"
-              : "Hi Mely, I'm interested in this Da Royal Room faja:\n" + p.en + " (" + p.p + ")\nSize: " + (size || "To be confirmed") + "\nQuantity: " + qty + "\nIs it available?";
+    var p = SHOP[prodI], es = shopEs, lines = [];
+    document.querySelectorAll("#prodOpts select").forEach(function(sel){
+      var lab = sel.dataset.label, v = sel.value;
+      lines.push(lab + ": " + (v || (es ? "Por confirmar" : "To be confirmed")));
+    });
+    var q = document.getElementById("prodQty").value;
+    return (es ? "Hola Mely, quiero pedir esta faja de Da Royal Room:\n" + p.es : "Hi Mely, I'd like to order this Da Royal Room faja:\n" + p.en) + " (" + p.p + ")\n"
+      + lines.join("\n") + (lines.length ? "\n" : "") + (es ? "Cantidad: " : "Quantity: ") + q + "\n" + (es ? "¿La tienes disponible?" : "Is it available?");
   }
   function prodLinks(){ var m = encodeURIComponent(prodMsg()); document.getElementById("prodWa").href = M_WA + m; document.getElementById("prodSms").href = M_SMS + m; }
   function openProd(b, i, es){
-    prodI = i; shopEs = !!es; prodFrom = b; var p = SHOP[i];
+    prodI = i; shopEs = !!es; var p = SHOP[i];
     document.getElementById("prodTitle").textContent = es ? p.es : p.en;
     var img = document.getElementById("prodImg"); img.src = p.img; img.alt = es ? p.es : p.en;
-    var pr = document.getElementById("prodPrice"); pr.innerHTML = "";
-    if(p.was){ var w = document.createElement("s"); w.textContent = p.was; pr.append(w, " "); }
-    var bb = document.createElement("b"); bb.textContent = p.p; pr.appendChild(bb);
-    document.getElementById("prodHint").textContent = es ? "Recógela en el estudio o pregúntale a Mely por el envío. Pídela por WhatsApp o texto." : "Pick it up at the studio or ask Mely about shipping. Order by WhatsApp or text.";
-    document.getElementById("prodSizeL").textContent = es ? "Talla" : "Size";
-    document.getElementById("prodQtyL").textContent = es ? "Cantidad" : "Quantity";
+    priceEl(document.getElementById("prodPrice"), p);
+    var ul = document.getElementById("prodDesc"); ul.innerHTML = "";
+    (p.d || []).forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var box = document.getElementById("prodOpts"); box.innerHTML = "";
+    (p.o || []).forEach(function(o){
+      var lab = document.createElement("label"), sp = document.createElement("span"), sel = document.createElement("select");
+      sp.textContent = es ? o.es : o.n; sel.dataset.label = es ? o.es : o.n;
+      var first = document.createElement("option"); first.value = ""; first.textContent = es ? (o.n === "Size" ? "No sé mi talla" : "Elige") : (o.n === "Size" ? "Not sure" : "Choose"); sel.appendChild(first);
+      o.v.forEach(function(v, k){ var op = document.createElement("option"); op.value = es ? o.ve[k] : v; op.textContent = es ? o.ve[k] : v; sel.appendChild(op); });
+      sel.addEventListener("change", prodLinks);
+      lab.append(sp, sel); box.appendChild(lab);
+    });
+    var ql = document.createElement("label"), qs = document.createElement("span"), q = document.createElement("select");
+    qs.textContent = es ? "Cantidad" : "Quantity"; q.id = "prodQty";
+    [1,2,3,4].forEach(function(n){ var op = document.createElement("option"); op.textContent = n; q.appendChild(op); });
+    q.addEventListener("change", prodLinks); ql.append(qs, q); box.appendChild(ql);
+    document.getElementById("prodHint").textContent = es ? "Pídela por WhatsApp o texto. Recógela en el estudio o pregúntale a Mely por el envío." : "Order by WhatsApp or text. Pick it up at the studio or ask Mely about shipping.";
     document.getElementById("prodSmsL").textContent = es ? "Texto" : "Text";
-    var sz = document.getElementById("prodSize");
-    sz.innerHTML = "<option value=''>" + (es ? "No sé mi talla" : "Not sure") + "</option>" + SIZES.map(function(x){ return "<option>"+x+"</option>"; }).join("");
-    document.getElementById("prodQty").selectedIndex = 0;
-    document.getElementById("prodWeb").textContent = es ? "Ver detalles y comprar en línea" : "See details and buy online";
     prodLinks();
     prodM.querySelector(".bk-body").scrollTop = 0;
     openM(prodM, b);
   }
-  ["prodSize","prodQty"].forEach(function(id){ document.getElementById(id).addEventListener("change", prodLinks); });
   document.querySelectorAll("[data-prod]").forEach(function(b){ b.addEventListener("click", function(){ shopEs = isEs(b); openProd(b, +b.dataset.prod, shopEs); }); });
-  document.getElementById("prodWeb").addEventListener("click", function(){ var p = SHOP[prodI]; var back = prodFrom; closeM(true, true); openWeb(back, p.url, shopEs ? p.es : p.en, shopEs); });
 
   /* ---------- booking pop-up (messages go to Mely) ---------- */
   var bk = document.getElementById("bk"), es = false, bkFrom = null;
