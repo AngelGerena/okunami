@@ -1,0 +1,76 @@
+/* Kings 4 Speed back office. (c) Finesse Media LLC. All rights reserved. */
+.ob-ring{position:fixed;z-index:95;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;display:grid;place-items:center}
+.ob-ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.ob-ring circle{fill:none;stroke-width:4}
+.ob-ring .bg{stroke:rgba(255,255,255,.3)}
+.ob-ring .fg{stroke:#c8101a;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.ob-ring span{position:absolute;top:100px;white-space:nowrap;background:#14161a;color:#fff;font:600 13px Inter,sans-serif;padding:6px 10px;border-radius:999px}
+.ob-layer{position:fixed;inset:0;z-index:80;background:rgba(10,11,14,.6);display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;color:#14161a}
+.ob-pad{position:relative;width:min(92vw,340px);background:#fff;border-radius:22px;padding:24px 20px 18px;text-align:center}
+.ob-plogo{width:150px;margin:0 auto 6px;background:#0e0f12;border-radius:12px;padding:6px}
+.ob-pad h3{margin:6px 0 2px;font-size:19px}
+.ob-msg{margin:0;font-size:14px;color:#545b66;min-height:21px}.ob-msg.bad{color:#b0121b;font-weight:600}
+.ob-dots{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.ob-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #14161a}.ob-dots i.on{background:#14161a}
+.ob-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ob-k{height:56px;border-radius:14px;border:0;background:#f0f1f3;font-size:21px;font-weight:600}
+.ob-k:active{background:#dfe1e5}
+.ob-cancel{margin-top:12px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #d3d7dd;background:#fff;font-weight:600;font-size:14px}
+.ob-demo{margin:10px 0 0;font-size:13px;color:#6b717b}
+.ob-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#f0f1f3;font-size:22px;line-height:1}
+.ob-who{display:grid;gap:8px;margin-top:14px}
+.ob-who button{min-height:52px;border-radius:14px;border:1px solid #d3d7dd;background:#fff;font-weight:700;font-size:15px}
+.ob-office{position:relative;width:100%;max-width:640px;height:100%;max-height:100vh;background:#f6f7f9;display:flex;flex-direction:column}
+@media (min-width:700px){.ob-office{height:92vh;border-radius:22px;overflow:hidden}}
+.ob-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#14161a;color:#fff}
+.ob-top b{display:block;font-size:17px}.ob-top small{font-size:13px;color:#c7cad1}
+.ob-top-r{display:flex;gap:6px}
+.ob-top .ob-x{position:static;background:rgba(255,255,255,.14);color:#fff}
+.ob-tipbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:17px}
+.ob-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #e3e5e9;scrollbar-width:none}
+.ob-tabs::-webkit-scrollbar{display:none}
+.ob-tabs button{flex:none;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid #d3d7dd;background:#fff;font-size:13px;font-weight:600}
+.ob-tabs button[aria-pressed=true]{background:#c8101a;border-color:#c8101a;color:#fff}
+.ob-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:#14161a;color:#fff;font-style:normal;font-size:13px;margin-left:4px}
+.ob-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px}
+.ob-foot{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3e5e9}
+.ob-foot button{flex:1;min-height:48px;border-radius:12px;font-weight:700;font-size:15px}
+.ob-discard{border:1px solid #d3d7dd;background:#fff}
+.ob-save{border:0;background:#c8101a;color:#fff}
+.ob-tip{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:#fff7e0;border:1px solid #f1d88a;margin-bottom:12px}
+.ob-tip p{margin:0;flex:1;font-size:14px}
+.ob-tip button{flex:none;min-height:36px;border-radius:999px;border:1px solid #d8b75a;background:#fff;font-size:13px;font-weight:600;padding:0 10px}
+.ob-h{margin:16px 0 8px;font-weight:700;font-size:15px}
+.ob-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ob-kpi{background:#fff;border:1px solid #e3e5e9;border-radius:12px;padding:10px}
+.ob-kpi b{display:block;font-size:22px}.ob-kpi span{font-size:13px;color:#545b66}
+.ob-list{margin:0;padding-left:20px;font-size:14px}.ob-list b{float:right}
+.ob-check{list-style:none;margin:0;padding:0}
+.ob-check li{padding:9px 0 9px 30px;position:relative;font-size:14px;border-bottom:1px solid #eceef1}
+.ob-check li::before{content:"";position:absolute;left:2px;top:10px;width:18px;height:18px;border-radius:50%;border:2px solid #b9bec6}
+.ob-check li.done{color:#545b66;text-decoration:line-through}
+.ob-check li.done::before{background:#1fae5b;border-color:#1fae5b}
+.ob-empty,.ob-note{font-size:14px;color:#545b66}
+.ob-req{background:#fff;border:1px solid #e3e5e9;border-radius:12px;padding:12px;margin-bottom:8px}
+.ob-req.new{border-left:4px solid #c8101a}
+.ob-req b{display:block}.ob-req span{display:block;font-size:14px;color:#3d434c}.ob-req p{margin:6px 0 0;font-size:14px}.ob-req small{display:block;margin-top:6px;font-size:13px;color:#6b717b}
+.ob-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ob-row button,.ob-row input{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #d3d7dd;background:#fff;font-size:13px;font-weight:600}
+.ob-row input{font-size:16px;font-weight:500;flex:1;min-width:0}
+.ob-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media (max-width:420px){.ob-two{grid-template-columns:1fr}}
+.ob-body label{display:block;font-size:13px;font-weight:600;color:#545b66}
+.ob-body textarea,.ob-body input:not([type=checkbox]):not([type=file]),.ob-body select{display:block;width:100%;margin-top:4px;min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid #d3d7dd;background:#fff;font:500 16px/1.4 Inter,sans-serif;color:#14161a}
+.ob-body .ob-sw{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:#14161a}
+.ob-body .ob-sw input{width:20px;height:20px}
+.ob-lab{margin-top:4px}
+.ob-svc{background:#fff;border:1px solid #e3e5e9;border-radius:12px;padding:10px;margin-bottom:8px}
+.ob-up{display:flex!important;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px dashed #c8101a;color:#c8101a!important;font-size:14px!important;cursor:pointer}
+.ob-up input{position:absolute;width:1px;height:1px;opacity:0}
+.ob-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.ob-gi{background:#fff;border:1px solid #e3e5e9;border-radius:12px;padding:6px}
+.ob-gi img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.ob-gi.off img{opacity:.35}
+.ob-gi .ob-row button{flex:1;padding:0 6px}
+.ob-hr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;background:#fff;border:1px solid #e3e5e9;border-radius:12px;padding:10px;margin-bottom:6px}
+.ob-hr input[type=time]{margin-top:0!important}
