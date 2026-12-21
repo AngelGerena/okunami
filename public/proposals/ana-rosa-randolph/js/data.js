@@ -12,12 +12,12 @@ window.SRF = {
   donate: "https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-9593",
   schemes: [["sky", "Sky & gold", "Cielo y dorado", "#8CCBF0"], ["powder", "Powder blue & peach", "Azul claro y durazno", "#A9C9F2"], ["peri", "Periwinkle & apricot", "Azul lavanda y albaricoque", "#B7BDF5"], ["lav", "Lavender & butter", "Lavanda y mantequilla", "#D3BDF2"], ["mauve", "Mauve & sage", "Malva y salvia", "#E3B7DA"], ["blush", "Blush pink & seafoam", "Rosa y verde mar", "#F9BFCB"]],
   looks: {
-    a1: { name: "Founder's Portrait", en: "Founder's Portrait: your picture in a gilded frame, the way founders are honored.", es: "Founder's Portrait: tu retrato en un marco dorado, como se honra a una fundadora." },
-    a2: { name: "Rooted", en: "Rooted: a garden with the tree from your logo growing around you.", es: "Rooted: un jardín con el árbol de tu logo creciendo a tu alrededor." },
-    a3: { name: "Award Ribbon", en: "Award Ribbon: a rosette for a lifetime of service.", es: "Award Ribbon: una roseta por toda una vida de servicio." },
-    a4: { name: "One Big Heart", en: "One Big Heart: you, inside the heart from your logo.", es: "One Big Heart: tú, dentro del corazón de tu logo." },
-    a5: { name: "First Name Basis", en: "First Name Basis: a warm, elegant hello that feels like meeting you.", es: "First Name Basis: un saludo cálido y elegante, como conocerte en persona." },
-    a6: { name: "Tree Rings", en: "Tree Rings: a tree grows a ring every year. These are for all of yours.", es: "Tree Rings: un árbol crece un anillo cada año. Estos son por todos los tuyos." }
+    l1: { name: "Open Hands", en: "Open Hands: the hands from your logo hold you up, with hearts rising.", es: "Open Hands: las manos de tu logo te sostienen, con corazones que suben." },
+    l2: { name: "Golden Years", en: "Golden Years: you in the center of a sunrise over DeLand.", es: "Golden Years: tú en el centro de un amanecer sobre DeLand." },
+    l3: { name: "Family Album", en: "Family Album: a photo print, like the ones families keep.", es: "Family Album: una foto impresa, como las que guardan las familias." },
+    l4: { name: "No Senior Left Behind", en: "No Senior Left Behind: a chain of seniors holding hands, so you can see the promise.", es: "No Senior Left Behind: una cadena de mayores tomados de la mano, para que se vea la promesa." },
+    l5: { name: "Every Heartbeat", en: "Every Heartbeat: one heartbeat runs behind you, because every heartbeat matters.", es: "Every Heartbeat: un latido pasa detrás de ti, porque cada latido cuenta." },
+    l6: { name: "Community Quilt", en: "Community Quilt: stitched patches, one for everyone you serve.", es: "Community Quilt: retazos cosidos, uno por cada persona que sirven." }
   },
   // What people can ask for. sid ties each one to the request form.
   services: [
