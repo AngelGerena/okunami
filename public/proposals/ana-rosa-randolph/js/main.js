@@ -75,9 +75,22 @@
     l1: "M0 56V40C90 6 210 2 400 44V56Z", l2: "M0 56V20C120 70 270 40 400 4V56Z", l3: "M0 56V50C140 40 280 22 400 2V56Z", l4: "M0 56V4L400 52V56Z", l5: "M0 56V48C100 48 140 6 200 6S300 48 400 48V56Z", l6: "M0 56V10C110 56 290 56 400 10V56Z",
     a1: "M0 56V46C110 14 290 14 400 46V56Z", a2: "M0 56V52C60 10 150 -2 230 14S360 50 400 30V56Z", a3: "M0 56V34C130 60 270 -6 400 24V56Z", a4: "M0 56V50C40 4 160 4 200 40C240 4 360 4 400 50V56Z", a5: "M0 56V44C120 2 270 4 400 34V56Z", a6: "M0 56V28C70 60 170 52 240 26S360 0 400 14V56Z"
   };
+  var scheme = "sky";
+  function parse() { var h = location.hash.slice(1).split("."); return { look: h[0], sch: D.schemes.some(function (x) { return x[0] === h[1]; }) ? h[1] : "sky" }; }
+  function hash() { try { history.replaceState(null, "", location.pathname + location.search + "#" + document.body.dataset.look + (scheme === "sky" ? "" : "." + scheme)); } catch (e) {} }
+  function schemeRow() { return D.schemes.filter(function (x) { return x[0] === scheme; })[0]; }
+  function setScheme(s) {
+    scheme = s; if (s === "sky") document.documentElement.removeAttribute("data-scheme"); else document.documentElement.dataset.scheme = s;
+    $$(".swt").forEach(function (b) { var on = b.dataset.sw === s; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+    setNote(); hash();
+  }
+  $$(".swt").forEach(function (b, i, all) {
+    b.addEventListener("click", function () { setScheme(b.dataset.sw); });
+    b.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); var n = all[(i + d + all.length) % all.length]; setScheme(n.dataset.sw); n.focus(); });
+  });
   function setNote() {
     var k = D.looks[document.body.dataset.look]; $("#note").textContent = L(k);
-    var m = "Hi Angel, this is " + D.clientName + ". I want the \"" + k.name + "\" design for my digital card.";
+    var m = "Hi Angel, this is " + D.clientName + ". I want the \"" + k.name + "\" design in the " + schemeRow()[1] + " colors for my digital card."; $("#swName").textContent = T(schemeRow()[1], schemeRow()[2]);
     $("#pickWa").href = ANGEL_WA + encodeURIComponent(m); $("#pickSms").href = ANGEL_SMS + encodeURIComponent(m);
   }
   function setLook(look, scroll) {
@@ -86,11 +99,11 @@
     $$(".tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.look === look)); });
     $$(".wave path").forEach(function (p) { p.setAttribute("d", WAVES[look]); });
     setNote();
-    try { history.replaceState(null, "", location.pathname + location.search + "#" + look); } catch (e) {}
+    hash();
     if (scroll) window.scrollTo(0, 0);
   }
   $$(".tab").forEach(function (t) { t.addEventListener("click", function () { setLook(t.dataset.look, true); var r = t.parentElement; r.scrollLeft = t.offsetLeft - r.clientWidth / 2 + t.offsetWidth / 2; }); });
-  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (D.looks[h] && h !== document.body.dataset.look) setLook(h, true); });
+  window.addEventListener("hashchange", function () { var h = parse(); if (D.looks[h.look]) { if (h.sch !== scheme) setScheme(h.sch); if (h.look !== document.body.dataset.look) setLook(h.look, true); } });
 
   /* ---------- sheets ---------- */
   var sheet = null, last = null;
@@ -207,6 +220,6 @@
   $("#ownWa").href = ANGEL_WA + encodeURIComponent(own); $("#ownSms").href = ANGEL_SMS + encodeURIComponent(own);
 
   window.SRFApp = { render: renderAll, toast: toast, setLang: setLang, orig: ORIG, status: STATUS, where: WHERE, pay: PAY, ampm: ampm, iso: iso, shareText: shareText, share: doShare };
-  renderAll(); setLook(location.hash.slice(1), false);
+  renderAll(); var start = parse(); setLook(start.look, false); setScheme(start.sch);
   setTimeout(function () { track("view"); }, 800);
 })();
