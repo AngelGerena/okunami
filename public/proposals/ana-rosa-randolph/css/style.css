@@ -3,11 +3,11 @@
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Literata";src:url(../fonts/literata-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Spectral";src:url(../fonts/spectral-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Libre Caslon Display";src:url(../fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Bitter";src:url(../fonts/bitter-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Domine";src:url(../fonts/domine-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Sora";src:url(../fonts/sora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Schibsted Grotesk";src:url(../fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Gilda Display";src:url(../fonts/gilda-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Lora";src:url(../fonts/lora-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/figtree-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+30-39}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/figtree-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+30-39}
@@ -202,22 +202,18 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}
 .org{margin-top:6px;font-weight:600;color:var(--accent);font-size:17px;line-height:1.3}
 .who{display:block}.who img{width:100%;height:auto}
 .id .cred{display:block;margin-top:4px;font:600 15px/1.3 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:0;color:var(--muted)}
-/* ===== 1 FOUNDER'S LETTER: airmail stationery, her photo as the stamp ===== */
-[data-look=a1]{--page:#D5E6F2;--surface:#FFFFFF;--tint:#EAF4FA;--display:Spectral,Georgia,serif;--dw:700;--hs:30px;--ns:39px;--r:4px;--rb:6px}
-[data-look=a1] .stage{height:474px;background:#fff}
-[data-look=a1] .mail{display:block;inset:0;background:repeating-linear-gradient(-45deg,#2E74AC 0 22px,#fff 22px 44px,#E0A834 44px 66px,#fff 66px 88px)}
-[data-look=a1] .mail::after{content:"";position:absolute;inset:13px 13px 0;background:#fff}
-[data-look=a1] .who{width:200px;height:260px;right:28px;top:36px;overflow:visible;z-index:3;background:#F8DB85;--m:linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat,radial-gradient(circle 5.5px,#0000 96%,#000) -10px -10px/20px 20px}
-[data-look=a1] .who{padding:12px;-webkit-mask:var(--m);mask:var(--m)}
-[data-look=a1] .who i{display:block;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#A9D8F2,#6FB6E0)}[data-look=a1] .who img{width:112%;max-width:none;margin:6px 0 0 -6%}
-[data-look=a1] .logo{left:32px;top:38px;width:112px}
-[data-look=a1] .mark{display:block;left:28px;top:166px;width:190px;height:84px;z-index:4}.mark path{fill:none;stroke:#17406B;stroke-width:2.6;stroke-linecap:round;stroke-opacity:.6}
-[data-look=a1] .say{display:block;left:32px;right:32px;top:318px;z-index:4;font:700 30px/1.16 Spectral,Georgia,serif;color:#17406B;letter-spacing:-.01em;text-wrap:balance}
-[data-look=a1] .lang{top:auto;bottom:22px;right:32px}[data-look=a1] .w-stage{display:none}
-[data-look=a1] .id,[data-look=a1] .sec:not(.s-share):not(.s-words){text-align:left}[data-look=a1] .id{padding:14px 20px 0}[data-look=a1] .role,[data-look=a1] .tag{margin-left:0}
-[data-look=a1] .quote{display:none}
-[data-look=a1] .qa{grid-template-columns:1fr;gap:0;padding:14px 20px 0}[data-look=a1] .qa>*{flex-direction:row;gap:16px;min-height:58px;text-align:left;border-bottom:1.5px solid var(--line)}[data-look=a1] .qa .ico{width:24px;height:24px;padding:0;background:none;box-shadow:none;border-radius:0}[data-look=a1] .qa span{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:10px}[data-look=a1] .qa b{font-size:17px}[data-look=a1] .qa small{display:block;font-size:15px;color:var(--muted);text-align:right}
-[data-look=a1] .seg,[data-look=a1] .seg button,[data-look=a1] .topics button,[data-look=a1] .dk{border-radius:5px}
+/* ===== 1 FOUNDER'S PORTRAIT: a gilded frame on a gallery wall ===== */
+[data-look=a1]{--page:#CFDFEC;--surface:#FFFFFF;--tint:#EDF4F9;--line:#E3CE98;--display:"Libre Caslon Display",Georgia,serif;--dw:400;--hs:34px;--ns:43px;--r:6px;--rb:6px}
+[data-look=a1] .stage{height:522px;background:radial-gradient(70% 62% at 50% 34%,#FFFFFF 0%,#E4EFF7 48%,#BCD3E5 100%)}
+[data-look=a1] .gallery{display:block;width:480px;height:522px;left:50%;margin-left:-240px;top:0;max-width:none}
+[data-look=a1] .who{width:196px;height:250px;left:50%;margin-left:-98px;top:96px;overflow:hidden;z-index:3;background:linear-gradient(180deg,#8DBFDF,#D5E8F4);box-shadow:inset 0 6px 14px rgba(16,36,59,.35)}[data-look=a1] .who img{width:108%;max-width:none;margin:8px 0 0 -4%}
+[data-look=a1] .logo{width:84px;left:50%;margin-left:-42px;top:332px;filter:drop-shadow(0 6px 7px rgba(16,36,59,.4))}
+[data-look=a1] .plate{display:grid;place-items:center;width:172px;height:36px;left:50%;margin-left:-86px;top:430px;z-index:4;border-radius:3px;background:linear-gradient(180deg,#F9E7AE 0%,#E3B955 45%,#C99632 100%);box-shadow:inset 0 0 0 1px #A8751F,inset 0 1px 0 2px rgba(255,255,255,.5),0 5px 8px -3px rgba(16,36,59,.5);font:400 19px/1 "Libre Caslon Display",Georgia,serif;color:#3D2704}
+[data-look=a1] .w-stage{height:34px}
+[data-look=a1] .name{letter-spacing:0;line-height:1}[data-look=a1] .tag{font-size:25px}[data-look=a1] .quote p{font-size:33px;line-height:1.14}[data-look=a1] .d1 q{font-size:26px}[data-look=a1] .own h2{font-size:30px}
+[data-look=a1] .qa{grid-template-columns:1fr;gap:0;padding:16px 20px 0}[data-look=a1] .qa>*{flex-direction:row;gap:16px;min-height:58px;text-align:left;border-bottom:1.5px solid var(--line)}[data-look=a1] .qa .ico{width:24px;height:24px;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--accent)}[data-look=a1] .qa span{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:10px}[data-look=a1] .qa b{font-size:17px}[data-look=a1] .qa small{display:block;font-size:15px;color:var(--muted);text-align:right}
+[data-look=a1] .seg,[data-look=a1] .seg button,[data-look=a1] .topics button,[data-look=a1] .dk{border-radius:6px}
+[data-look=a1] .me .ph{border-radius:0;box-shadow:0 0 0 4px #fff,0 0 0 9px #D9A63C,0 0 0 10px #A8751F,0 14px 18px -8px rgba(16,36,59,.5);margin:10px 0 0 10px;width:108px}
 
 /* ===== 2 ROOTED: sage garden, the logo's tree roots around her ===== */
 [data-look=a2]{--page:#CFE0D3;--tint:#E3EFE5;--line:#BFD5C5;--plum:#1F4A3A;--accent:#7A530A;--display:Bitter,Georgia,serif;--dw:700;--hs:27px;--ns:33px;--r:22px;--rb:999px}
@@ -249,17 +245,16 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}
 [data-look=a4] .name{letter-spacing:-.045em}[data-look=a4] .sh{letter-spacing:-.03em}[data-look=a4] .tag{font-size:18px}[data-look=a4] .quote p{font-size:23px}[data-look=a4] .d1 q{font-size:19px}
 [data-look=a4] .qa{order:90;position:sticky;bottom:0;z-index:20;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:#F4BE40}[data-look=a4] .qa>*{gap:3px;justify-content:center;color:#10243B}[data-look=a4] .qa .ico{width:24px;height:24px;padding:0;background:none;box-shadow:none;border-radius:0;color:#10243B}[data-look=a4] .qa b{letter-spacing:-.02em}
 
-/* ===== 5 FIRST NAME BASIS: giant ANA behind her, clean executive blocks ===== */
-[data-look=a5]{--page:#D3E3F0;--tint:#E8F1F8;--line:#C4D6E5;--display:"Schibsted Grotesk",sans-serif;--dw:800;--hs:31px;--ns:37px;--r:0px;--rb:0px;--candy:#17406B;--on-candy:#fff}
-[data-look=a5] .stage{height:500px;background:linear-gradient(180deg,#2E74AC 0 58%,#F2BC3C 58%)}
-[data-look=a5] .bigname{display:block;left:0;right:0;top:58px;text-align:center;font:800 204px/.8 "Schibsted Grotesk",sans-serif;letter-spacing:-.075em;color:#fff;text-indent:-.07em}
-[data-look=a5] .who{width:100%;left:0;top:78px}[data-look=a5] .who img{width:94%;margin-left:3%}
-[data-look=a5] .who{top:134px;height:366px;overflow:hidden}[data-look=a5] .who img{width:104%;max-width:none;margin-left:-2%}
-[data-look=a5] .logo{width:96px;top:auto;bottom:16px;left:16px}[data-look=a5] .lang{border-radius:0}[data-look=a5] .w-stage{display:none}
-[data-look=a5] .id{text-align:left;padding-top:22px}[data-look=a5] .role,[data-look=a5] .tag{margin-left:0;max-width:none}[data-look=a5] .name{letter-spacing:-.045em}[data-look=a5] .sh{letter-spacing:-.035em;line-height:1.02}
-[data-look=a5] .cta{gap:0;margin:20px -20px 0}[data-look=a5] .cta .btn{min-height:70px;font-size:18px}[data-look=a5] .candy{box-shadow:none}[data-look=a5] .candy::after{display:none}[data-look=a5] .cta .candy{background:#F2BC3C;color:#10243B}[data-look=a5] .cta .ghost{background:#2467A0;color:#fff;border:0}
-[data-look=a5] .qa{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0}[data-look=a5] .qa>*{flex-direction:row;gap:12px;min-height:72px;padding:8px 16px;text-align:left;border-bottom:1px solid var(--line)}[data-look=a5] .qa>*:nth-child(odd){border-right:1px solid var(--line)}[data-look=a5] .qa .ico{width:26px;height:26px;padding:0;background:none;box-shadow:none;border-radius:0;color:#2467A0}[data-look=a5] .qa span{min-width:0}[data-look=a5] .qa b{display:block;font-size:16px;font-weight:700;line-height:1.2}[data-look=a5] .qa small{display:block;font-size:13px;color:var(--muted);line-height:1.25;overflow-wrap:anywhere}
-[data-look=a5] .sec:not(.s-share){text-align:left}[data-look=a5] .seg,[data-look=a5] .seg button,[data-look=a5] .topics button,[data-look=a5] .dk,[data-look=a5] .bchip,[data-look=a5] .slot,[data-look=a5] .day,[data-look=a5] .own{border-radius:0}[data-look=a5] .own{margin:22px 0 0}[data-look=a5] .dk{border:0;box-shadow:none}[data-look=a5] .d1{background:#F2BC3C}[data-look=a5] .d2{background:#2E74AC}[data-look=a5] .d1 small{color:#10243B}[data-look=a5] .d3{background:#A9D8F2}[data-look=a5] .quote{text-align:left}[data-look=a5] .quote p{font-size:33px;line-height:1.05;letter-spacing:-.035em}
+/* ===== 5 FIRST NAME BASIS: a warm, elegant hello ===== */
+[data-look=a5]{--page:#D6E6F2;--tint:#EAF4FB;--line:#CADFEE;--display:"Gilda Display",Georgia,serif;--dw:400;--hs:31px;--ns:38px;--r:22px;--rb:999px}
+[data-look=a5] .stage{--w:min(100vw,480px);height:calc(var(--w)*1.36 + 34px);background:linear-gradient(180deg,#F7FBFE 0%,#CFE8F7 70%)}
+[data-look=a5] .hello{display:block;inset:0;width:100%;height:100%;max-width:none;z-index:1}
+[data-look=a5] .sweep{display:block;left:0;bottom:-1px;width:100%;height:calc(var(--w)*.47);max-width:none;z-index:4}
+[data-look=a5] .who{width:86%;left:7%;bottom:calc(var(--w)*.33);aspect-ratio:1/1.02;overflow:hidden;z-index:3}
+[data-look=a5] .bigname{display:block;left:0;right:0;bottom:calc(var(--w)*.085);z-index:5;text-align:center;font:400 calc(var(--w)*.165)/1 "Gilda Display",Georgia,serif;letter-spacing:-.02em;color:#fff}[data-lang=es] .bigname{font-size:calc(var(--w)*.142)!important}
+[data-look=a5] .logo{width:90px;left:12px;top:12px}[data-look=a5] .w-stage{display:none}
+[data-look=a5] .id{padding-top:22px}[data-look=a5] .tag{font-size:23px}[data-look=a5] .quote p{font-size:30px;line-height:1.18}[data-look=a5] .d1 q{font-size:24px}
+[data-look=a5] .qa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:20px 20px 0}[data-look=a5] .qa>*{flex-direction:row;gap:11px;min-height:62px;padding:8px 12px 8px 9px;text-align:left;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--line),0 10px 18px -14px rgba(23,64,107,.7)}[data-look=a5] .qa .ico{flex:none;width:44px;height:44px;padding:11px;background:linear-gradient(180deg,#FFEBAE,#EFC04A);box-shadow:none}[data-look=a5] .qa b{font-size:16px;font-weight:700}
 
 /* ===== 6 TREE RINGS: a ring for every year of care ===== */
 [data-look=a6]{--page:#DAD9F1;--surface:#FBFBFE;--tint:#ECEBFA;--line:#D0CEEB;--display:Lora,Georgia,serif;--dw:700;--hs:29px;--ns:36px;--r:20px;--rb:16px}
@@ -270,5 +265,5 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}
 [data-look=a6] .who{width:248px;height:248px;left:50%;margin-left:-124px;top:96px;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#fff,#CFE6F6)}[data-look=a6] .who img{width:112%;max-width:none;margin:4px 0 0 -6%}
 [data-look=a6] .logo{width:108px}[data-look=a6] .w-stage{height:42px}
 [data-look=a6] .qa .ico{background:#fff;box-shadow:0 0 0 1.5px #DDA83A,0 0 0 5px #fff,0 0 0 6.5px #B9B6E3}[data-look=a6] .qa{gap:20px 6px;padding-top:26px}[data-look=a6] .qa>*{gap:11px}
-@media (max-width:374px){[data-look=l4] .poster b:nth-child(n){font-size:82px}[data-look=l4] .who{width:220px;height:204px}[data-look=l3] .f1{left:6px}[data-look=l3] .logo{left:auto;right:4px}[data-look=a5] .bigname{font-size:166px;top:72px}[data-look=a1] .who{width:160px;height:220px}[data-look=a1] .mark{width:150px}[data-look=a1] .say{font-size:27px}body{--ns:32px}.pick-btn{padding:0 10px}.seg button{font-size:14px}.logo{width:88px}[data-look=l5] .qa b,[data-look=a4] .qa b{letter-spacing:-.05em}.me{grid-template-columns:100px minmax(0,1fr);gap:0 14px}.me .ph{width:100px}}
+@media (max-width:374px){[data-look=l2] .disc{width:276px;height:276px;margin-left:-138px;top:98px}[data-look=l2] .who{width:260px;height:260px;margin-left:-130px;top:106px}[data-look=l2] .who img{width:228px;margin-top:14px}[data-look=l3] .f1{left:6px}[data-look=l3] .logo{left:auto;right:4px}body{--ns:32px}.pick-btn{padding:0 10px}.seg button{font-size:14px}.logo{width:88px}[data-look=a5] .qa{padding:18px 12px 0;gap:8px}[data-look=a5] .qa .ico{width:36px;height:36px;padding:9px}[data-look=a5] .qa b{font-size:15px}[data-look=l5] .qa b,[data-look=a4] .qa b{letter-spacing:-.05em}.me{grid-template-columns:100px minmax(0,1fr);gap:0 14px}.me .ph{width:100px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

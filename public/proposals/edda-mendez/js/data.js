@@ -12,9 +12,9 @@ window.SRF = {
   donate: "https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-9593",
   looks: {
     l1: { name: "Open Hands", en: "Open Hands: the hands from your logo hold you up, with hearts rising.", es: "Open Hands: las manos de tu logo te sostienen, con corazones que suben." },
-    l2: { name: "Golden Years", en: "Golden Years: a golden sunrise over DeLand, right behind you.", es: "Golden Years: un amanecer dorado sobre DeLand, justo detrás de ti." },
+    l2: { name: "Golden Years", en: "Golden Years: you in the center of a golden sunrise over DeLand.", es: "Golden Years: tú en el centro de un amanecer dorado sobre DeLand." },
     l3: { name: "Family Album", en: "Family Album: a photo print on lilac, like the ones families keep.", es: "Family Album: una foto impresa sobre lila, como las que guardan las familias." },
-    l4: { name: "No Senior Left Behind", en: "No Senior Left Behind: your promise in letters big enough to read across the room.", es: "No Senior Left Behind: tu promesa en letras que se leen desde lejos." },
+    l4: { name: "No Senior Left Behind", en: "No Senior Left Behind: you standing with your promise, in letters you can read across the room.", es: "No Senior Left Behind: tú junto a tu promesa, en letras que se leen desde lejos." },
     l5: { name: "Every Heartbeat", en: "Every Heartbeat: one gold heartbeat runs behind you, because every heartbeat matters.", es: "Every Heartbeat: un latido dorado pasa detrás de ti, porque cada latido cuenta." },
     l6: { name: "Community Quilt", en: "Community Quilt: stitched patches, one for everyone you serve.", es: "Community Quilt: retazos cosidos, uno por cada persona que sirven." }
   },
