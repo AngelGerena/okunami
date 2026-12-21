@@ -160,7 +160,6 @@
   function web(kind) {
     var W = {
       donate: [D.donate, T("Give today", "Dona hoy"), T("Secure form by Zeffy. You'll get a tax receipt by email.", "Formulario seguro de Zeffy. Recibes tu recibo por correo."), D.donate.replace("/embed/", "/en-US/"), "Zeffy"],
-      form: ["https://senderretreat.org/scholarship/", T("Scholarship application", "Solicitud de beca"), T("From the Foundation's own website.", "Directo de la página de la Fundación."), "https://senderretreat.org/scholarship/", "senderretreat.org"],
       cares: [T("https://senderretreatcares.com/", "https://senderretreatcares.com/es/"), "Sender Retreat Cares", T("Our free resource center for caregivers.", "Nuestro centro gratis de recursos para cuidadores."), T("https://senderretreatcares.com/", "https://senderretreatcares.com/es/"), "senderretreatcares.com"]
     }[kind], f = $("#webFrame"), l = $("#webLoad");
     $("#webTitle").textContent = W[1]; $("#webSub").textContent = W[2]; $("#webOut").textContent = T("Not loading? Open it on ", "¿No carga? Ábrelo en ") + W[4]; $("#webOut").href = W[3];
@@ -197,9 +196,9 @@
   }
   $("#ckCopy").addEventListener("click", function () { var a = "Sender Retreat Foundation, Inc., 1270 Orange Camp Rd, DeLand, FL 32724"; (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(function () { toast(T("Address copied.", "Dirección copiada.")); }, function () { toast(a); }); });
 
-  var GO = { book: openBook, donate: function () { web("donate"); }, form: function () { web("form"); }, cares: function () { web("cares"); }, apply: function () { open("applySheet"); track("apply"); }, lines: function () { open("linesSheet"); track("lines"); }, check: function () { open("checkSheet"); }, map: openMap, share: doShare, save: saveContact };
+  var GO = { book: openBook, donate: function () { web("donate"); }, cares: function () { web("cares"); }, apply: function () { open("applySheet"); track("apply"); }, lines: function () { open("linesSheet"); track("lines"); }, check: function () { open("checkSheet"); }, map: openMap, share: doShare, save: saveContact };
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-book],[data-donate],[data-form],[data-cares],[data-apply],[data-lines],[data-check],[data-map],[data-share],[data-save],.card a[href^='tel:+1386'],.card a[href^='sms:+1386'],.card a[href^='mailto:']"); if (!b) return;
+    var b = e.target.closest("[data-book],[data-donate],[data-cares],[data-apply],[data-lines],[data-check],[data-map],[data-share],[data-save],.card a[href^='tel:+1386'],.card a[href^='sms:+1386'],.card a[href^='mailto:']"); if (!b) return;
     for (var k in GO) if (k in b.dataset) { GO[k](b.dataset[k]); return; }
     track(b.protocol === "tel:" ? "call" : b.protocol === "sms:" ? "text" : "mail");
   });
