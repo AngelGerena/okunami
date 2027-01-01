@@ -1,8 +1,8 @@
 /* Selah & Covenant Wellness: everything on the card starts here. The back office edits a copy of it.
-   Empty phone, WhatsApp, email and prices are on purpose: Dee has not published them yet.
+   Empty WhatsApp, email and prices are on purpose: Dee has not confirmed them yet.
    (c) Finesse Media LLC. All rights reserved. */
 window.SC_DEFAULTS = {
-  biz: { name: "Selah & Covenant Wellness", owner: "Dee Garcia", phone: "", wa: "", email: "", ig: "https://www.instagram.com/deeselahcovenantwellness/", dm: "https://ig.me/m/deeselahcovenantwellness", handle: "@deeselahcovenantwellness", fb: "", area: { es: "Condado de Volusia, Florida", en: "Volusia County, Florida" } },
+  biz: { name: "Selah & Covenant Wellness", owner: "Dee Garcia", phone: "(386) 564-6635", wa: "", email: "", ig: "https://www.instagram.com/deeselahcovenantwellness/", dm: "https://ig.me/m/deeselahcovenantwellness", handle: "@deeselahcovenantwellness", fb: "", area: { es: "Condado de Volusia, Florida", en: "Volusia County, Florida" } },
   talk: { on: false },
   hours: [null, null, null, null, null, null, null],
   slots: { from: "08:00", to: "19:00" },
