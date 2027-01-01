@@ -37,3 +37,6 @@
 @media(min-width:960px){#office{grid-template:1fr/248px 1fr}.o-tabs{display:none}.o-side{display:flex;flex-direction:column;background:#fff;border-right:1px solid #eadfe5;padding:18px 14px;overflow-y:auto}.o-side>img{width:92px;height:auto;margin:0 auto 18px}.o-side button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:14px;background:none;font-weight:600;text-align:left;margin-bottom:3px}.o-side button span{flex:1}.o-side [aria-current]{background:#f8e4e8;color:#7a3b47;font-weight:800}.o-side p{margin-top:auto;padding:14px;font-size:14px;color:#66515d}.o-cols{grid-template-columns:1.300fr 1fr}.o-save{left:auto;right:28px;bottom:24px;width:520px}.o-num dd{font-size:46px}}
 
 .o-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.o-sh h2{flex:1 1 140px}.o-spa .o-hrs{margin-top:12px!important}
+
+@media(max-width:350px){.o-req footer{flex-wrap:wrap}.o-req .seg button{padding-inline:9px;font-size:14px}.o-main .o-hrs input,.o-main .o-hrs select{padding-inline:4px;min-width:0;font-size:15px}.o-main .o-hrs div{gap:5px}.o-main .o-sec,.o-main .o-req>li{padding-inline:14px}}
+@media(max-width:350px){.o-top h1{font-size:19px;min-width:0}.o-top .btn{padding-inline:8px;font-size:14px}.o-top>div{gap:5px}}
