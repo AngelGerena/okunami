@@ -39,6 +39,7 @@ a{color:inherit}
 .pk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pk-top p{font-size:14px;line-height:1.3}.pk-top b{display:block;font-size:16px}
 .pk-off{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid #d9ccd3;background:#fff;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap}.pk-off .ic{width:18px;height:18px}
+.pk-how{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fbf0d9;color:#4c3206}.pk-how h2{font:800 16px/1.3 "Figtree",sans-serif;letter-spacing:0;color:inherit;margin:0 0 6px}.pk-how ol{margin:0;padding:0 0 0 20px;list-style:decimal;font-size:15px;line-height:1.4}.pk-how li+li{margin-top:4px}.pk-how li::marker{font-weight:800}.pk-pin{display:inline-block;padding:0 9px;border-radius:8px;background:#4c3206;color:#fff;font-size:17px;line-height:1.5;letter-spacing:.1em}
 .pk-tabs{position:relative;display:flex;gap:6px;overflow-x:auto;margin:10px -14px 0;padding:0 14px 4px;scrollbar-width:none}.pk-tabs::-webkit-scrollbar{display:none}
 .pk-tabs button{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#f5eff2;font-weight:700;font-size:14px;white-space:nowrap}
 .pk-tabs i{width:14px;height:14px;border-radius:50%}
@@ -47,7 +48,7 @@ a{color:inherit}
 .pk-pick{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:700}
 .pk-pick a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:#137a42;color:#fff;text-decoration:none}.pk-pick a+a{background:#1f5fc4}.pk-pick .ic{width:18px;height:18px}
 #client{background:#fff;padding-inline:max(22px,calc(50vw - 240px))!important;padding:26px 22px 40px;font-size:15px;text-align:center}#client p+p{margin-top:12px;font-weight:600}
-@media(min-width:900px){.pk{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}.pk-top{grid-column:1/3}.pk-tabs{grid-column:1/3;flex-wrap:wrap}.pk-note{min-height:0}}
+@media(min-width:900px){.pk{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}.pk-top{grid-column:1/3}.pk-how,.pk-tabs{grid-column:1/3}.pk-tabs{flex-wrap:wrap}.pk-note{min-height:0}}
 
 /* card */
 .stage{position:relative;font-family:var(--ui);color:var(--ink)}
