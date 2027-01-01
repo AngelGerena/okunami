@@ -13,7 +13,7 @@
   var lang = function () { return '<button type="button" class="langb" data-act="lang" aria-label="' + t("Switch to English", "Cambiar a español") + '">' + (SC.lang === "es" ? "EN" : "ES") + "</button>"; };
   var E = function (k, tag, c) { return "<" + tag + (c ? ' class="' + c + '"' : "") + ' data-edit="' + k + '">' + tx(k) + "</" + tag + ">"; };
   var who = function () { return '<h1 class="nm1">' + esc(SC.C.biz.owner) + '</h1><p class="role">' + tx("role") + ", " + esc(SC.C.biz.name) + "</p>"; };
-  var bottle = function (c) { return '<img class="bot ' + (c || "") + '" src="images/bottle.webp" width="440" height="1383" alt="' + t("Botella de la bruma SELAH", "SELAH mist bottle") + '">'; };
+  var bottle = function (c) { return '<img class="bot ' + (c || "") + '" src="images/bottle.webp" width="440" height="1383" draggable="false" alt="' + t("Botella de la bruma SELAH", "SELAH mist bottle") + '">'; };
   function acts() {
     var b = function (a, i, l) { return '<button type="button" class="act" data-act="' + a + '"><span>' + ic(i) + "</span>" + l + "</button>"; };
     return '<div class="acts">' + (SC.C.biz.phone ? '<a class="act" href="' + SC.tel(SC.C.biz.phone) + '" data-track="call"><span>' + ic("phone") + "</span>" + t("Llamar", "Call") + "</a>" : b("breathe", "breath", t("Pausa", "Pause"))) + b("contact", "text", t("Mensaje", "Message")) + b("map", "pin", t("Dónde", "Where")) + b("share", "share", t("Compartir", "Share")) + "</div>";

@@ -43,7 +43,7 @@
   document.addEventListener("pointermove", function (e) { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 14) stopHold(); });
   ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, stopHold); });
   window.addEventListener("scroll", stopHold, { passive: true });
-  document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest("[data-hold]")) e.preventDefault(); });
+  document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest("[data-hold],[data-spray]")) e.preventDefault(); });
 
   /* ---------- PIN ---------- */
   SC.officeDoor = function () {
