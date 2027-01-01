@@ -66,6 +66,7 @@
   SC.tel = function (p) { return "tel:+1" + digits(p); };
   SC.sms = function (p, b) { return "sms:+1" + digits(p) + "?&body=" + encodeURIComponent(b || ""); };
   SC.wa = function (p, b) { return "https://wa.me/1" + digits(p) + "?text=" + encodeURIComponent(b || ""); };
+  SC.spaNote = function (s) { return s.mine ? (s.inside ? t("En ", "At ") + s.inside : "") : t("Bruma SELAH a la venta", "SELAH mist sold here"); };
   SC.addr = function (s) { return s.street + ", " + s.city; };
   SC.spas = function () { return SC.C.stockists.filter(function (s) { return s.on; }); };
   SC.servs = function () { return SC.C.services.filter(function (s) { return s.on; }); };
@@ -117,7 +118,7 @@
   SC.openServ = function (id) {
     var p = SC.serv(id); if (!p) return; var x = p[SC.lang]; SC.track("service", id);
     var b = '<button type="button" class="btn" data-act="talk" data-about="' + p.id + '">' + ic("text") + t("Preguntarle a Dee", "Ask Dee") + "</button>";
-    if (p.kind === "mist") b = '<button type="button" class="btn" data-act="map">' + ic("pin") + t("Dónde comprarla", "Where to buy it") + "</button>" + b.replace('class="btn"', 'class="btn alt"');
+    if (p.kind === "mist") b = '<button type="button" class="btn" data-act="map" data-spa="mist">' + ic("pin") + t("Dónde comprarla", "Where to buy it") + "</button>" + b.replace('class="btn"', 'class="btn alt"');
     SC.sheet(x.t, (p.img ? '<img class="sv-img" src="' + esc(SC.pic(p.img)) + '" alt="">' : "") + (p.price ? '<p class="sv-p">' + esc(p.price) + "</p>" : "") + '<p class="big">' + esc(x.d) + '</p><div class="send">' + b + "</div>" +
       (p.link ? '<div class="sv-out"><p>' + t("Esta tienda no abre dentro de otras páginas, así que se abre aparte. El pago y el envío son con ellos.", "This store doesn't open inside other pages, so it opens separately. Payment and shipping are with them.") + '</p><a class="btn alt" href="' + esc(p.link) + '" target="_blank" rel="noopener" data-track="shop">' + t("Abrir la tienda", "Open the store") + "</a></div>" : ""));
   };
@@ -195,11 +196,11 @@
   SC.week = function (H) { return '<table class="hrs"><caption>' + t("Horario", "Hours") + "</caption>" + [1, 2, 3, 4, 5, 6, 0].map(function (i) { var h = H[i]; return "<tr" + (i === SC.now().getDay() ? ' class="now"' : "") + '><th scope="row">' + SC.day(i) + "</th><td" + (h ? "" : ' class="cl"') + ">" + (h === "call" ? t("Llama para confirmar", "Call to confirm") : h ? ampm(h.o) + t(" a ", " to ") + ampm(h.c) : t("Cerrado", "Closed")) + "</td></tr>"; }).join("") + "</table>"; };
   SC.map = function (id) {
     SC.track("map"); var L = SC.spas(); if (!L.length) return SC.contact();
-    var cur = L.filter(function (x) { return x.id === id; })[0] || L[0];
-    var s = SC.sheet(t("Dónde comprar la bruma", "Where to buy the mist"), '<div class="spa"></div>', { cls: "tall" });
+    var cur = L.filter(function (x) { return id === "mist" ? !x.mine : x.id === id; })[0] || L[0];
+    var s = SC.sheet(t("Ubicaciones", "Locations"), '<div class="spa"></div>', { cls: "tall" });
     function draw() {
-      var a = encodeURIComponent(cur.name + ", " + cur.street.replace(/,.*/, "") + ", " + cur.city), st = SC.openNow(cur.hours);
-      $(".spa", s.el).innerHTML = (L.length > 1 ? '<div class="tabs" role="tablist">' + L.map(function (x) { return '<button type="button" role="tab" data-spa="' + x.id + '" aria-selected="' + (x === cur) + '">' + esc(x.name.replace(" & More", "")) + "</button>"; }).join("") + "</div>" : "") + frame("https://www.google.com/maps?q=" + a + "&output=embed", t("Mapa", "Map"), "", "", "map") + '<p class="addr"><b>' + esc(cur.name) + "</b><br>" + esc(cur.street) + "<br>" + esc(cur.city) + '</p><p class="status ' + (st.open ? "open" : st.open === null ? "ask" : "") + '"><i></i><b>' + st.txt + "</b> " + esc(st.sub) + '</p><div class="send"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=' + a + '" target="_blank" rel="noopener">Google Maps</a><a class="btn alt" href="https://maps.apple.com/?daddr=' + a + '" target="_blank" rel="noopener">Apple Maps</a></div>' + (cur.phone ? '<div class="send one"><a class="btn alt" href="' + SC.tel(cur.phone) + '" data-track="callspa">' + ic("phone") + t("Llamar al spa ", "Call the spa ") + esc(cur.phone) + "</a></div>" : "") + SC.week(cur.hours) + '<p class="fine">' + t("Llama antes de ir para confirmar que hay bruma. Los horarios cambian en días de fiesta.", "Call before you go to check the mist is in stock. Hours change on holidays.") + "</p>";
+      var a = encodeURIComponent((cur.mine ? "" : cur.name + ", ") + cur.street.replace(/,.*/, "") + ", " + cur.city), st = SC.openNow(cur.hours);
+      $(".spa", s.el).innerHTML = (L.length > 1 ? '<div class="tabs" role="tablist">' + L.map(function (x) { return '<button type="button" role="tab" data-spa="' + x.id + '" aria-selected="' + (x === cur) + '">' + esc(x.mine ? t("Dee en ", "Dee in ") + x.city.split(",")[0] : x.name.replace(" & More", "")) + "</button>"; }).join("") + "</div>" : "") + frame("https://www.google.com/maps?q=" + a + "&output=embed", t("Mapa", "Map"), "", "", "map") + '<p class="addr"><b>' + esc(cur.name) + "</b><br>" + (SC.spaNote(cur) ? esc(SC.spaNote(cur)) + "<br>" : "") + esc(cur.street) + "<br>" + esc(cur.city) + '</p><p class="status ' + (st.open ? "open" : st.open === null ? "ask" : "") + '"><i></i><b>' + st.txt + "</b> " + esc(st.sub) + '</p><div class="send"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=' + a + '" target="_blank" rel="noopener">Google Maps</a><a class="btn alt" href="https://maps.apple.com/?daddr=' + a + '" target="_blank" rel="noopener">Apple Maps</a></div>' + (cur.phone ? '<div class="send one"><a class="btn alt" href="' + SC.tel(cur.phone) + '" data-track="callspa">' + ic("phone") + (cur.mine ? t("Llamar a Dee ", "Call Dee ") : t("Llamar al spa ", "Call the spa ")) + '<span style="white-space:nowrap">' + esc(cur.phone) + "</span>" + "</a></div>" : "") + (cur.hours.every(function (h) { return h === "call"; }) ? "" : SC.week(cur.hours)) + '<p class="fine">' + (cur.mine ? t("Llama o escribe antes de venir para coordinar tu visita.", "Call or message before you come so we can set up your visit.") : t("Llama antes de ir para confirmar que hay bruma. Los horarios cambian en días de fiesta.", "Call before you go to check the mist is in stock. Hours change on holidays.")) + "</p>";
       watchFrame(s.el);
     }
     s.el.addEventListener("click", function (e) { var b = e.target.closest("[data-spa]"); if (!b) return; cur = L.filter(function (x) { return x.id === b.dataset.spa; })[0]; draw(); $('[data-spa="' + cur.id + '"]', s.el).focus(); });
@@ -248,6 +249,7 @@
       var L = ["BEGIN:VCARD", "VERSION:3.0", "N:" + v(last) + ";" + v(w.join(" ")) + ";;;", "FN:" + v(b.owner), "ORG:" + v(b.name), "TITLE:" + v(SC.C.text.role[SC.lang])];
       if (b.phone) L.push("TEL;TYPE=CELL,VOICE,PREF:" + SC.tel(b.phone).slice(4));
       if (b.email) L.push("EMAIL;TYPE=INTERNET:" + b.email);
+      SC.spas().filter(function (s) { return s.mine; }).forEach(function (s) { var c = s.city.match(/^(.*), (\w\w) (\d{5})$/) || ["", s.city, "", ""]; L.push("ADR;TYPE=WORK:;;" + [s.street, c[1], c[2], c[3]].map(v).join(";") + ";USA"); });
       L.push("URL:" + SC.cardUrl, "X-SOCIALPROFILE;TYPE=instagram:" + b.ig, "NOTE:" + v(SC.C.text.tagline[SC.lang] + " Instagram " + b.handle + ". " + SC.spas().map(function (s) { return s.name + ", " + SC.addr(s); }).join(". ")));
       if (ph) L.push(("PHOTO;ENCODING=b;TYPE=JPEG:" + ph).replace(/(.{74})(?=.)/g, "$1\r\n "));
       L.push("END:VCARD", "");

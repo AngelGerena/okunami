@@ -38,7 +38,7 @@
   function spaLine(s) { var o = SC.openNow(s.hours); return '<span class="status ' + (o.open ? "open" : o.open === null ? "ask" : "") + '"><i></i><b>' + o.txt + "</b> " + esc(o.sub) + "</span>"; }
   function where() {
     var L = SC.spas(); if (!L.length) return "";
-    return '<section class="sec where">' + E("whereTitle", "h2") + '<div class="spas">' + L.map(function (s) { return '<button type="button" class="place" data-act="map" data-spa="' + s.id + '">' + ic("pin") + "<span><b>" + esc(s.name) + "</b><small>" + esc(s.street) + "<br>" + esc(s.city) + "</small>" + spaLine(s) + "</span></button>"; }).join("") + "</div></section>";
+    return '<section class="sec where">' + E("whereTitle", "h2") + '<div class="spas">' + L.map(function (s) { return '<button type="button" class="place" data-act="map" data-spa="' + s.id + '">' + ic("pin") + "<span><b>" + esc(s.name) + "</b><small>" + (SC.spaNote(s) ? esc(SC.spaNote(s)) + "<br>" : "") + esc(s.street) + "<br>" + esc(s.city) + "</small>" + spaLine(s) + "</span></button>"; }).join("") + "</div></section>";
   }
   function own() { return SC.C.talk.on ? '<section class="sec ownh"><h2>' + t("Cuándo hablar conmigo", "When to reach me") + "</h2>" + SC.week(SC.C.hours) + "</section>" : ""; }
   function gallery() {
@@ -78,7 +78,7 @@
   }
   function connect() {
     var L = SC.spas(), B = SC.C.biz, m = function (a, i, l) { return "<" + a + ' class="med"><span>' + ic(i) + "</span>" + l + "</" + a.split(" ")[0] + ">"; };
-    return '<section class="sec where">' + E("whereTitle", "h2") + '<div class="glass conn">' + L.map(function (s) { return '<button type="button" class="place" data-act="map" data-spa="' + s.id + '"><span><b>' + esc(s.name) + "</b><small>" + esc(s.street) + "<br>" + esc(s.city) + "</small>" + spaLine(s) + '<span class="vm">' + ic("pin") + t("Ver mapa", "View map") + "</span></span></button>"; }).join("") + '<div class="meds">' + m('a target="_blank" rel="noopener" data-track="ig" href="' + esc(B.ig) + '"', "ig", "Instagram") + m('button type="button" data-act="contact"', "text", t("Mensaje", "Message")) + m('button type="button" data-act="breathe"', "breath", t("Pausa", "Pause")) + "</div></div></section>";
+    return '<section class="sec where">' + E("whereTitle", "h2") + '<div class="glass conn">' + L.map(function (s) { return '<button type="button" class="place" data-act="map" data-spa="' + s.id + '"><span><b>' + esc(s.name) + "</b><small>" + (SC.spaNote(s) ? esc(SC.spaNote(s)) + "<br>" : "") + esc(s.street) + "<br>" + esc(s.city) + "</small>" + spaLine(s) + '<span class="vm">' + ic("pin") + t("Ver mapa", "View map") + "</span></span></button>"; }).join("") + '<div class="meds">' + m('a target="_blank" rel="noopener" data-track="ig" href="' + esc(B.ig) + '"', "ig", "Instagram") + m('button type="button" data-act="contact"', "text", t("Mensaje", "Message")) + m('button type="button" data-act="breathe"', "breath", t("Pausa", "Pause")) + "</div></div></section>";
   }
 
   /* ---------- the nine looks ---------- */

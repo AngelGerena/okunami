@@ -13,7 +13,7 @@ window.SC_DEFAULTS = {
     intro: { es: "Soy Dee Garcia, esposa, mamá de dos y fundadora de Selah & Covenant Wellness. Aquí encuentras mi bruma SELAH, los aceites que uso y un espacio para bajar el ritmo.", en: "I'm Dee Garcia, wife, mom of two and founder of Selah & Covenant Wellness. Here you'll find my SELAH mist, the oils I use and a place to slow down." },
     mission: { es: "Guiar, apoyar y elevar a otras mujeres a vivir su mejor versión.", en: "To guide, support and lift other women to live as their best selves." },
     servTitle: { es: "Con qué te ayudo", en: "How I can help" },
-    whereTitle: { es: "Dónde comprar la bruma", en: "Where to buy the mist" },
+    whereTitle: { es: "Ubicación y puntos de venta", en: "Location and where to buy" },
     galleryTitle: { es: "Mi día a día", en: "My day to day" },
     pauseTitle: { es: "Regálate un minuto", en: "Give yourself a minute" },
     pauseText: { es: "Pausa. Respira. Realinea.", en: "Pause. Breathe. Realign." },
@@ -27,6 +27,7 @@ window.SC_DEFAULTS = {
     { id: "events", kind: "ask", on: true, star: true, price: "", img: "images/ig/group.webp", color: "#4d7f63", link: "", es: { t: "Eventos y comunidad", s: "Invítame al tuyo", d: "Llevo mi mesa de bienestar a eventos de la comunidad. Cuéntame del tuyo y vemos la fecha." }, en: { t: "Events and community", s: "Invite me to yours", d: "I bring my wellness table to community events. Tell me about yours and we'll look at the date." } }
   ],
   stockists: [
+    { id: "deland", mine: true, on: true, name: "Selah & Covenant Wellness", inside: "Deltona Wellness", street: "1025 N Stone St, Suite A", city: "DeLand, FL 32720", phone: "(386) 564-6635", ig: "", hours: ["call", "call", "call", "call", "call", "call", "call"] },
     { id: "aimar", on: true, name: "Aimar Med Spa", street: "2401 E Graves Ave, Suite 20", city: "Orange City, FL 32763", phone: "(386) 378-4913", ig: "https://www.instagram.com/aimar_medspa/", hours: [null, { o: "07:30", c: "16:00" }, { o: "07:30", c: "16:00" }, { o: "07:30", c: "16:00" }, { o: "07:30", c: "16:30" }, { o: "07:30", c: "16:00" }, { o: "08:00", c: "16:00" }] },
     { id: "deltona", on: true, name: "Deltona Wellness Spa & More", street: "2401 E Graves Ave, Suite 24", city: "Orange City, FL 32763", phone: "(386) 561-3873", ig: "https://www.instagram.com/deltona_wellness_spa/", hours: [null, { o: "08:00", c: "17:00" }, { o: "08:00", c: "17:00" }, { o: "08:00", c: "17:00" }, { o: "08:00", c: "17:00" }, "call", "call"] }
   ],
